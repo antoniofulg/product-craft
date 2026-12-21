@@ -60,7 +60,8 @@ Give the task's principal signal prominence through size, position, contrast and
 space; choose placement from reading direction, device and workflow. Top-left
 and F-pattern prescriptions are layout hypotheses, not universal coordinates.
 Remove redundant decoration, nested tabs and competing emphasis when they obscure
-the signal. Make the selected period and active filters obvious.
+the signal. Name the selected period, any picked point and each active filter
+on screen, each with a visible way to clear it.
 
 Break the default *"KPI card row + generic table"* reflex by matching the visual
 encoding to the shape of the information and the decision it supports:

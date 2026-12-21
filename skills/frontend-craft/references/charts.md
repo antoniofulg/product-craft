@@ -13,7 +13,7 @@ UI; for a single value, render a single stat tile rather than a one-bar chart.
 | Question | Candidate | Limitation or alternative |
 | --- | --- | --- |
 | Compare categories | Sorted bars or dots | Many categories need filtering or a table; bars normally need a zero baseline |
-| Track time | Lines, or columns for discrete period totals | Preserve interval spacing and gaps; avoid a crowded collection of lines |
+| Track time | A line for evolution or trend; columns only when each period is an independent total and the trend is not the question | Preserve interval spacing and gaps; avoid a crowded collection of lines |
 | Understand distribution | Histogram or box plot | Bin choices affect the story; explain box summaries and show sample size |
 | Compare numeric variables | Scatter plot | Correlation is not causation; overplotting may need aggregation |
 | Show parts of a whole | Stacked bars; pie only for a few distinct parts | State the denominator; close proportions are easier to compare with bars |
@@ -28,6 +28,11 @@ to the actual dataset rather than copying a catalog's preferred style.
 
 ## Preserve truthful comparisons
 
+**Both axes say what they measure.** Value ticks carry the unit (currency,
+percent, count). Time ticks are written as dates or hours in the project's
+locale format, so nobody has to guess what "13, 14, 15" are. Key values are
+readable at rest (end value, peaks, the current point), not only on hover.
+
 Label units, aggregation, date range and material filters. Expose relevant sample
 size and uncertainty. Use comparable scales for comparisons; if truncating an
 axis or using a logarithmic scale, make that decision apparent and justify it.
@@ -35,7 +40,14 @@ Avoid dual y-axes—use **small multiples** sharing aligned axes instead—and a
 decorative 3D that makes comparisons ambiguous. Do not smooth away real gaps or
 silently resample data to make a cleaner shape.
 
+**A forecast never reads as guaranteed.** Draw it as a dashed, lighter version
+of the same series. Start it at a visible "now" marker and label its projected
+end value. Its legend says what the projection depends on, such as "if current
+pace continues".
+
 Preserve series identity across filters/themes through names and stable tokens.
+Keep status colors semantic inside data: the error color is not reused for
+gains or brand accents.
 Emphasize one focal series in the accent role and keep context series neutral.
 Use labels, line styles, shapes or patterns alongside color. **Text never wears
 the data colour:** keep axis labels, titles and legend text in standard ink and
@@ -61,10 +73,15 @@ filtered data so they cannot disagree. A download alone may be inadequate for
 the page's immediate task. See [WAI complex images](https://www.w3.org/WAI/tutorials/images/complex/).
 
 Make essential tooltip information available by keyboard and touch, with visible
-focus and appropriate names for interactive marks/controls. Do not put thousands
+focus and appropriate names for interactive marks/controls. A chart tooltip is
+[never clipped and never covers what it describes](interaction-accessibility.md#layers-and-composite-controls):
+the point, its value label, axis labels, the headline or nearby controls. Open
+the first, last and highest points at desktop and phone width to prove it. Group
+its content: title, main figure, then breakdown. Do not put thousands
 of points in the tab order; use the library's documented accessible navigation
-or an equivalent table/filter path. Preserve a useful static view when animation
-is reduced, and verify series remain distinguishable in forced colors.
+or an equivalent table/filter path. When the user changes the period, filter or series, ease the
+redrawn marks and any height change; the change is instant under reduced
+motion. Preserve a useful static view when animation is reduced, and verify series remain distinguishable in forced colors.
 
 ## Interactive maps
 

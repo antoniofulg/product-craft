@@ -1683,6 +1683,19 @@ public-page UI references (`landing-pages.md`, `commercial-visuals.md`,
 and `licenses/anthropic-knowledge-work-plugins.txt` intact for those retained
 files. Historical pre-1.1.0 attribution sections above remain for provenance.
 
+## 1.3.0 owner-review corrections
+
+The 1.3.0 update records fifteen generic UI rules from the package owner's
+2026-12-21 review of a data-history concept in a private project. They are
+first-party corrections: no third-party text, code or assets are bundled, and
+no private project names or data are included. Each rule sits in the reference
+that owns it (`SKILL.md`, `review.md`, `build-verification.md`,
+`interaction-accessibility.md`, `charts.md`, `components.md`, `dashboards.md`,
+`mobile-web.md`, `performance.md`, `visual-details.md`,
+`ui-copy-and-localization.md`, `reuse-consistency.md`), with regression cases in
+`evals/scenarios.md`. Treat them as handoff protections under the maintainer
+rules in the repository `AGENTS.md`.
+
 ## 1.2.0 Taste Skill 2.6 empirical verification, copy and craft upgrades
 
 The 1.2.0 update synthesizes independent principles from a 2026-12-19 review of

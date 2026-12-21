@@ -74,7 +74,9 @@ pre-existing gaps separately; a read-only review records findings, not fixes.
 | Domain state and shared editing | Preserve real cardinality, limits, groupings, valid defaults and inactive drafts; server and UI agree. Equivalent edit scopes share the editor and show off-preset or unlimited values where allowed; narrower actions must not silently overwrite unedited state. See [domain model](components.md#model-the-real-domain), [shared editors](reuse-consistency.md#one-editor-on-every-surface) and [recovery](#verify-a-recovery-path). |
 | Localized values, flow copy or previews | Compare derived values with siblings for [format, precision, plurals and units](ui-copy-and-localization.md#locale-sensitive-values-and-messages), including overnight and 24-hour cases. [Flow copy](#copy-follows-the-flow-state) reflects state; [live previews](components.md#summaries-and-live-previews) use the real render path, preserving density, grouping, scroll strips and edge fades. |
 | Responsive layout or focus | Check reached states for missing or obscured content, usable text and actual focus/contrast; test [scroll edges](#scroll-geometry-and-edges), [narrow labels](#labels-survive-a-narrow-container), and [affected flow steps](#every-step-of-a-multi-step-flow). Use the [sweep](#sweep-a-page-across-viewports) for broad responsive work. |
-| Reveals, resizes or moves | Stabilize layout first, then ease discrete changes including dismissal and dependent updates. [Exercise both directions](#exercise-the-build-in-motion), including [scroll-driven states](#scroll-driven-state-changes) where used. Check [frame budget](motion.md#build-inside-the-frame-budget), interruption, reduced motion and [reduced-effects modes](motion.md#honor-a-reduced-effects-mode). |
+| Tooltips, popovers, charts and selections | Open every hover/focus layer by pointer, keyboard and touch at desktop and phone width in each theme, including the first, last and highest chart points: none is [clipped or covers its subject](interaction-accessibility.md#layers-and-composite-controls). [Charts](charts.md#preserve-truthful-comparisons) label both axes with units and show key values at rest. A user's selection or active filter is named on screen with a visible way to clear it. |
+| Loading | Each pending region shows a [skeleton shaped like its content](performance.md#skeletons-and-loading-states), including notices that arrive late; a bare "Loading…" text in place of content is a defect. Compare pending and ready bounds. |
+| Reveals, resizes or moves | Every layout change the user causes (height, enter/exit, a redrawn chart) is eased and instant under reduced motion; a jump is a defect. Stabilize layout first, then ease discrete changes including dismissal and dependent updates. [Exercise both directions](#exercise-the-build-in-motion), including [scroll-driven states](#scroll-driven-state-changes) where used. Check [frame budget](motion.md#build-inside-the-frame-budget), interruption, reduced motion and [reduced-effects modes](motion.md#honor-a-reduced-effects-mode). |
 | Redesign, design fidelity or shared changes | Apply [redesign parity](review.md#prove-redesign-parity) to redesigns, [binding comparison](#compare-a-render-with-a-binding-design) to fidelity tasks, and [sibling checks](#parity-across-modes-and-surfaces) to shared changes. |
 | New screens, flows, runtime or browser features | Use the project's [support policy and fallbacks](web-platform.md#browser-support-policy), preserve [GPU constraints](gpu-effects.md) where those effects change, and [smoke an available built bundle](#smoke-the-built-bundle) for delivery of a new screen or flow, release QA, or bundle/host changes (report missing access; don't deploy to obtain it). |
 
@@ -383,7 +385,10 @@ navigation-pattern changes as redesign decisions.
      without a stated target floor, flag touch targets under `40 px` (aiming
      for `44 px` on primary actions) on narrow viewports, and at `320 px` check
      touch proximity and collision so adjacent controls cannot trigger accidental
-     taps.
+     taps. Meet the target with a transparent hit area, not a taller painted
+     control: compare each small control's painted height with the same control
+     on an existing screen at the same width, and report one that paints taller
+     only on touch.
    - **Rendered typography and spacing:** investigate readability and scanning
      issues, not deviations from a universal scale. Useful leads include long
      lines (`> ~88ch`), sustained narrow text slivers (`< 8 × fontSize`),

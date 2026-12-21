@@ -8,6 +8,44 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
 `content-ops-vX.Y.Z`.
 
+## frontend-craft 1.3.0 — 2026-12-21
+
+Fifteen generic UI rules from owner review feedback on a data-history concept,
+each placed at the reference that owns it and worded for any project. Project
+contracts keep precedence where a rule is a default.
+
+- **Review by interaction (`SKILL.md`, `references/review.md`, `references/build-verification.md`):**
+  every rendered review hovers, keyboard-focuses and taps each interactive or
+  hoverable element at desktop and phone width in each theme; a clean still
+  does not clear a surface. New build-checklist rows cover tooltips, popovers,
+  charts, selections and loading.
+- **Tooltips and layers (`references/interaction-accessibility.md`, `references/charts.md`):**
+  a layer is never clipped and never covers what it describes; top layer or
+  portal with flipping placement; grouped content; first, last and highest
+  chart points checked.
+- **Charts (`references/charts.md`):** evolution over time is a line; both axes
+  carry units and readable dates or hours; key values readable at rest; a
+  forecast is dashed and lighter, starts at a "now" marker, labels its end
+  value and states its dependency; status colors stay semantic inside data;
+  redrawn marks ease.
+- **Identity, selections and filters (`references/interaction-accessibility.md`, `references/components.md`, `references/dashboards.md`, `references/mobile-web.md`):**
+  kind and state use shape plus color; every selection is named with a visible
+  clear control; secondary list filters default to one scrolling line.
+- **Touch targets (`references/interaction-accessibility.md`, `references/mobile-web.md`, `references/build-verification.md`):**
+  small controls keep their painted height and get the target from a
+  transparent hit area.
+- **Reuse and concepts (`SKILL.md`, `references/reuse-consistency.md`):** one
+  owner per UI behaviour with the search recorded; a look-alike is a defect;
+  concepts start on a branch that contains the current main branch.
+- **Motion, loading and sticky bars (`SKILL.md`, `references/performance.md`, `references/visual-details.md`):**
+  a user-caused layout jump is a defect; a bare "Loading…" text is a defect and
+  late notices reserve space; only the card of a sticky bar paints a background.
+- **Copy (`references/ui-copy-and-localization.md`):** counts in labels are
+  sentences with plural handling scoped to the current filter; bucketed time
+  slots show their real last minute unless the project rules otherwise.
+- **Evals (`evals/scenarios.md`):** added owner-review correction cases. Package
+  checks only; the new scenarios were not exercised with agents for this release.
+
 ## frontend-craft 1.2.0 — 2026-12-19
 
 - **Typography reflow and control-occlusion probes (`scripts/ui-craft-probe.js`, `references/build-verification.md`, `references/visual-details.md`):**

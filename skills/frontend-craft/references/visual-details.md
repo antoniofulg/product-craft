@@ -121,6 +121,13 @@ fixed, measure the scroll on a phone and use a solid surface where it stutters.
 Translucency falls back to a solid surface under `prefers-reduced-transparency`,
 `prefers-contrast: more` and forced colors. Ordinary cards and panels stay opaque.
 
+## Sticky bars over a painted page
+
+Only the visible card or bar paints a background; the sticky wrapper around it
+stays transparent. A flat wrapper color shows as a slab over a gradient, image
+or tinted page background. Check the stuck state mid-scroll, in each theme,
+against the real page background.
+
 ## Wide gamut with a usable fallback
 
 Start with a tested sRGB token. If the approved palette needs P3, gate the enhanced

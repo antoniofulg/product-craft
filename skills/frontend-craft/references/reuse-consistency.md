@@ -27,6 +27,13 @@ Choose the first suitable option:
    fit. Keep it local until it has a real shared responsibility; explain the
    mismatch if introducing a shared owner.
 
+**One owner per UI behaviour.** Before creating a component, variant or recipe,
+search the shared components and sibling features for one that covers the
+behaviour (a drawer, a tab row, a period switch). Create one only when none
+does, and record what you searched in the report. A look-alike of an existing
+owner is a defect, not a style choice. Inside a page, use the same component
+its neighbouring controls use.
+
 Do not bypass a richer domain component with a generic primitive or extract
 an abstraction solely because two pages look alike. For behavior with hidden
 edge cases (focus management, keyboard menus, virtualization), check project
@@ -262,6 +269,11 @@ read-only reviews and servers, or set up one canonical dev-only
 top-level floating dock over a single typed registry) when the project wants a
 reusable mini design tool. This skill ships a [review dock](#review-states-top-level),
 not a standalone hosted server.
+
+**Start from current code.** Build a concept or prototype only on a branch that
+contains the project's current main branch, so tokens and primitives are
+current. Merge or rebase first where the project's git rules allow it;
+otherwise report the stale base before building.
 
 **Pick a kind.** A *component prototype* renders library and production
 components, not duplicate view markup. An *exploratory draft* can use local

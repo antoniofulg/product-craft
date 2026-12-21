@@ -219,6 +219,15 @@ in-motion checks and probes where applicable, through
 inspect supplied screenshots, name their viewport/state and freshness limits,
 and keep conclusions conditional.
 
+**Review by interaction, not by screenshot.** In every rendered UI review,
+hover, keyboard-focus and tap each interactive or hoverable element in scope:
+chart points, tooltips, truncated text, tiles, rows, menus. Do it at desktop
+and phone width in each supported theme. For a chart, open the first, last and
+highest points. Report anything clipped, hidden, overlapping what it describes
+or with a cut focus ring, and list elements not exercised as `not checked`. A
+clean still does not clear a surface: a tooltip clipped by an `overflow`
+ancestor only shows on hover.
+
 Choose the questions relevant to the surface:
 
 - **Existence:** if this element or screen were removed, who would notice and

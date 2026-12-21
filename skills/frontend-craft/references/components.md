@@ -281,6 +281,14 @@ change a choice and remove what only reports that data exists.
   results stay visible, and a sheet or dialog when space requires one; it follows the
   existing [overlay and focus contracts](interaction-accessibility.md#controls-and-navigation)
   and keeps filter state with the [collection owner](#collections-sorting-and-selection).
+- **Name every selection and offer a way out.** Anything the user picked (a
+  chart point or day, an active filter, a scoped search) is named on screen
+  near the results it changes and has a visible control to clear it. Results
+  that changed with no visible reason are a defect.
+- **Keep secondary filters on one line.** By default, the secondary filters of
+  a list are tabs or a segmented row on a single line that scrolls horizontally
+  on phones, not chips that wrap to a second line. Check this default against
+  the project's own filter contract and follow the contract where one exists.
 - **Preview the outcome.** Apply changes immediately when results are visible and the
   query is affordable. When results are hidden or batched, state the consequence on
   the commit action, such as "Show 41 homes". The count comes from the same query,

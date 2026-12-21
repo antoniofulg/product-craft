@@ -4,7 +4,7 @@ description: Design, build, debug or review web interfaces, including mobile web
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Frontend Craft
@@ -25,6 +25,9 @@ change live accounts or release software.
   name. Trace a working sibling through its layout, variants, tokens, behavior
   and state. A generic picker that returns the same ID may omit eligibility rules.
   Reuse the matching owner, extend it for a real gap, and check affected consumers.
+  Before creating a component, variant or recipe, search shared components and
+  sibling features and report what you searched; a look-alike of an existing
+  owner is a defect. Use the component the neighbouring controls already use.
   Don't change a shared default to solve one caller's exception.
 - **Create or explore:** use representative content and the hardest real state
   to decide what people need to notice, compare or do. Let that determine
@@ -51,7 +54,8 @@ draft owner and inactive values across mode changes. Static copy fixes skip this
 **Build continuity into new or changed interactions, even when motion isn't
 requested.** Give controls immediate feedback. By default, use brief, interruptible
 transitions when a layer opens or closes, a selection moves, or content appears,
-resizes or changes steps. Check **content and geometry separately**:
+resizes, changes steps or a chart redraws. A layout change the user causes that
+jumps is a defect, not missing polish. Check **content and geometry separately**:
 - A notice appearing or clearing must not teleport the controls below it.
   Reserve enough room for wrapped text or ease the space it occupies.
 - When an open panel changes steps, transition the replacement content **and**
@@ -116,6 +120,12 @@ including keyboard focus, readable contrast and reflow. For visual work, open fr
 captures at native resolution: does attention follow the intended task, and does
 the hierarchy survive actual content? Fix observed regressions at their owner and
 recheck. Don't infer propagation from an import or full coverage from a sample.
+
+**Review by interaction, not by screenshot.** Hover, keyboard-focus and tap every
+interactive or hoverable element in scope (chart points, tooltips, truncated
+text, tiles, rows) at desktop and phone width in each supported theme. Report
+anything clipped, hidden, overlapping or with a cut focus ring. A still capture
+cannot show a tooltip clipped by an `overflow` ancestor.
 
 For interactive work, make a [clean pass](references/build-verification.md#clean-verification-workflow)
 against the user's task, using [`ui-craft-probe.js`](scripts/ui-craft-probe.js)

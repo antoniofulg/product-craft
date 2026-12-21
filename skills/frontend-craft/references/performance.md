@@ -18,6 +18,11 @@ read `Reservations [value mask]` while its card and label remain. Data-dependent
 copy, actions and sections stay unresolved until their conditions are known;
 loading must preserve the existing permission-dependent visibility.
 
+A bare "Loading…" text or lone spinner in place of a content region is a defect:
+show a skeleton shaped like the content. Include notices, banners and summaries
+that arrive with the data. Reserve their space or ease it open, so a late notice
+does not push the layout.
+
 Use the [component owner](components.md#pending-and-ready-composition) for both
 states. Keep already resolved names/media and the real missing/error fallback
 when another value is pending. Unknown currency or units remain unresolved;

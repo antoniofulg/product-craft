@@ -106,7 +106,10 @@ plural rules rather than concatenated fragments or an English singular/plural
 branch. Use non-breaking spaces to keep count-and-noun phrases together
 (never splitting `"+2"` from its noun), and never apply positive
 `letter-spacing` to predominantly Arabic-script text (it breaks connected
-letterforms). Check relevant zero, fractional and plural categories. See
+letterforms). Check relevant zero, fractional and plural categories. A count
+inside a label is a full sentence with plural handling ("1 needs action",
+"6 need action"), and its number matches the current scope: the active filter,
+period and permissions. See
 [Unicode plurals](https://cldr.unicode.org/index/cldr-spec/plural-rules) and
 [composite messages](https://www.w3.org/International/articles/composite-messages/).
 
@@ -125,6 +128,10 @@ in the future (clock skew) and across a day boundary in the viewer's zone.
 
 For opening hours, shifts and other daily time ranges, model the real day:
 
+- Follow the project's rule for how a range ends. Where none exists, check
+  bucketed slots (hourly totals, bookable slots): a one-hour slot reads
+  `08:00–08:59`, not `8–9`, so adjacent slots do not share a minute and nobody
+  has to guess the unit. Report the missing rule instead of inventing one.
 - A close at or before the open ends on the next day; mark it ("next day") beside
   the close time. For opening hours, an equal open and close means open 24 hours
   unless the domain models 24 hours separately; elsewhere, follow the domain's rule. Validate overlaps across midnight, including a late range

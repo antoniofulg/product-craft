@@ -215,6 +215,12 @@ to reproduce.
   when hover opens it, the pointer can travel from the trigger onto it without
   closing it; and it stays until the trigger loses hover or focus, the user
   dismisses it or its content stops being valid, so no timer closes it sooner.
+- **A layer is never clipped and never covers what it describes.** Render
+  tooltips, popovers and menus in the top layer or through the project's portal
+  so no `overflow` ancestor cuts them, with placement that flips and shifts at
+  viewport and container edges. The open layer leaves its subject readable: the
+  trigger, its value label, and nearby headings and controls. Group its content
+  with spacing (title, main figure, breakdown) instead of a dense stack.
 - **A tooltip is a last resort.** It names an icon-only control or adds a hint
   the task does not depend on. It holds no links or buttons, since focus stays
   on the trigger ([APG tooltip](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/)),
@@ -276,7 +282,9 @@ to reproduce.
 
 Check: press a committing control, slide off it and release; nothing happens.
 Open a tooltip, a hover card and a submenu: each closes on Escape, stays open
-under the pointer and has no timeout. Put a menu inside a popover inside a
+under the pointer and has no timeout. Open each one on the triggers nearest
+every edge of its container and the viewport, at desktop and phone width: the
+whole layer is visible and does not cover its trigger or the value it explains. Put a menu inside a popover inside a
 dialog and press Escape three times, then repeat with outside presses; each
 press closes one layer. Select text inside a dialog and release outside it; the
 dialog stays open. In a long list, type the first letters of an item.
@@ -487,6 +495,11 @@ centered on undersized targets must not intersect another target or the circle
 around another undersized target. Other exceptions cover equivalent controls,
 inline targets, unmodified user-agent controls and essential presentations. Check
 the actual hit area and neighboring controls, not just the icon's visible size.
+When a project sets a larger touch target, a small control (tab, segmented
+switch, filter, icon button) keeps its standard painted height and gets the
+target from a transparent hit area: padding outside the paint or a
+pseudo-element. It must not paint taller on touch to satisfy the target. Compare
+its painted height with the same control on an existing screen.
 See [target size minimum](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html).
 
 **2.5.5 (AAA)** uses **44 × 44 CSS px**, with its own exceptions; it is not the AA
@@ -550,6 +563,11 @@ without adding decorative labels or descriptions to fill space.
 Measure contrast against the actual rendered background and applicable state;
 variable backgrounds require more than sampling one convenient pixel. Preserve
 semantic color meaning and pair color with text, shape or another cue for status.
+**Identify at a glance:** encode an item's kind and state with shape plus color,
+such as an icon on a tinted tile or a state in a tinted pill, using the
+project's own status components. A small grey label alone is too weak, and color
+alone is not enough. Keep each color's meaning constant: the error color is not
+reused for gains, neutral data or brand accents.
 For charts, retain labels/units and an accessible way to obtain essential values.
 Theme changes must preserve relationships, not merely invert raw colors.
 For resolved color pairs without a project check, the read-only
