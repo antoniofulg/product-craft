@@ -4,7 +4,7 @@ description: Design, build, debug or review web interfaces, including mobile web
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "1.4.0"
+  version: "1.4.1"
 ---
 
 # Frontend Craft
@@ -35,6 +35,9 @@ change live accounts or release software.
   open, compare materially different approaches against the task, not just skins.
   Render alternatives when seeing or using them would change the choice. Deliver
   the requested options or choose and finish when the decision is yours.
+- **Click budget:** in builds and reviews, count the clicks of each main use
+  case and remove steps that only confirm what the app already knows. A repeated
+  happy path takes 1–2; see [the budget](references/components.md#model-the-real-domain).
 - **Redesign:** establish what may change. A binding design sets fidelity targets;
   inspiration does not. Preserve behavior, data, accessibility and public contracts
   unless explicitly superseded. Apply a new direction only within its scope.

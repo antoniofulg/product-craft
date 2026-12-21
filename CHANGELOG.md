@@ -8,6 +8,17 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
 `content-ops-vX.Y.Z`.
 
+## frontend-craft 1.4.1 — 2026-12-21
+
+- **Click budget for every main use case (`SKILL.md`, `references/components.md`, `references/build-verification.md`, `references/review.md`):**
+  widened the 1.4.0 repeated-flow rule. Builds and reviews count the clicks of
+  each main use case on the real screen, report the number and remove steps
+  that only confirm what the app already knows. Adds inline editing over
+  modals, undo over confirm dialogs and an equal keyboard path, and keeps the
+  steps that guard destructive or irreversible actions. The 1–2 target still
+  applies only to repeated happy paths.
+- Added one regression case in `evals/scenarios.md`; not exercised with agents.
+
 ## mobile-craft 0.3.0 — 2026-12-21
 
 Four durable interaction patterns from an owner design session for a native app.

@@ -36,13 +36,23 @@ invalid records and forces users to work around the interface.
 - **Defaults match the common real case.** Preselect what most real instances
   have, such as every activity a multi-purpose room supports, keeping it visible and
   editable under [smart defaults](behavioral-design.md#user-behavior-and-decision-making).
-- **Budget the taps of a repeated flow.** A happy path the user repeats many
-  times per session takes 1–2 clicks or taps. Prefill each value from the last
-  useful state (previous entry, planned value) and keep it visible and
-  editable. Where items usually complete together, put a "complete all" action
-  for the group beside the per-item control, state what it writes and keep it
-  [undoable](#undo-and-reversibility). Give visual weight to the values that
-  decide the immediate action.
+- **Budget the clicks of each use case.** Count the clicks, taps and field
+  entries of each main use case on the real screen, from where the user starts
+  to the confirmed result. Remove every step that only confirms what the app
+  already knows or could remember, and report the count before and after.
+  - A happy path the user repeats many times per session takes 1–2 clicks or
+    taps. Other use cases have no fixed number: justify each remaining step.
+  - Prefill each value from the last useful state (previous entry, planned
+    value) and keep it visible and editable.
+  - Where items usually complete together, put a "complete all" action for the
+    group beside the per-item control, state what it writes and keep it
+    [undoable](#undo-and-reversibility).
+  - Prefer inline editing to a modal for a single value, and undo to a confirm
+    dialog for a reversible action. Give the keyboard the same short path:
+    focus on the first field, Enter submits, Escape cancels.
+  - Never cut a step that protects the user: confirmation of a destructive or
+    irreversible action, consent, a payment review or a required disclosure.
+  - Give visual weight to the values that decide the immediate action.
 - **Edit directly instead of through exceptions.** When the base value can express
   a case (closed on Sunday is Sunday unchecked), let users change it there rather
   than adding an exception plus a toggle. An exception means only "different from

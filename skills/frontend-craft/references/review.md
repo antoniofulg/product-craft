@@ -239,6 +239,12 @@ Choose the questions relevant to the surface:
   promise and approved direction, and does initial attention match the user's
   task? Check competing emphasis, readable type and useful actions; apparent
   polish does not establish trustworthiness or product quality.
+- **Click budget:** count the clicks, taps and field entries of each main use
+  case in scope and report the number. Flag each step that only confirms what
+  the app already knows, an empty field the last useful state could prefill,
+  item-by-item confirmation with no group action, and a modal or confirm dialog
+  where inline editing or undo would do. A repeated happy path takes 1–2. Steps
+  that guard destructive or irreversible actions stay.
 - **Content restraint:** how much interpretation is needed to understand the
   result, relationships and next action? Does each message or control add needed
   meaning? Apply [content restraint](ui-copy-and-localization.md#content-restraint)
