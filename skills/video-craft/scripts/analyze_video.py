@@ -62,6 +62,19 @@ MOTION_DELTA_S = 0.2
 COMPARE_STRIP_FRAMES = 8
 QA_FRAME_FRACTIONS = (0.0, 0.10, 0.25, 0.50, 0.75, 0.90)
 
+# Frame-difference defect scan (qa). Values are mean absolute luma difference
+# (0-255) between consecutive frames of a 96 px wide, area-averaged copy.
+FRAME_SCAN_WIDTH = 96
+POP_MIN_DIFF = 4.0            # both spikes of a one-frame pop are at least this
+POP_NEIGHBOR_RATIO = 0.35     # frames around the pair stay under this share of the smaller spike
+FLAT_MAX_LUMA_RANGE = 16.0    # YMAX - YMIN at or under this is a uniform frame
+FLAT_MIN_FRAMES = 2
+FLAT_EDGE_GUARD_S = 1.0       # deliberate fades and cards live at the head and tail
+STILL_MAX_DIFF = 0.1          # at or under this, a frame did not change
+OPENING_WINDOW_S = 1.5
+OPENING_MAX_STILL_S = 0.5
+MIN_DELIVERY_SAMPLE_RATE = 44100
+
 # Standard 9:16 safe-zone reference canvas (1080x1920)
 SAFE_ZONE_REF_W = 1080
 SAFE_ZONE_REF_H = 1920
@@ -306,6 +319,13 @@ def classify_aspect(width: int, height: int, tolerance: float = 0.03) -> str:
     return f"{width}x{height}"
 
 
+def _to_int(value: Any) -> Optional[int]:
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
 def parse_ffprobe_data(data: Dict[str, Any]) -> Dict[str, Any]:
     """Parse raw ffprobe JSON into rotation-aware media metadata."""
     streams = data.get("streams") or []
@@ -347,9 +367,21 @@ def parse_ffprobe_data(data: Dict[str, Any]) -> Dict[str, Any]:
             except (TypeError, ValueError):
                 continue
 
+    # The container can outlast the picture (audio tail); frame grabs must stay inside the video.
+    video_duration = duration
+    stream_duration = video_stream.get("duration")
+    if stream_duration is not None and str(stream_duration) != "N/A":
+        try:
+            val = float(stream_duration)
+            if 0.0 < val < duration:
+                video_duration = val
+        except (TypeError, ValueError):
+            pass
+
     return {
         "width": width,
         "height": height,
+        "video_duration": round(video_duration, 3),
         "raw_width": raw_width,
         "raw_height": raw_height,
         "rotation": rotation,
@@ -359,6 +391,8 @@ def parse_ffprobe_data(data: Dict[str, Any]) -> Dict[str, Any]:
         "has_audio": audio_stream is not None,
         "video_codec": video_stream.get("codec_name"),
         "audio_codec": audio_stream.get("codec_name") if audio_stream else None,
+        "audio_sample_rate": _to_int(audio_stream.get("sample_rate")) if audio_stream else None,
+        "audio_channels": _to_int(audio_stream.get("channels")) if audio_stream else None,
     }
 
 
@@ -556,6 +590,94 @@ def parse_ebur128(stderr: str) -> Dict[str, Optional[float]]:
         "true_peak_dbtp": true_peak,
         "lra_lu": lra,
     }
+
+
+def parse_frame_stats(stderr: str, key: str) -> List[float]:
+    """Read one signalstats key per frame from `metadata=mode=print` log lines."""
+    # Near-zero values print as 6.12745e-05; without the exponent they read as 6.1.
+    pattern = re.compile(
+        rf"lavfi\.signalstats\.{re.escape(key)}=(-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)"
+    )
+    values: List[float] = []
+    for match in pattern.finditer(stderr):
+        try:
+            values.append(float(match.group(1)))
+        except ValueError:
+            continue
+    return values
+
+
+def find_frame_pops(diffs: Sequence[float], fps: float) -> List[Dict[str, Any]]:
+    """Find one-frame pops: two adjacent difference spikes between ordinary frames.
+
+    `diffs[i]` is the change from frame i to frame i + 1, so a stray frame k
+    shows as spikes at i = k - 1 (into it) and i = k (out of it). A hard cut is
+    a single spike and is not reported.
+    """
+    pops: List[Dict[str, Any]] = []
+    if fps <= 0.0:
+        return pops
+    i = 0
+    while i + 1 < len(diffs):
+        first, second = diffs[i], diffs[i + 1]
+        if first >= POP_MIN_DIFF and second >= POP_MIN_DIFF:
+            limit = POP_NEIGHBOR_RATIO * min(first, second)
+            before = diffs[i - 1] if i - 1 >= 0 else 0.0
+            after = diffs[i + 2] if i + 2 < len(diffs) else 0.0
+            if before < limit and after < limit:
+                frame = i + 1
+                pops.append({
+                    "frame": frame,
+                    "time": round(frame / fps, 3),
+                    "diff_in": round(first, 2),
+                    "diff_out": round(second, 2),
+                })
+                i += 2
+                continue
+        i += 1
+    return pops
+
+
+def find_flat_runs(
+    luma_ranges: Sequence[float], fps: float, duration: float
+) -> List[Dict[str, Any]]:
+    """Find runs of uniform-colour frames away from the head and tail."""
+    runs: List[Dict[str, Any]] = []
+    if fps <= 0.0:
+        return runs
+    start: Optional[int] = None
+    for index, value in enumerate(list(luma_ranges) + [float("inf")]):
+        if value <= FLAT_MAX_LUMA_RANGE:
+            if start is None:
+                start = index
+            continue
+        if start is None:
+            continue
+        count = index - start
+        t_start = start / fps
+        t_end = index / fps
+        inside = t_start >= FLAT_EDGE_GUARD_S and t_end <= max(0.0, duration - FLAT_EDGE_GUARD_S)
+        if count >= FLAT_MIN_FRAMES and inside:
+            runs.append({
+                "start_frame": start,
+                "frames": count,
+                "start": round(t_start, 3),
+                "end": round(t_end, 3),
+            })
+        start = None
+    return runs
+
+
+def measure_opening_still(diffs: Sequence[float], fps: float) -> float:
+    """Longest run of unchanged frames inside the opening window, in seconds."""
+    if fps <= 0.0:
+        return 0.0
+    window = diffs[: max(0, int(round(OPENING_WINDOW_S * fps)))]
+    longest = current = 0
+    for value in window:
+        current = current + 1 if value <= STILL_MAX_DIFF else 0
+        longest = max(longest, current)
+    return round(longest / fps, 3)
 
 
 def merge_intervals(intervals: Sequence[Tuple[float, float]]) -> List[Tuple[float, float]]:
@@ -1058,6 +1180,50 @@ def detect_video_defects(
     blacks = parse_blackdetect(proc.stderr)
     freezes = parse_freezedetect(proc.stderr, duration=duration)
     return blacks, freezes
+
+
+def detect_frame_defects(
+    video_path: Path,
+    ffmpeg_bin: str,
+    fps: float,
+    duration: float,
+    use_hyperframes: bool = False,
+) -> Dict[str, Any]:
+    """Scan every frame for one-frame pops, flat-colour gaps and a still opening.
+
+    One decode pass over a small area-averaged copy: signalstats reports the
+    luma range of each frame and its mean absolute difference from the previous
+    one (YDIF). blackdetect and freezedetect miss all three defects.
+    """
+    graph = (
+        f"scale={FRAME_SCAN_WIDTH}:-2:flags=area,format=yuv420p,signalstats,"
+        "metadata=mode=print:key=lavfi.signalstats.YMIN,"
+        "metadata=mode=print:key=lavfi.signalstats.YMAX,"
+        "metadata=mode=print:key=lavfi.signalstats.YDIF"
+    )
+    proc = run_process(
+        [
+            ffmpeg_bin,
+            "-hide_banner",
+            "-i", str(video_path),
+            "-vf", graph,
+            "-an",
+            "-f", "null",
+            "-",
+        ],
+        use_hyperframes=use_hyperframes,
+    )
+    ymin = parse_frame_stats(proc.stderr, "YMIN")
+    ymax = parse_frame_stats(proc.stderr, "YMAX")
+    # YDIF entry n is the change into frame n; drop entry 0 so diffs[i] is i -> i + 1.
+    diffs = parse_frame_stats(proc.stderr, "YDIF")[1:]
+    ranges = [hi - lo for lo, hi in zip(ymin, ymax)]
+    return {
+        "frames_scanned": len(ranges),
+        "pops": find_frame_pops(diffs, fps),
+        "flat_runs": find_flat_runs(ranges, fps, duration),
+        "opening_still_s": measure_opening_still(diffs, fps),
+    }
 
 
 def detect_audio_metrics(
@@ -1666,6 +1832,7 @@ def cmd_qa(args: argparse.Namespace) -> int:
     media = probe_video(video_path, ffprobe_bin, use_hyperframes=use_hf)
     duration = float(media["duration"])
     fps = float(media["fps"])
+    picture_duration = float(media.get("video_duration") or duration)
 
     decode_ok, decode_errors = run_decode_check(
         video_path, ffmpeg_bin, use_hyperframes=use_hf
@@ -1676,6 +1843,11 @@ def cmd_qa(args: argparse.Namespace) -> int:
     _silences, loudness = detect_audio_metrics(
         video_path, ffmpeg_bin, duration, bool(media["has_audio"]), use_hyperframes=use_hf
     )
+    frame_scan: Optional[Dict[str, Any]] = None
+    if not args.no_frame_scan:
+        frame_scan = detect_frame_defects(
+            video_path, ffmpeg_bin, fps, duration, use_hyperframes=use_hf
+        )
 
     duration_check: Dict[str, Any] = {
         "checked": args.expected_duration is not None,
@@ -1698,14 +1870,14 @@ def cmd_qa(args: argparse.Namespace) -> int:
         video_path=video_path,
         dest_path=qa_sheet_path,
         ffmpeg_bin=ffmpeg_bin,
-        duration=duration,
+        duration=picture_duration,
         fps=fps,
         apply_safe_zone_9x16=apply_safe_zone,
         use_hyperframes=use_hf,
     )
     motion_path = out_dir / "motion-delta.jpg"
     render_motion_delta(
-        video_path, motion_path, ffmpeg_bin, fps, duration, use_hyperframes=use_hf
+        video_path, motion_path, ffmpeg_bin, fps, picture_duration, use_hyperframes=use_hf
     )
 
     defects: List[str] = []
@@ -1717,10 +1889,24 @@ def cmd_qa(args: argparse.Namespace) -> int:
         defects.append("duration_drift")
     if vtt_leaks:
         defects.append("vtt_leaks")
+    if frame_scan and frame_scan["pops"]:
+        defects.append("frame_pop")
+    if frame_scan and frame_scan["flat_runs"]:
+        defects.append("flat_frames")
+    sample_rate = media.get("audio_sample_rate")
+    if media["has_audio"] and sample_rate is not None and sample_rate < MIN_DELIVERY_SAMPLE_RATE:
+        defects.append("audio_sample_rate_low")
 
     warnings: List[str] = []
     if freezes:
         warnings.append(f"freeze_frames_detected ({len(freezes)})")
+    if frame_scan and frame_scan["opening_still_s"] > OPENING_MAX_STILL_S:
+        warnings.append(f"opening_still_for_{frame_scan['opening_still_s']}s")
+    if media["has_audio"] and media.get("audio_channels") == 1:
+        warnings.append("audio_is_mono")
+    tail_s = round(duration - picture_duration, 3)
+    if fps > 0.0 and tail_s > 2.0 / fps:
+        warnings.append(f"audio_outlasts_picture_by_{tail_s}s")
     if args.safe_zone_9x16 and media["aspect"] != "9:16":
         warnings.append(f"safe_zone_9x16_skipped_for_aspect_{media['aspect']}")
 
@@ -1739,6 +1925,7 @@ def cmd_qa(args: argparse.Namespace) -> int:
         "black_intervals": blacks,
         "freeze_intervals": freezes,
         "ebur128": loudness,
+        "frame_scan": frame_scan,
         "duration_check": duration_check,
         "vtt": {
             "checked": vtt_path is not None,
@@ -1761,8 +1948,12 @@ def cmd_qa(args: argparse.Namespace) -> int:
         print(
             f"QA {status}: {video_path.name} ({media['width']}x{media['height']}, "
             f"{duration:.2f}s, blacks={len(blacks)}, freezes={len(freezes)}, "
+            f"pops={len(frame_scan['pops']) if frame_scan else 'skipped'}, "
+            f"flat_runs={len(frame_scan['flat_runs']) if frame_scan else 'skipped'}, "
             f"vtt_leaks={len(vtt_leaks)})"
         )
+        for warning in warnings:
+            print(f"QA warning: {warning}")
         print(f"QA report written to {out_dir / 'qa.json'}")
 
     return 0 if passed else 1
@@ -1895,6 +2086,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--vtt",
         metavar="CAPTIONS_VTT",
         help="Optional local WebVTT file to scan for potential secret/PII leaks.",
+    )
+    p_qa.add_argument(
+        "--no-frame-scan",
+        action="store_true",
+        help="Skip the per-frame pop, flat-colour and still-opening scan (one extra decode pass).",
     )
     p_qa.add_argument("--json", action="store_true", help="Print JSON result to stdout.")
     p_qa.set_defaults(handler=cmd_qa)

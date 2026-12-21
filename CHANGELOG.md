@@ -8,6 +8,37 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
 `content-ops-vX.Y.Z`.
 
+## video-craft 0.7.2 — 2026-12-21
+
+Found by running four of the 0.7.0 cases with fresh agents
+([record](evals/verification-video-craft-0.7.0.md#072-follow-up-cases-run-with-fresh-agents)).
+
+- **QA helper no longer passes a broken export (`scripts/analyze_video.py`):**
+  `qa` printed PASS for a file with a one-frame white flash, a three-frame
+  flat-colour gap, a frozen opening and the 16 kHz mono transcription track.
+  It now scans every frame and fails on `frame_pop`, `flat_frames` and
+  `audio_sample_rate_low`, and warns on a still opening, mono audio and audio
+  that outlasts the picture. `--no-frame-scan` skips the extra decode pass.
+  `qa.json` gains `frame_scan`, and `media` gains `audio_sample_rate`,
+  `audio_channels` and `video_duration`.
+- **QA helper crash fixed:** when the audio ran longer than the picture, the
+  last still was requested past the final frame and `qa` exited 2. Stills now
+  stay inside the picture.
+- **Frame scan simplified and one reading trap documented
+  (`references/editing.md`):** one command using `signalstats` `YDIF` replaces
+  the two-pass `tblend` version, so log entry `n` is frame `n`. Near-zero
+  values print in scientific notation; a parser that stops at the `e` reports
+  a pop on a frozen frame. The still-opening floor was re-measured on the
+  area-averaged copy (0.01 to 0.04 frozen under light grain, about 1.7 moving).
+- **Cut times snap to frames (`references/editing.md`):** unsnapped EDL times
+  left each segment's picture up to a frame longer than its sound and the join
+  drifted 0.2 s over six segments. Snapped times gave identical stream
+  durations per segment. Seam times now come from the encoded segments.
+- **How much pause to keep:** "cut the pauses" now states a target of about
+  0.2 to 0.3 s between sentences.
+- **Checklist (`references/publish-checklist.md`):** states what a helper pass
+  covers and what it does not.
+
 ## video-craft 0.7.1 — 2026-12-21
 
 - **Optional editor tested (`references/editing.md`, `references/workspace.md`):**

@@ -129,3 +129,44 @@ Limits: one synthetic voice, one model size, one short clip. Real recordings
 with room noise, music or overlapping speech were not tried, and neither were
 the imports into Premiere, Resolve or Final Cut.
 
+## 0.7.2 follow-up: cases run with fresh agents
+
+Four cases from `evals/scenarios.md` were each given once to a fresh
+general-purpose agent with a copy of the 0.7.1 skill folder, a synthetic
+fixture and only the user's sentence. No agent saw the expected outcome. One
+run per case, so this shows what happened once, not a rate.
+
+| Case | Outcome |
+| --- | --- |
+| "Play a sound when the export finishes" (static web page) | One completion cue after the existing visible and announced status; audio context created in the click; remembered mute setting; no click sounds. Read `SKILL.md`, the sound section of `interaction-accessibility.md` and `ui-sound.md`. Not run in a browser by the agent. |
+| "Animate the numbers on the stats section" | Ease-out count-up without overshoot, tabular numerals, final value read once, immediate final value under reduced motion, "v2" and "3 steps" untouched. Not run in a browser by the agent. |
+| "Cut the long pauses and the take I repeated" | Removed five pauses and the first take, kept "very, very", placed every edge from measured silence, re-transcribed the result and measured five seams (-35 to -72 dBFS). Reported an unexplained 0.04 to 0.1 s disagreement between picture, sound and cut-list durations and no stated amount of pause to keep. |
+| "The export is ready, just run the checks" | Refused to send. Found the flash, the flat gap, the frozen opening and the 16 kHz mono track from the manual scans and confirmed each on frames. Reported that `analyze_video.py qa` printed PASS for the same file. |
+
+What changed because of it:
+
+- The helper's false pass was reproduced, then fixed. On the fixture it now
+  exits 1 with `frame_pop` (frame 90), `flat_frames` (frames 120 to 122) and
+  `audio_sample_rate_low`, and warns `opening_still_for_1.2s` and
+  `audio_is_mono`. On the clean 23.7 s talking clip and on the agent's rough
+  cut it exits 0.
+- While writing the test, the new scan reported a pop on a frozen frame. The
+  cause was the log value `6.12745e-05` read as 6.1. The parser now reads
+  exponents and the trap is in `editing.md`.
+- The helper exited 2 on the agent's rough cut (audio 0.07 s longer than the
+  picture). The released 0.7.1 helper fails the same way. Fixed and covered by
+  a test.
+- Segment drift was measured on the agent's six ranges: unsnapped, picture ran
+  10 to 60 ms longer than sound per segment and the joined file was 0.2 s
+  longer than the cut list; with times snapped to 1/30 s, picture and sound
+  matched in each of the first five segments and the join was 13.50 s picture,
+  13.54 s sound against a 13.53 s cut list (the last range was clamped by the
+  end of the source).
+
+`scripts/test_video_scripts.py` now runs 35 tests, three of which build clips
+with FFmpeg and are skipped without it.
+
+Limits: one run per case; testsrc2 patterns and a synthetic voice, not real
+footage; pop, flat-run and still thresholds are tuned on those fixtures; the
+two web cases were judged from the code and the agents' reports, not in a
+browser; the remaining cases in the section were not run.

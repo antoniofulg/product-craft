@@ -388,6 +388,173 @@ class TestFfmpegParsersAndBuilders(unittest.TestCase):
         self.assertIn("875/1080", sz)
 
 
+class TestFrameDefectScan(unittest.TestCase):
+    def test_parse_frame_stats_reads_one_key_in_order(self):
+        log = (
+            "[Parsed_metadata_3 @ 0x1] frame:0    pts:0       pts_time:0\n"
+            "[Parsed_metadata_3 @ 0x1] lavfi.signalstats.YMIN=16\n"
+            "[Parsed_metadata_4 @ 0x2] lavfi.signalstats.YMAX=235\n"
+            "[Parsed_metadata_7 @ 0x3] lavfi.signalstats.YDIF=1.75\n"
+            "[Parsed_metadata_3 @ 0x1] lavfi.signalstats.YMIN=48\n"
+            "[Parsed_metadata_7 @ 0x3] lavfi.signalstats.YDIF=6.12745e-05\n"
+        )
+        self.assertEqual(av.parse_frame_stats(log, "YMIN"), [16.0, 48.0])
+        self.assertEqual(av.parse_frame_stats(log, "YMAX"), [235.0])
+        # A frozen frame prints in scientific notation; it must not read as 6.1.
+        self.assertEqual(av.parse_frame_stats(log, "YDIF"), [1.75, 6.12745e-05])
+
+    def test_pop_is_two_adjacent_spikes_and_a_cut_is_not(self):
+        diffs = [1.5] * 10
+        diffs[4] = 109.0   # into the stray frame 5
+        diffs[5] = 108.0   # out of it
+        pops = av.find_frame_pops(diffs, fps=30.0)
+        self.assertEqual([p["frame"] for p in pops], [5])
+        self.assertAlmostEqual(pops[0]["time"], 5 / 30.0, places=3)
+
+        hard_cut = [1.5] * 10
+        hard_cut[4] = 90.0
+        self.assertEqual(av.find_frame_pops(hard_cut, fps=30.0), [])
+
+    def test_busy_neighbors_and_flat_gap_edges_are_not_pops(self):
+        montage = [40.0, 42.0, 41.0, 43.0, 40.0]      # fast cutting, no quiet neighbors
+        self.assertEqual(av.find_frame_pops(montage, fps=30.0), [])
+        flat_gap = [1.7, 79.0, 0.02, 0.02, 79.0, 1.7]  # entry and exit are not adjacent
+        self.assertEqual(av.find_frame_pops(flat_gap, fps=30.0), [])
+        self.assertEqual(av.find_frame_pops([50.0, 50.0], fps=0.0), [])
+
+    def test_flat_runs_need_two_frames_and_ignore_head_and_tail(self):
+        ranges = [180.0] * 180
+        for i in (0, 1, 2):          # head: inside the edge guard
+            ranges[i] = 2.0
+        ranges[60] = 2.0             # single frame: too short
+        for i in (120, 121, 122):    # the real gap
+            ranges[i] = 2.0
+        for i in (177, 178, 179):    # tail: inside the edge guard
+            ranges[i] = 2.0
+        runs = av.find_flat_runs(ranges, fps=30.0, duration=6.0)
+        self.assertEqual(len(runs), 1)
+        self.assertEqual(runs[0]["start_frame"], 120)
+        self.assertEqual(runs[0]["frames"], 3)
+        self.assertAlmostEqual(runs[0]["start"], 4.0, places=3)
+
+    def test_opening_still_measures_longest_run_in_window(self):
+        frozen = [0.02] * 36 + [1.7] * 60
+        self.assertAlmostEqual(av.measure_opening_still(frozen, fps=30.0), 1.2, places=3)
+        moving = [1.7] * 96
+        self.assertEqual(av.measure_opening_still(moving, fps=30.0), 0.0)
+        late_hold = [1.7] * 60 + [0.02] * 60      # a hold after the window is not an opening
+        self.assertEqual(av.measure_opening_still(late_hold, fps=30.0), 0.0)
+
+    def test_probe_reports_audio_rate_and_channels(self):
+        data = {
+            "format": {"duration": "6.0"},
+            "streams": [
+                {"codec_type": "video", "codec_name": "h264", "width": 540, "height": 960,
+                 "avg_frame_rate": "30/1", "r_frame_rate": "30/1"},
+                {"codec_type": "audio", "codec_name": "aac", "sample_rate": "16000", "channels": 1},
+            ],
+        }
+        media = av.parse_ffprobe_data(data)
+        self.assertEqual(media["audio_sample_rate"], 16000)
+        self.assertEqual(media["audio_channels"], 1)
+        self.assertEqual(media["video_duration"], 6.0)
+
+    def test_video_duration_is_the_picture_when_audio_runs_longer(self):
+        data = {
+            "format": {"duration": "13.603"},
+            "streams": [
+                {"codec_type": "video", "codec_name": "h264", "width": 1280, "height": 720,
+                 "avg_frame_rate": "30/1", "duration": "13.533333"},
+                {"codec_type": "audio", "codec_name": "aac", "sample_rate": "48000",
+                 "channels": 2, "duration": "13.603"},
+            ],
+        }
+        media = av.parse_ffprobe_data(data)
+        self.assertEqual(media["duration"], 13.603)
+        self.assertEqual(media["video_duration"], 13.533)
+        # The last still must land on a real frame, not in the audio-only tail.
+        self.assertLess(av.compute_qa_timestamps(media["video_duration"], 30.0)[-1], 13.5)
+
+
+@unittest.skipUnless(HAS_FFMPEG, "ffmpeg and ffprobe are required")
+class TestFrameDefectScanIntegration(unittest.TestCase):
+    def _make(self, tmp, name, vf, audio_args):
+        path = Path(tmp) / name
+        cmd = [
+            FFMPEG_BIN, "-v", "error", "-y",
+            "-f", "lavfi", "-i", "testsrc2=s=270x480:r=30:d=4",
+            "-f", "lavfi", "-i", "sine=f=220:d=4",
+            "-vf", vf, "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", *audio_args, str(path),
+        ]
+        subprocess.run(cmd, check=True, stdin=subprocess.DEVNULL)
+        return path
+
+    def test_qa_fails_on_pop_flat_gap_and_scratch_audio(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = self._make(
+                tmp, "bad.mp4",
+                "tpad=start_mode=clone:start_duration=1.2,trim=duration=4,"
+                "drawbox=enable='eq(n,60)':color=white:t=fill,"
+                "drawbox=enable='between(n,75,77)':color=0x202830:t=fill,"
+                "noise=c0s=3:c0f=t",
+                ["-ar", "16000", "-ac", "1"],
+            )
+            out = Path(tmp) / "qa_bad"
+            stdout = io.StringIO()
+            with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(io.StringIO()):
+                code = av.main(["qa", str(bad), "--out", str(out)])
+            self.assertEqual(code, 1)
+            report = json.loads((out / "qa.json").read_text())
+            self.assertIn("frame_pop", report["defects"])
+            self.assertIn("flat_frames", report["defects"])
+            self.assertIn("audio_sample_rate_low", report["defects"])
+            self.assertEqual([p["frame"] for p in report["frame_scan"]["pops"]], [60])
+            self.assertEqual(report["frame_scan"]["flat_runs"][0]["start_frame"], 75)
+            self.assertGreater(report["frame_scan"]["opening_still_s"], 1.0)
+            self.assertTrue(any(w.startswith("opening_still_for_") for w in report["warnings"]))
+            self.assertIn("audio_is_mono", report["warnings"])
+
+    def test_qa_passes_clean_clip_and_can_skip_the_scan(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            good = self._make(tmp, "good.mp4", "noise=c0s=3:c0f=t", ["-ar", "48000", "-ac", "2"])
+            out = Path(tmp) / "qa_good"
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                code = av.main(["qa", str(good), "--out", str(out)])
+            self.assertEqual(code, 0)
+            report = json.loads((out / "qa.json").read_text())
+            self.assertEqual(report["defects"], [])
+            self.assertEqual(report["frame_scan"]["pops"], [])
+            self.assertEqual(report["frame_scan"]["flat_runs"], [])
+
+            out_skip = Path(tmp) / "qa_skip"
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                code = av.main(["qa", str(good), "--out", str(out_skip), "--no-frame-scan"])
+            self.assertEqual(code, 0)
+            self.assertIsNone(json.loads((out_skip / "qa.json").read_text())["frame_scan"])
+
+    def test_qa_survives_audio_longer_than_picture(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "tail.mp4"
+            subprocess.run(
+                [
+                    FFMPEG_BIN, "-v", "error", "-y",
+                    "-f", "lavfi", "-i", "testsrc2=s=270x480:r=30:d=3",
+                    "-f", "lavfi", "-i", "sine=f=220:d=3.3",
+                    "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-ar", "48000", "-ac", "2", str(path),
+                ],
+                check=True, stdin=subprocess.DEVNULL,
+            )
+            out = Path(tmp) / "qa_tail"
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                code = av.main(["qa", str(path), "--out", str(out)])
+            self.assertEqual(code, 0)
+            self.assertTrue((out / "qa_sheet.jpg").is_file())
+            report = json.loads((out / "qa.json").read_text())
+            self.assertTrue(any(w.startswith("audio_outlasts_picture_by_") for w in report["warnings"]))
+
+
 class TestSafetyAndCliContracts(unittest.TestCase):
     def _run_cli(self, argv):
         stdout = io.StringIO()

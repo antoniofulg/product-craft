@@ -338,7 +338,7 @@ the system-temp default workspace.
 ### Mort1d motion-graphics-skills
 
 Adopted: frame-difference defect checks (one-frame pop, flat-colour gap, still
-opening), re-derived on FFmpeg's `tblend` and `signalstats` instead of the
+opening), re-derived on FFmpeg's `signalstats` instead of the
 upstream decoder; the out-of-order determinism comparison; the ban on scene
 counters and HUD chrome; counters without overshoot; the plan lint (first
 event, gaps, end-card hold) as starting points; the leftover-template and

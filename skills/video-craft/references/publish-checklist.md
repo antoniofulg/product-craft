@@ -72,7 +72,12 @@ visual review:
   [web-presentation](web-presentation.md)) and confirm deterministic renders
   (the same frame at the same timestamp on re-run).
 - **Local helper:** optionally run [`analyze_video.py`](../scripts/analyze_video.py)
-  in `qa` mode to execute Tier 1 scans and generate Tier 2 stills locally.
+  in `qa` mode to execute Tier 1 scans and generate Tier 2 stills locally. It
+  fails on decode errors, black frames, one-frame pops, flat-colour gaps,
+  audio under 44.1 kHz, duration drift and caption leaks, and warns on
+  freezes, a still opening and mono audio. A pass from the helper covers those
+  items only: seams, loudness against the target, safe zones, captions and the
+  ear-check are still on this list.
 
 ### Tier 2 — Diagnostic visual artifacts
 

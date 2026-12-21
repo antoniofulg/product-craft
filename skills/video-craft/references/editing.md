@@ -202,7 +202,10 @@ least reliable ones in the file, so measure the pause instead of trusting them.
   unverified and put its timestamp on the ear-check list.
 - **Only sentence breaks and restarts move.** Inside a sentence the edge
   follows the word times plus the usual padding.
-- **Leave room tone.** Keep the speaker's own pause before the removed words
+- **Leave room tone, and leave a beat.** "Cut the pauses" means shorten them,
+  not remove them: aim for about 0.2 to 0.3 s of pause between sentences in
+  the result (roughly 0.1 s kept on each side of a cut), more before a
+  punchline or a number. Keep the speaker's own pause before the removed words
   and about 0.1 s of room tone before the next ones. Keep at least 60 ms of
   audio on each kept side so the seam check below has something to measure.
 - **Detect immediate retakes by rule, then confirm.** A retake is a phrase of
@@ -230,7 +233,8 @@ round, measure both sides of every hard cut and look at the picture jump:
 ffmpeg -hide_banner -ss <T-0.06> -t 0.12 -i work/rough.mp4 -vn \
   -af astats=measure_overall=Peak_level:measure_perchannel=none -f null - 2>&1 | grep "Peak level"
 
-# Last frame before and first frame after the seam, side by side
+# Last frame before and first frame after the seam, side by side.
+# Start one frame early (T - 0.033 at 30 fps); the tile filter gathers two frames into one image.
 ffmpeg -ss <T-1/fps> -i work/rough.mp4 -frames:v 1 -vf "scale=320:-2,tile=2x1" work/seam_<n>.jpg
 ```
 
@@ -240,7 +244,9 @@ not a verdict; a cut inside steady room noise can read loud and be fine. Put
 every flagged seam's timestamp in the ear-check list of the
 [listening gate](audio.md#listening-gate), and read the frame pairs for a jump
 that looks like a glitch rather than a cut. Seam times come from the running
-sum of the EDL durations. The threshold and the 60 ms window follow the same
+sum of the **encoded segment durations** (`ffprobe` each `seg_*.mp4`), which
+equals the EDL sum only when the cut times sit on frame boundaries
+([EDL](#edl-csv-to-commands)). The threshold and the 60 ms window follow the same
 MakeMyClip check.
 
 ### Optional tool: a transcript-indexed editor
@@ -352,6 +358,18 @@ while IFS=, read -r id src tin tout note; do
 done < work/edl.csv
 ffmpeg -y -f concat -safe 0 -i work/list.txt -c copy work/rough.mp4
 ```
+
+**Snap every `in` and `out` to a frame boundary** before running the loop
+(`round(t * fps) / fps`, so multiples of 0.0333 s at 30 fps), and clamp the
+last `out` to the source duration. Video can only end on a frame, so an
+unsnapped cut makes each segment's picture up to one frame longer than its
+sound; the join then pads the gap and the error adds up. Measured here on six
+segments: 10 to 60 ms of mismatch per segment and 0.2 s of total drift
+against the EDL unsnapped, and identical picture and sound durations per
+segment once snapped. After the join, compare the two stream durations
+(`ffprobe -show_entries stream=codec_type,duration`): they should agree within
+about a frame, and with the EDL sum. In a flat project folder the `source` column is
+`raw/<clip>.mp4`, not `../../raw/`.
 
 Every segment shares codec, size, rate and sample rate, so the join needs no
 re-encode. Reset timestamps (`setpts=PTS-STARTPTS`, `asetpts=PTS-STARTPTS`)
@@ -586,39 +604,47 @@ ffmpeg -i exports/<file>.mp4 -vf "blackdetect=d=0.1:pix_th=0.10,freezedetect=n=-
 ffmpeg -i exports/<file>.mp4 -frames:v 1 work/check_first.png
 ffmpeg -ss 00:00:05 -i exports/<file>.mp4 -frames:v 1 work/check_mid.png
 
-# Frame-to-frame change (mean absolute luma difference, 0-255) and luma range per frame
+# Per frame: change from the previous frame (YDIF, mean absolute luma difference, 0-255) and luma range
 ffmpeg -v error -i exports/<file>.mp4 -vf \
-  "scale=96:-2,format=yuv420p,tblend=all_mode=difference,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=work/framediff.txt" \
-  -an -f null -
-ffmpeg -v error -i exports/<file>.mp4 -vf \
-  "scale=96:-2,format=yuv420p,signalstats,metadata=print:key=lavfi.signalstats.YMIN:file=work/ymin.txt,metadata=print:key=lavfi.signalstats.YMAX:file=work/ymax.txt" \
+  "scale=96:-2:flags=area,format=yuv420p,signalstats,metadata=print:key=lavfi.signalstats.YDIF:file=work/framediff.txt,metadata=print:key=lavfi.signalstats.YMIN:file=work/ymin.txt,metadata=print:key=lavfi.signalstats.YMAX:file=work/ymax.txt" \
   -an -f null -
 ```
 
 Read the two logs for three defects that `blackdetect` and `freezedetect` miss
 (checks adapted from `motion-graphics-skills`, MIT; see SOURCES; the pattern
-and thresholds below were re-derived and tried here on a synthetic clip, so
-treat the numbers as starting points and confirm every hit on extracted frames):
+and thresholds below were re-derived and tried here on synthetic clips, so
+treat the numbers as starting points and confirm every hit on extracted
+frames). The helper runs the same scan and fails on the first two:
+`python3 -I scripts/analyze_video.py qa <file> --out work/qa`. Two traps when
+reading the logs by hand. Entry `n` of `framediff.txt` is the change **into**
+frame `n` (entry 0 is always 0), so a stray frame `n` shows at entries `n` and
+`n + 1`. And near-zero values print in scientific notation
+(`YDIF=6.12745e-05`): parse them as floats, because a pattern that stops at
+the `e` reads 6.1 and reports a pop on a frozen frame, which happened here.
 
 - **One-frame pop:** a hard cut is one spike in `framediff.txt`; a stray flash
   frame is **two adjacent spikes** (into the wrong frame and out of it) with
   ordinary values on both sides. Flag two neighbors above about 4 whose
-  surrounding frames are under about a third of the smaller spike.
+  surrounding frames are under about a third of the smaller spike. A pop that
+  lands exactly on a planned scene change is still a pop: a cut has one spike.
 - **Flat-frame gap:** two or more consecutive frames where `YMAX - YMIN` is
   under about 16 are a uniform colour: a hole between scene windows, a missing
   layer or an unrendered canvas. Ignore the first and last second and any
   deliberate solid card in the storyboard.
 - **Still opening:** when the storyboard says frame 0 moves, the differences
   inside the first 1.5 s should not sit at the noise floor for more than about
-  0.5 s. Film grain or encoder noise alone reads about 0.2 to 0.4 on this
-  scale, so compare against the floor measured on a deliberate hold in the
-  same file, never against zero.
+  0.5 s. With the area-averaged 96 px copy above, a frozen frame under light
+  film grain read 0.01 to 0.04 here and ordinary motion about 1.7, so 0.1 is a
+  workable "did not change" line; under heavy grain or with a different
+  scaler the floor rises, so measure it on a deliberate hold in the same file
+  before trusting the line.
 
 When grabbing a still near the end, clamp the time to the last video frame: if
 the audio outlasts the picture, a grab in the tail can write nothing and
 report success.
 
-Expect h264 High, `yuv420p`, 1080x1920, `r_frame_rate` equal to
+Expect h264 High, `yuv420p`, the storyboard's frame size (1080x1920 for the
+social master), `r_frame_rate` equal to
 `avg_frame_rate`, aac at 48000 Hz with the source's channel count (a 16 kHz
 mono track means the Whisper scratch file was muxed; see
 [audio](audio.md#attach-to-the-picture)), zero full-stream decode errors, no
