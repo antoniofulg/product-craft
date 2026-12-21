@@ -14,6 +14,12 @@ behavior changes, use `evals/trigger-queries.json` or `evals/scenarios.md` with
 the same inputs before and after. The validator checks fixture structure, not
 model behavior. Helper tests and isolated install instructions are in README.md.
 
+Internal maintainer skills live in `tools/skills/` (registered for Antigravity
+via `.agents/skills.json`), never in `skills/` or `.agents/skills/`, so default
+`npx skills add . --list` exposes only the public packages (avoid `--full-depth`
+for public-only listings; Claude Code and Codex load them via explicit path or
+global symlinks).
+
 ## Protect handoff fixes
 
 Treat recurring user corrections and production handoffs as regression
