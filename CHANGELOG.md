@@ -8,6 +8,32 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
 `content-ops-vX.Y.Z`.
 
+## mobile-craft 0.3.0 — 2026-12-21
+
+Four durable interaction patterns from an owner design session for a native app.
+
+- **Tap budget (`references/interaction-and-gestures.md`):** repeated happy
+  paths take 1–2 taps, prefill from the last useful state, block completion
+  beside granular control, emphasis on the values the next action needs.
+- **Accelerator gestures (`references/interaction-and-gestures.md`):** when and
+  how to use trailing swipe (primary positive action), leading swipe (secondary
+  actions) and long-press, with directional lock, a free system edge zone,
+  clean cancel and an equivalent accessible control.
+- **Floating translucent bars (`references/platform-idioms.md`):** system
+  material first; transparent parent, translucent capsule, content padding so
+  cards slide behind it, contrast in Light and Dark; Android stays Material 3.
+- **Timers and continuous sessions (`references/architecture-and-resilience.md`):**
+  suppress timers and modals when the next action is immediate, derive time
+  from timestamps, reconcile open sessions from the last real event or a
+  system source.
+- Package checks only; the new scenarios were not exercised with agents.
+
+## frontend-craft 1.4.0 — 2026-12-21
+
+- **Tap budget for repeated flows (`references/components.md`):** 1–2 clicks
+  for a repeated happy path, prefill from the last useful state, an undoable
+  group-completion action beside the per-item control.
+
 ## frontend-craft 1.3.0 — 2026-12-21
 
 Fifteen generic UI rules from owner review feedback on a data-history concept,

@@ -14,6 +14,7 @@ every tap.
 | Sheets, dialogs and pickers | Decisions asked, validation rules and destructive warnings | **iOS:** native sheet detents (`medium`/`large`), grabber, wheel/inline date pickers, action sheets, centered alerts. **Android:** Material modal bottom sheets, Material date/time pickers, bottom/inline confirmation dialogs |
 | System bars and safe areas | Unobstructed controls and readable chrome in light and dark themes | **iOS:** status bar, Dynamic Island/notch and home indicator safe areas. **Android:** API 35+ edge-to-edge drawing behind transparent status and nav bars with explicit `WindowInsets` padding for both gesture nav and 3-button nav |
 | Controls and icons | Action meaning, state truthfulness and copy | Native switches, segmented controls, sliders, menus and platform icon language (SF Symbols style on iOS; Material Symbols style on Android) before hand-rolling custom views |
+| Floating bars and docks | Destinations, primary action and content never hidden behind chrome | **iOS:** translucent system material (Liquid Glass / vibrancy on current iOS). **Android:** Material 3 tonal surface with elevation; see [floating bars](#floating-translucent-bars-and-docks) |
 | Feedback and haptics | When a confirmation or error occurs | **iOS:** subtle Taptic impact/selection/notification classes. **Android:** discrete haptic constants respecting OEM vibration variance and user haptic toggles |
 | Notifications | Trigger relevance, quiet hours and deep-link destination | **iOS:** provisional/contextual authorization and Focus/summary respect. **Android:** granular Notification Channels (user-mutable per category) and API 33+ `POST_NOTIFICATIONS` runtime prompt |
 
@@ -45,6 +46,29 @@ contract when you do.
   screen and rotation. Switch bottom bars to navigation rails or two-pane
   layouts on tablet/unfolded widths instead of stretching single-column forms.
 
+## Floating translucent bars and docks
+
+Use the system bar, toolbar or material component first: it adopts the current
+OS material, such as Liquid Glass on current iOS, and its accessibility
+fallbacks. Check the platform's current documentation before hand-building one.
+A hand-built floating capsule on iOS follows these rules:
+
+- **Transparent parent.** The container around the capsule paints nothing: no
+  opaque fill and no gradient scrim that hides the content behind it. Only the
+  capsule has a surface.
+- **Translucent surface.** Blur plus saturation with a subtle specular edge,
+  using the system material where the stack exposes it. Do not stack two
+  translucent layers.
+- **Content slides behind it.** The scroll area extends under the capsule and
+  gets bottom padding of capsule height, its margin and the safe-area inset, so
+  the last card scrolls clear of it.
+- **Contrast in both themes.** Check labels and icons in Light and Dark over
+  the brightest and busiest content that can scroll behind, and with Reduce
+  Transparency and Increase Contrast, where the surface becomes solid.
+- **Android stays Material.** Use a Material 3 navigation bar, bottom app bar
+  or floating toolbar with a tonal surface and elevation. Do not port iOS glass
+  to Android; keep the same destinations and inset rules.
+
 ## Native versus WebView boundary
 
 Use native screens for core flows (onboarding, navigation, feeds, booking,
@@ -65,6 +89,8 @@ web-owned documents (help center articles, legal terms, legacy partner portals).
   bridges to untrusted URLs. Any web document rendered inside the WebView
   follows `frontend-craft`.
 
-Check: list which elements intentionally diverge between iOS and Android for
+Check: scroll the longest list to its end behind a floating bar in Light and
+Dark; the last item clears the bar and labels stay readable. List which
+elements intentionally diverge between iOS and Android for
 each new screen, verify both gesture and 3-button Android nav bars, and confirm
 no OAuth flow opens inside an embedded WebView.

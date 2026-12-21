@@ -42,6 +42,17 @@ around stack-neutral iOS + Android parity.
   `dickwu/apple-design-skill` / `justinwetch/HIGAgentSkills` (redistribute
   verbatim Apple HIG text).
 
+## Interaction and session additions (0.3.0)
+
+Independently authored guidance under CC BY 4.0, from the package owner's
+design session for a private native app: tap budget for repeated flows and
+accelerator gestures in [interaction and gestures](references/interaction-and-gestures.md),
+floating translucent bars in [platform idioms](references/platform-idioms.md),
+and timer and open-session reconciliation in
+[architecture and resilience](references/architecture-and-resilience.md). No
+third-party text, code or assets are bundled. Platform material names and APIs
+change between OS releases; verify them in official documentation.
+
 ## Regional store operations additions (0.2.0)
 
 Independently authored operational guidance under CC BY 4.0 in

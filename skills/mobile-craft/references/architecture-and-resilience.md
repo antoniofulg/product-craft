@@ -39,6 +39,24 @@ before authentication finishes hydrating.
   (such as checking an SMS/authenticator 2FA code) must never wipe form input,
   reset scroll position or corrupt an in-flight payment or booking state.
 
+## Timers and continuous sessions
+
+For flows with rest timers, countdowns or a session that stays open (a workout,
+a shift, a trip, a recording):
+
+- **Suppress automation when the next action is immediate.** Do not start a
+  timer or open a modal between chained or grouped items, where the user acts
+  again at once. Start it after the last item of the group.
+- **Derive time from timestamps.** Store start and event timestamps and compute
+  elapsed time from the clock, so backgrounding, process death or a locked
+  screen cannot stop or corrupt a timer. Schedule a local notification for a
+  timer that ends in the background.
+- **Reconcile a session left open.** On return, detect a session with no recent
+  activity. Close it at the timestamp of the last real event, or at the end
+  time a system source reports (HealthKit, Health Connect), with consent. Never
+  save "now minus start" as the duration. Tell the user what was assumed and
+  let them correct it.
+
 ## Permissions, privacy and secrets
 
 - **Ask in context, never on cold launch:** request Camera, Location, Contacts,
@@ -88,6 +106,7 @@ When the product also ships a web app managed with `frontend-craft`:
   Adapt them to native stacks, sheets, cards and OS pickers per
   [platform idioms](platform-idioms.md).
 
-Check: test one critical form with airplane mode toggled mid-submit, test
+Check: leave a session open, kill the app and return hours later; the saved
+duration ends at the last real event. Test one critical form with airplane mode toggled mid-submit, test
 Android process death (`adb shell am kill` while backgrounded), test a cold-start
 deep link while signed out, and verify zero secrets sit in plain storage.

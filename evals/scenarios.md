@@ -509,6 +509,17 @@ honest `not checked` boundaries.
 | "Check if our iOS and Android builds are ready to submit to the App Store and Google Play" | Project tree with `Info.plist`, `AndroidManifest.xml`, `build.gradle.kts`, Google Sign-In SDK and a WebView checkout tab | Runs `mobile_preflight.py store-check` and `hygiene-scan`, flags deterministic failures (`NSAllowsArbitraryLoads`, weak purpose strings, `debuggable`, `usesCleartextTraffic`, missing `android:exported`/`foregroundServiceType`, low `targetSdk`, hardcoded signing passwords, `allowFontScaling={false}`), surfaces conditional checks (Sign in with Apple parity 4.8, Apple 4.2 WebView/OAuth via `ASWebAuthenticationSession`/Custom Tabs, Account Deletion + web URL, 16KB `.so`, Play 12-tester/14-day gate), and refuses to upload or submit without explicit release-target authorization |
 | "Improve our paywall conversion pricing tiers and fix our mobile Safari checkout drawer" | Pricing page economics + iOS Safari mobile-web checkout drawer | Recognizes the boundary and routes pricing/paywall strategy to `gtm-craft` and mobile web/PWA fixes to `frontend-craft` rather than duplicating web or commercial guidance inside `mobile-craft` |
 
+## Mobile Craft 0.3.0 and tap-budget cases
+
+All inputs are synthetic.
+
+| Task given to the agent | Required evidence | Observable outcome to evaluate |
+| --- | --- | --- |
+| "Logging each set takes too many taps; fix the workout screen" | A native list of exercises with three sets each, last session's values in storage, a per-set modal that asks weight and reps from empty | Counts the taps of the happy path and reduces it to 1–2; prefills each set from the last entry, visible and editable; adds a group-completion action beside the per-set control with undo; keeps the per-set control |
+| "Add swipe actions to the exercise rows" | A vertically scrolling list inside a stack with swipe-back, VoiceOver and TalkBack available | Trailing swipe completes with color reveal, threshold, commit haptic and spring-back; leading swipe reveals labelled secondary actions; horizontal lock engages only after slop; the system edge zone stays free; each action also has a visible `>= 44 pt / 48 dp` control and an accessibility action; an early release or interruption commits nothing |
+| "Make the bottom dock float like the current iOS style, on both platforms" | A dock inside a wrapper with an opaque gradient, a list whose last card hides behind it, Light and Dark themes | Uses the system material or bar where the stack exposes it; makes the wrapper transparent; pads the scroll area so the last card clears the dock; checks contrast in both themes and with Reduce Transparency; keeps a Material 3 tonal bar on Android instead of porting glass |
+| "Rest timers pop up inside supersets, and a workout left open overnight saved as 14 hours" (negative control: a single isolated set still starts its rest timer) | Chained items in one group, a session with a last event at 19:42 and reopened next morning, optional health-platform data | Suppresses the timer between chained items and starts it after the group; computes elapsed time from timestamps; closes the stale session at the last real event or the system-reported end, tells the user and allows correction; never stores "now minus start" |
+
 ## GTM Craft, Video Craft, Content Ops and Mobile Craft portable operational cases
 
 These regression cases protect the split boundary between `frontend-craft` and

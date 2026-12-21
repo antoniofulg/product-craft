@@ -23,6 +23,49 @@ that compete with app gestures.
   actions while in flight, show pending state inside the button without resizing
   its width, and keep the screen responsive for cancel/back where safe.
 
+## Tap budget for repeated flows
+
+- **Count the taps of the happy path.** A flow the user repeats many times per
+  session (log a set, check an item, confirm a row) takes 1–2 taps. Count them
+  on the real screen and remove each tap that only confirms what the app
+  already knows.
+- **Prefill from the last useful state.** Start each value from memory: the
+  last entry for this item, the planned value or the previous row. Keep it
+  visible and editable, and never submit a prefilled value the user has not
+  seen.
+- **Offer block completion beside granular control.** When items usually
+  complete together, give one action that confirms the whole group next to the
+  per-item control, so nobody has to confirm item by item. Show what the batch
+  action will write and keep it undoable.
+- **Emphasize what the next action needs.** Give real visual weight to the
+  values that decide the immediate action and keep history and secondary
+  metadata quiet.
+
+## Accelerator gestures on frequent rows
+
+Swipes and long-press speed up high-frequency lists and cards. They are
+shortcuts over visible controls, never the only path.
+
+| Gesture | Use | Required feedback |
+| --- | --- | --- |
+| Swipe toward the trailing edge (right in LTR) | The primary positive action: complete, confirm, check in | Reveal the confirmation color and icon as the row moves; commit past a threshold or on a fast flick; confirmation haptic on commit; spring back when released early |
+| Swipe toward the leading edge (left in LTR) | Quick secondary actions: swap, edit, remove | Reveal labelled action buttons; a destructive action needs a full swipe with undo, or a second tap |
+| Long-press | Context menu, reorder or an advanced shortcut | Pressed feedback, then the native context menu or drag lift with an impact haptic |
+
+Follow the platform's own swipe-action component and direction conventions
+where they exist; mirror directions in RTL.
+
+- **Never hijack scroll or system gestures.** Lock to the horizontal axis only
+  after touch slop (`touch-action: pan-y` in web views), so a vertical scroll
+  never triggers a row swipe. Leave the system edge zone (~20–32 pt/dp) free
+  for swipe-back and Predictive Back.
+- **Cancel cleanly.** On gesture cancel, an interrupting sheet, a call or a
+  scroll takeover, the row springs back with no partial commit and no stuck
+  reveal.
+- **Keep an equivalent control.** Each gesture action also has a visible
+  button or menu item with a `>= 44 pt / 48 dp` target, exposed to VoiceOver
+  and TalkBack as a named or custom accessibility action.
+
 ## IME and keyboard avoidance
 
 Software keyboards break more mobile forms than any other interaction.
@@ -86,7 +129,10 @@ Use platform haptics sparingly so they retain meaning:
   budget vibration motors feel identical to iOS Taptic Engine (keep Android
   haptics shorter and more restrained).
 
-Check: exercise every form with the software keyboard open on both iOS and
+Check: count the taps of each repeated happy path. Complete a row by swipe, by
+its visible button and by screen reader; start a swipe diagonally, from the
+screen edge and release it early; none commits by accident. Exercise every form
+with the software keyboard open on both iOS and
 Android, test diagonal scrolling over horizontal strips, interrupt sheets at
 mid-travel, and verify Android Predictive Back dismisses sheets/dialogs before
 exiting the screen.
