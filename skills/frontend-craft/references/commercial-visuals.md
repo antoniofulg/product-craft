@@ -158,6 +158,34 @@ testable option, not a default: maintain readable numbers, currency, period and
 terms, and compare comprehension as well as purchases. Apply
 `gtm-craft`'s monetization reference for offer and complete-funnel decisions.
 
+### Single-offer value stacks and direct-response visual hierarchy (`full` mode)
+
+When a `full`-mode sales page sells a single product or 1–2 low-ticket options
+rather than multi-tier SaaS plans, keep the same surface discipline and proof
+honesty while adapting the visual grammar:
+
+- **VSL hero framing:** reserve a stable aspect-ratio container (`16:9` desktop,
+  readable `16:9` or `4:5`/`9:16` poster on mobile) with a crisp static
+  first-paint thumbnail, clear play affordance and captions support. Keep the
+  dominant headline and primary action (or scroll cue to offer) legible on
+  phones without sticky bars occluding video controls.
+- **Tangible value stack without card bloat:** show actual deliverables (real
+  pages, templates, product photos or UI captures) in scannable rows separated
+  by hairlines or one tinted summary container—avoid nested bordered boxes.
+  Show standalone reference values only when real and defensible.
+- **Reason-Why Pricing callout:** on low-ticket offers where an unexpectedly
+  low price can trigger skepticism, place a quiet, scannable callout right
+  beside or below the price explaining the true economic reason while keeping
+  full charged amount, currency, installments and payment methods unambiguous.
+- **Similarity-matched proof rhythm:** vary proof artifacts visually (one
+  featured attributable case + concise constraint-tagged quotes or PII-redacted
+  real captures) instead of a monotonous wall of identical cards or unreadable
+  screenshot dumps.
+- **Clean guarantee band:** treat risk reversal as a structured band beside the
+  final offer/CTA—one restrained emblem paired with plain-text refund steps and
+  a real support channel. Never add decorative fake security padlocks, invented
+  certification badges or fake countdown timers.
+
 ## Show the path and acknowledge useful progress
 
 At first use, show the useful result people can reach and make the next action

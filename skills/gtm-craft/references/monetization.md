@@ -43,6 +43,15 @@ testing whether paid options should lead. Put the core outcome early in feature
 lists and a relevant differentiator near the decision; preserve readable limits
 and consistent comparison rows between plans.
 
+For one-time, low-ticket or promotional entry offers, keep anchor hygiene
+strict: any reference or compare-at price must reflect a real, previously
+charged rate or a verifiable external alternative—never an invented "was/now"
+anchor. When an entry price sits below category norms, place the real economic
+explanation right beside the price (*Reason-Why Pricing* in
+[pricing economics](pricing-economics.md#neutralize-low-price-skepticism-and-frame-totals-honestly))
+and, when framing affordability against a daily unit or status-quo waste, keep
+the full billed total, currency and terms equally visible.
+
 ## Audit pricing pages on two axes
 
 Review public pricing pages for both human buyers and automated AI shopping or

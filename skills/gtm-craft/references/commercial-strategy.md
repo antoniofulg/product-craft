@@ -47,6 +47,16 @@ separate strategy document is unnecessary for a page review.
 - **Offer and proof:** actual capabilities, price/terms, credible demonstration
   and supplied evidence. The [claim inventory](copywriting.md#commercial-brief-and-claim-inventory)
   owns claim verification; reuse it when writing commercial copy.
+- **Offer motion and persuasion register (`light` vs. `full`):** classify the
+  commercial motion—B2B/B2C SaaS, professional/local service, or low-ticket /
+  infoproduct / impulse e-commerce—and declare the register. Default to
+  **`light` (consultative)**; activate **`full` (direct-response)** via
+  [direct-response persuasion](direct-response.md) automatically for
+  low-ticket/infoproduct/VSL/direct-sales campaigns or explicit requests (and
+  automatically run its 4-Role Offer Review Squad on complete commercial builds
+  or full-funnel audits). Keep all three hard floors intact in both modes: no
+  fabricated proof or fake scarcity/timers, no ToS-violating scrapers, and no
+  scaling on broken tracking.
 - **Baseline:** what is known about entry, abandonment, payment and subsequent
   use; distinguish observed behavior from assumptions. Ask only for facts whose
   absence blocks the task. Missing analytics still permits a useful review.
@@ -106,6 +116,25 @@ clarity or conversion friction without requiring `frontend-craft`:
 - **Handoff boundary:** once the commercial diagnosis identifies layout, visual
   hierarchy, form ergonomics or HTML/CSS defects, hand page implementation to
   `frontend-craft` (`landing-pages.md`, `commercial-visuals.md`, `checkout.md`).
+
+### Funnel-stage micro-decisions and objection allocation
+
+Every funnel surface sells **one micro-decision** and neutralizes a specific
+subset of the [10 universal objections](offer-brief.md#map-the-10-universal-objections-and-smoke-screens).
+When diagnosing drop-off or planning a full funnel, confirm each surface does
+its own job instead of dumping every objection onto a footer FAQ or checkout:
+
+| Funnel surface | Micro-decision sold | Priority objections neutralized | Strategy check (`light` vs. `full`) |
+| --- | --- | --- | --- |
+| **Paid / organic ad (0–3 s -> CTA)** | Earn a qualified click with aligned expectation | Timing (#6), past-sameness (#7), fit (#5), initial trust (#4), visual clarity (#10) | `light`: explicit 0–3 s ICP callout + real workflow leak. `full`: sharper curiosity/*open loop* + *pain recall*, respecting platform ad policies and matching Fold 1. |
+| **Landing / sales page (or VSL)** | Build emotional conviction + rational shield to commit | Clarity (#10), timing/inertia (#6/#3), past failures (#7), fit & trust (#5/#4), price/value (#1), shared approval (#8), risk (#9) | `light`: modular blocks matched to awareness + transparent plans. `full`: full 8-block arc (Hero/VSL -> Pain/Cost of Inaction -> Mechanism & Story -> Similarity Proof -> Value Stack -> Anchoring & ***Reason-Why Pricing*** -> 10-Objection FAQ -> Risk Reversal & real urgency). |
+| **Checkout & payment** | Complete payment with zero surprise or panic | Trust (#4), risk (#9), delivery/billing clarity (#10), payment friction (#1) | `light`: transparent cadence, trial timeline, cancel path, explicit opt-ins. `full`: fast local payment (Pix/installments), adjacent guarantee/support, optional 1–2 **unchecked-by-default** complementary order bumps. |
+| **Post-purchase (Thank-you / OTO)** | Lock *post-choice confidence*, reduce refunds, start first win | Delivery clarity (#10), buyer's remorse (#9), effort to start (#2) | `light`: confirmed summary -> immediate onboarding (`activation.md`). `full`: confirm primary order first + `<2 min` quick-win + optional ethical OTO (respectful decline, no *confirmshaming*, zero fake timers). |
+
+On **low-ticket offers (e.g., $7–$97 / R$ 19–97)**, audit explicitly for the
+**price–quality association trap**: an unexplained cheap price signals low
+quality or hidden catch. Require an honest ***Reason-Why Pricing*** rationale
+beside the price before testing further price cuts.
 
 ## Resolve commercial and implementation choices
 

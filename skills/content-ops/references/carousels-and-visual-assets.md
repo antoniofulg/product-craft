@@ -1,6 +1,6 @@
 # Carousels and static visual assets
 
-Read when planning, scripting, rendering or reviewing multi-slide social carousels (Instagram, LinkedIn PDF) and static social graphics. Claim substantiation and copy rules live in [offer brief](offer-brief.md) and [marketing copy](copywriting.md); independent verification lives in [maker-checker and fact-check](maker-checker-and-fact-check.md); approval binding before publishing lives in [autonomy and governance](autonomy-and-governance.md).
+Read when planning, scripting, rendering or reviewing multi-slide social carousels (Instagram, LinkedIn PDF) and static social graphics. Angle selection lives in [attention triggers](attention-triggers.md); claim substantiation and copy rules live in [offer brief](offer-brief.md) and [marketing copy](copywriting.md); `full`-mode direct-response persuasion lives in [direct-response persuasion](direct-response.md); independent verification lives in [maker-checker and fact-check](maker-checker-and-fact-check.md); approval binding before publishing lives in [autonomy and governance](autonomy-and-governance.md).
 
 ## 5 carousel narrative architectures
 
@@ -24,6 +24,35 @@ Apply these six rules to every carousel regardless of architecture:
 4. **One clear CTA on the final slide:** ask for one action aligned to the funnel stage (save for later, comment a keyword only if genuinely helpful, visit a specific URL, or read the linked resource)—never stack three competing asks.
 5. **Caption as an independent hook:** write the post caption so it hooks readers on its own and adds context (why this matters now, a brief story or the takeaway), rather than pasting slide 1 verbatim.
 6. **Judge success by saves and slide completion/drop-off:** optimize for saves, shares and swipe-through rate (especially slide 1→2 and slide 2→3 retention), not vanity likes.
+
+## Inter-slide tension, open loops and funnel bridges (`light` vs. `full`)
+
+Swipe retention across slides `1 -> 2 -> 3` determines whether the offer bridge
+on slides `N-1..N` is ever seen. Engineer deliberate **inter-slide open loops**
+while delivering real substance on every slide (never pad filler to force
+swipes):
+
+| Slide zone | Curiosity & persuasion job | Objections addressed | Transition rule |
+| --- | --- | --- | --- |
+| **Slide 1 (Cover)** | Create a concrete *information gap*, contrast or live-loss hook legible in `<1 s` | #6 Timing, #7 Sameness | Open a specific tension that starts paying off on Slide 2—never dump the entire punchline on the cover or use empty clickbait |
+| **Slide 2 (Pain / Stake bridge)** | Mirror verbatim buyer friction (*pain recall*) and confirm why it happens | #5 Fit, #6 Cost of inaction | Close with a natural micro-loop into the mechanism (*"The leak isn't traffic—it's step 2 ->"*) |
+| **Slides 3..N-2 (Mechanism)** | Deliver 1 complete takeaway per slide in causal order (`mistake -> root cause -> fix -> output`) | #7 Past failures, #10 Clarity, #2 Time | Link adjacent slides causally so swiping feels inevitable rather than like a flat list |
+| **Slide N-1 (Proof / Pivot / Bridge)** | Earn trust with literal proof or *Fairness Pivot*, then build the **3-Sentence Bridge** into the offer | #4 Trust, #5 Fit, #3 Inertia | Avoid the **broken-close error**: tie the lesson directly to the product (*"Do this manually in X hours, or start from the ready kit on the next slide ->"*) |
+| **Slide N (Single CTA) + Caption** | Convert conviction into one clear next action | #2 Effort, #9 Risk, #10 Clarity | One CTA only; write the caption as an independent micro-story pre-answering one core objection (e.g., time or *Reason-Why* price) |
+
+Calibrate the closing bridge to the active register:
+- **`light` mode (default — SaaS / editorial):** close on value continuity
+  (save/share for top-of-funnel; low-friction resource, teardown or demo for
+  mid-funnel) and preserve *Fairness Pivot* discipline.
+- **`full` mode (low-ticket / product / direct-response):** pair `Problem-Proof`,
+  `Demo Walkthrough` or an optional **Story-to-Offer** arc (`Cover hook ->
+  Pain recall -> Mechanism discovery -> Literal proof -> Value/Reason-Why
+  bridge -> Direct CTA + real guarantee`). Run the sentence-level
+  [framing editing pass](copywriting.md#run-the-framing-editing-pass) on Slide
+  1, transition hooks and the CTA slide (preserving real denominators and full
+  prices), and use bio/product links or **consent-first** keyword comments
+  only—never unsolicited cold DMs, astroturf comments, fabricated receipts or
+  fake urgency.
 
 ## Structured slide spec, deterministic render and multimodal QA
 
@@ -65,6 +94,7 @@ Every slide object carries:
 - `visual_slot` (screenshot path, diagram spec, crop focus and alt text)
 - `brand_tokens` reference (palette, type scale, spacing)
 - `qualifier` (required methodological, scope or legal footnotes that must never be dropped or shrunk below legible size)
+- Optional persuasion telemetry fields (recommended for funnel carousels and `T+24h/T+7d` learning): `persuasion_mode` (`"light"` | `"full"`, deck-level), `transition_hook` (inter-slide open loop) and `objection_addressed` (e.g., `"O6-timing"`, `"O7-past-alternatives"`, `"O4-trust"`)
 
 ### Step 2 — Deterministic rendering and hardened local review sheet
 

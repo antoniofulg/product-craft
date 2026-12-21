@@ -1,10 +1,10 @@
 ---
 name: gtm-craft
-description: Plan, audit and operate go-to-market strategy, positioning, offers, sales, outbound, paid acquisition, creative testing, pricing, onboarding activation, retention, partnerships, experimentation and revenue measurement. Use for standalone commercial diagnosis, ad account reviews, billing-to-CAPI attribution, CRM automation, UGC and affiliate economics. Drafts plans and copy only; never spends or sends without approval.
+description: Plan, audit and operate go-to-market strategy, positioning, offers, sales, direct-response copywriting, outbound, paid acquisition, creative testing, pricing, onboarding activation, retention, partnerships, experimentation and revenue measurement for SaaS, low-ticket, infoproduct and e-commerce offers. Use for standalone commercial diagnosis, ad-library teardowns, copy vaults, ad account reviews, billing-to-CAPI attribution, CRM automation, UGC and affiliate economics. Drafts plans and copy only; never spends or sends without approval.
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # GTM Craft
@@ -27,11 +27,27 @@ project's commercial context from existing project guidelines (such as a filled
 live read-only data.
 
 - **Single numbered intake:** when essential commercial facts are missing, ask
-  for them together in **one concise numbered list** (product & stage, ICP and
-  anti-fit, Web/PWA vs Native Mobile, billing/currency/timezone, published
-  prices and fees, observed funnel rates, shipped vs unshipped capabilities,
-  spend caps and decision horizon), stating the safe fallback for each item the
-  user cannot supply yet. Advance only as far as supplied evidence allows.
+  for them together in **one concise numbered list** (product, business model
+  such as SaaS / low-ticket / infoproduct / e-commerce & stage, persuasion
+  register `light` vs. `full`, ICP/segment and anti-fit, Web/PWA vs Native
+  Mobile, billing/currency/timezone, published prices, COGS/gateway fees &
+  refund rates, observed funnel rates, shipped vs unshipped capabilities, spend
+  caps and decision horizon), stating the safe fallback for each item the user
+  cannot supply yet. Advance only as far as supplied evidence allows.
+- **Persuasion register (`light` default vs. `full` direct-response), automated
+  review squad & 3 hard floors:** default to **`light` (consultative)** for B2B
+  SaaS, technical tools, considered services and YMYL. Activate **`full`
+  (direct-response)** via [direct-response persuasion](references/direct-response.md)
+  automatically for low-ticket offers, infoproducts, VSLs, dedicated
+  direct-sales pages and product ads (or on explicit user override). On
+  complete offer, sales-page, VSL or funnel builds/audits, **automatically run
+  the 4-Role Offer Review Squad** (Maker + 3 clean-context reviewers covering
+  curiosity/loss/storytelling/framing, skeptical 10-objection buyer checks, and
+  proof/congruence/ad-policy checks—using parallel subagents when supported or
+  sequential isolated passes otherwise, up to 2 rounds) before presenting final
+  copy. Keep three hard floors intact in **both** modes: no fabricated proof or
+  fake scarcity/timers, no ToS-violating spy scrapers, and no scaling or vault
+  promotion on broken tracking.
 - **Undefined -> Ask (strict anti-hallucination rule):** never invent or guess
   pricing, taxes/gateway fees, CAC, conversion rates, LTV, budgets, sample
   sizes, customer quotes, competitor prices or unshipped product claims. Mark
@@ -64,22 +80,28 @@ current context; follow links only when the next decision requires them.
   programmatic SEO defensibility, AI visibility ladder and answer-accuracy
   claim ledgers, Search Console ranking triage and post-video branded search
   (`SEO + AEO + ASO`).
-- [Offer brief](references/offer-brief.md) for ICP, buying trigger, objections
-  and sourced proof; [marketing copy](references/copywriting.md) for wording
-  and claim inventories; [attention triggers](references/attention-triggers.md)
-  for hook angles and guardrails; [behavioral design](references/behavioral-design.md)
-  for decision mechanisms and ethical boundaries.
+- [Offer brief](references/offer-brief.md) for ICP/segment, awareness (1–5),
+  unique mechanism, 10 universal objections and sourced proof;
+  [marketing copy](references/copywriting.md) for wording, storytelling,
+  framing pass and claim inventories; [direct-response persuasion](references/direct-response.md)
+  for `full`-mode sales copy, curiosity/loss-led acquisition, 8 motivators,
+  VSLs, *Reason-Why Pricing*, ethical ad-library teardowns, Copy Vault rules
+  and the automated 4-Role Offer Review Squad;
+  [attention triggers](references/attention-triggers.md) for hook angles and
+  curiosity gaps; [behavioral design](references/behavioral-design.md) for
+  decision biases and ethical boundaries.
 
 ### Acquisition, creative testing and outbound
 
 - [Paid ads](references/paid-ads.md) for paid acquisition audits, 4-call weekly
   operating checks, draft-first Meta/Google operations, mandatory post-write
-  MCP read-back verification, net SaaS max CPT math and sequential funnel triage.
+  MCP read-back verification, net SaaS max CPT and direct-purchase/low-ticket
+  net max CPA / breakeven ROAS math, and sequential funnel triage.
 - [Creative testing](references/creative-testing.md) for post-MVP 80/20
   distribution, low-cost pre-validation (static 4:5 and Trial Reels before paid
   media), the 3-Hook Kit, modular `H × B × C` matrices, retention-curve
-  diagnosis, Hidden Urgency and Skit-to-Demo formats, and B2B 0–3s ICP
-  qualification.
+  diagnosis, Hidden Urgency and Skit-to-Demo formats, B2B/low-ticket 0–3s
+  qualification, and the transferable `Copy & Pattern Vault (validated-ads/)`.
 - [Outbound](references/outbound.md) for prospect lists, demand-signal first
   customers, verifiable personalization, cold email plays, LinkedIn and
   consent-first social selling drafts (never sends).

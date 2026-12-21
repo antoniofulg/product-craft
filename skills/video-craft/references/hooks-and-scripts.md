@@ -89,7 +89,7 @@ Output a matrix so coverage is visible, and generate across cells instead of
 rewording one:
 
 ```
-| # | Segment | Motivation (source) | Format | Trigger | Visual | Spoken line | Caption |
+| # | Segment | Awareness (1–5) | Motivation (source) | Format | Trigger | Visual | Spoken line | Caption |
 ```
 
 Ten hooks over ten cells teach more than thirty rewordings of one.
@@ -120,6 +120,8 @@ promise or CTA.
 | Story | Hook with the outcome, set the stakes, what happened, the result, one lesson | Case studies, founder stories |
 | Screen demo | Hook with the outcome in the real product, one task, visible result, next step | Product walk-throughs (see [demo](demo.md)) |
 | Skeptic / objection voice | Persona A states the problem or promise, a skeptic voice interrupts with the buyer's exact objection, Persona A answers with proof and CTA | High-friction offers, crowded categories |
+| Direct-response ad (`45–90 s`, `full`) | 0–3 s pain/curiosity hook -> 3–12 s *pain recall* -> 12–35 s Unique Mechanism + real proof/demo -> CTA aligned 1:1 with LP Fold 1 | Paid social acquisition for SaaS, low-ticket, infoproducts and e-commerce ([direct-response](direct-response.md)) |
+| Short VSL (`2–5 min`, `full`) | 1. Hook/qualify + Master Open Loop (0–15 s) -> 2. Pain + old-way autopsy -> 3. Unique Mechanism + inside demo -> 4. Similarity proof -> 5. 3-Sentence Bridge + Value Stack + *Reason-Why Pricing* -> 6. Guarantee + 1-step refund + single CTA | Low-ticket (`$7–$97` / `R$ 19–97`), e-commerce hero offers, self-serve direct offers ([direct-response](direct-response.md)) |
 
 For the **skeptic / objection-voice** structure, let one persona or voice
 introduce the situation, then bring in a skeptic voice (split cut, over-the-shoulder
@@ -127,7 +129,29 @@ cutaway, or contrasting voice cue) to ask the buyer's exact real objection
 verbatim from [offer-brief](offer-brief.md) right before the proof and CTA.
 Prefer empathetic, buyer-routine-accurate openings ("You open the dashboard
 Monday morning and...") over accusatory ("You're doing X wrong") or
-product-jargon hooks.
+product-jargon hooks. Match objections from the
+[10 universal objections](offer-brief.md#map-the-10-universal-objections-and-smoke-screens)
+to traffic temperature: lead **cold prospecting** hooks with **#4 trust, #5 fit,
+#6 live cost of inaction, #7 past failed attempts or #10 visual clarity**, and
+dedicate **retargeting clips (`one objection per video`)** to **#1 price/ROI,
+#2 time/setup, #3 "need to think", #8 partner/team approval and #9 risk**.
+
+### Paid-Ad Policy Radar (inline 1st-hop check for `full`-mode scripts)
+
+Before locking any paid ad or VSL hook in `full` mode, run this compliance pass
+(full rewrite examples in [direct-response](direct-response.md#paid-ad-policy-radar)):
+
+- **No Meta personal-attribute callouts:** never accuse the viewer directly
+  (*"Are you broke / overweight / anxious?"*); shift to 3rd person, workflow
+  situation or mechanism.
+- **No guaranteed income or effortless windfalls:** replace *"make $10k in 7
+  days"* with process, skill and contextualized real proof.
+- **No sensational health before/afters or unverified medical claims.**
+- **No fake urgency, fake timers, engagement bait or clickbait loops** without
+  a genuine payoff inside the video.
+- **No fake UGC / unlabeled realistic AI** impersonating real paying customers.
+- **1:1 post-click congruence:** the landing page Fold 1 must literally continue
+  the video hook with clear pricing, identity and refund terms.
 
 Story arc as a rough 45 to 60 s guide: hook 0 to 3 s, setup to 15 s, journey to
 about 45 s, resolution, then lesson and call to action. These timings are a
@@ -165,7 +189,19 @@ minutes, in a setting that matches the topic, then transcribe it
 ([captions](captions.md)). Find the best sentence: the one that states the
 promise or the surprise. Move it to the start, cut what it makes redundant, and
 rewrite the bridge. Read the final script aloud and replace any line you would
-not say in conversation. Do not delay a direct answer just to build suspense.
+not say in conversation. For tutorials, organic explainers and `light` mode,
+do not delay a direct answer just to build suspense; for `full`-mode VSLs and
+story-led sales scripts ([direct-response](direct-response.md)), structured
+**open loops** are permitted when capped at 2 active loops and closed with a
+real, proportionate payoff before the offer. For complete VSL or paid-ad kit
+scripts, run the **3 Fatal Storytelling Errors** check (not generic/swappable,
+buyer as hero, intact **3-Sentence Bridge**: *story truth -> DIY dilemma ->
+how this offer packages the exact mechanism*), run the sentence-level
+[framing editing pass](copywriting.md#run-the-framing-editing-pass) on opening
+hooks, mechanism beats, price reveals and CTAs, and automatically run the
+4-Role Offer Review Squad from
+[direct-response](direct-response.md#automated-4-role-offer-review-squad)
+before handoff.
 
 ## Size the script to speaking rate
 

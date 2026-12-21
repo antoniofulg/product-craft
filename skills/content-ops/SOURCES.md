@@ -167,6 +167,24 @@ confirmed API success), isolated tool-less/MCP-less reply drafting for
 untrusted external comments/DMs, and the structured live `T+24h/T+7d` learning
 ledger feeding back into future briefs.
 
+## Direct-response persuasion (`light` vs. `full`), funnel carousels and Copy Vault ledger (0.4.0)
+
+Original CC BY 4.0 guidance added via the shared
+[direct-response](references/direct-response.md) contract (alongside updates to
+[offer brief](references/offer-brief.md),
+[copywriting](references/copywriting.md),
+[attention triggers](references/attention-triggers.md),
+[carousels and visual assets](references/carousels-and-visual-assets.md) and
+[loops and state](references/loops-and-state.md)): two-register editorial vs.
+direct-response persuasion (`light` default vs. `full`), automated 4-Role Offer
+Review Squad, Trigger #6 (*Specific curiosity gap*), inter-slide open loops and
+`Story-to-Offer` funnel bridges (preserving consent-first API publishing), and
+`Pattern ID & Mode` + settled downstream columns connecting the `T+24h/T+7d`
+learning ledger to `gtm-craft`'s Copy & Pattern Vault. Practitioner topic audit
+informed by Matheus Borges (*"Como vender qualquer coisa em 40 minutos"*,
+reviewed 2026-12-21); zero Revenue-Centric Design text or third-party prose is
+bundled.
+
 ## Companion and distribution
 
 Sibling skill `gtm-craft` owns commercial strategy, offers, positioning and

@@ -254,6 +254,27 @@ Require front-end profitability (`CPT <= target_CPT`) unless reliable cohort
 retention and cash reserves explicitly support a modeled payback horizon (see
 [pricing economics](pricing-economics.md#evaluate-free-access-as-an-acquisition-investment)).
 
+- **Direct-purchase / low-ticket / e-commerce net max CPA & breakeven ROAS:**
+  when the offer sells directly without a long trial delay (low-ticket digital
+  products, infoproducts, e-commerce or paid front-end funnels), optimize on
+  settled `Purchase` events (reconciled via billing/gateway webhooks + CAPI)
+  and bound acquisition spend on **net front-end unit margin**:
+
+```text
+# Assumes discount_rate applies to the front-end cart (adjust if coupons exclude bumps/upsells).
+net_front_aov     = (front_price + bump_attach * bump_price + upsell_take * upsell_price) * (1 - discount_rate)
+settled_front_aov = net_front_aov * (1 - refund_or_chargeback_rate)
+net_unit_margin   = settled_front_aov - gateway_and_platform_fees - direct_taxes - cogs_and_shipping
+max_net_CPA       = net_unit_margin                         # front-end breakeven ceiling (unviable/undefined if <= 0)
+target_CPA        = max_net_CPA * (1 - target_front_margin) # operating target with cushion
+breakeven_ROAS    = settled_front_aov / max_net_CPA         # minimum settled ROAS on front-end (only when max_net_CPA > 0)
+```
+
+  If `max_net_CPA <= 0`, front-end paid acquisition is unviable (`breakeven_ROAS`
+  is undefined); fix unit economics, refund rate or AOV before spending. Never
+  judge low-ticket or e-commerce scaling on platform-reported gross ROAS before
+  deducting refunds, chargebacks, gateway fees, COGS and shipping.
+
 ## Sequential funnel diagnostic tree
 
 Never rewrite product features or redesign a landing page before isolating
@@ -268,16 +289,21 @@ first confirmed failure**:
    vertical feeds) or Hold Rate dropping in `3–9s`? Fix the hook, pacing or
    0–3s ICP qualification before touching downstream pages
    ([creative testing](creative-testing.md)).
-3. **Landing-page congruence (`Clicks -> LP views -> Starts`):** Strong clicks
-   with weak signup/trial starts? Audit ad-to-landing promise alignment, proof
-   and in-app browser load speed using
+3. **Landing-page congruence (`Clicks -> LP views -> Starts / InitiateCheckout`):**
+   Strong clicks with weak trial starts or checkout initiations? Audit
+   ad-to-landing promise alignment, proof, *Reason-Why Pricing* (for low
+   ticket) and in-app browser load speed using
    [commercial strategy](commercial-strategy.md#strategic-landing-page-congruence-and-conversion-rubric)
    (hand page layout/UI repairs to `frontend-craft`'s `landing-pages.md`).
-4. **Onboarding & ICP fit (`Starts -> Activation / Trial`):** Cheap signups
-   but low activation or low qualified-trial rate? Inspect whether broad
-   delivery is pulling non-ICP curiosity clicks or whether onboarding fails to
-   reach the first useful result ([activation](activation.md)).
-5. **Offer, billing & product (`Trials -> Settled Paid`):** High trial volume
-   with poor trial-to-paid conversion or rapid refunds? Audit payment
-   failures, pricing/terms surprise and whether the product delivers on the ad
-   promise ([monetization](monetization.md), [retention](retention.md)).
+4. **Onboarding / ICP fit (SaaS) OR Checkout completion (direct purchase):**
+   For SaaS (`Starts -> Activation / Trial`), inspect whether broad delivery is
+   pulling non-ICP clicks or onboarding misses the first useful result
+   ([activation](activation.md)). For low-ticket/e-commerce
+   (`InitiateCheckout -> Settled Purchase`), inspect hidden fees, payment
+   method fit (e.g., Pix/wallets), last-meter trust/guarantee clarity and
+   mobile form errors (`frontend-craft`'s `checkout.md`).
+5. **Offer, billing & product (`Trials -> Settled Paid` OR `Purchase -> Net Retained`):**
+   High trial volume with poor trial-to-paid conversion—or strong direct sales
+   eroded by high refunds/chargebacks? Audit payment failures, unmet ad
+   promises, pricing/terms surprise and post-purchase fulfillment before
+   touching ad bids ([monetization](monetization.md), [retention](retention.md)).

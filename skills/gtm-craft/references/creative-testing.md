@@ -2,12 +2,17 @@
 
 Read when planning paid or organic creative testing, structuring hook variants,
 diagnosing short-form video retention drop-offs, choosing organic-to-paid
-validation order or writing creative briefs for B2B or B2C acquisition. Pair
-with [offer brief](offer-brief.md) for ICP and verified proof,
-[copywriting](copywriting.md) for claim hygiene,
-[attention triggers](attention-triggers.md) for hook angles, and
-[paid ads](paid-ads.md) for ad-account delivery and spend gates. Hand actual
-video production, editing and render QA to `video-craft`.
+validation order, building a transferable Copy & Pattern Vault, or writing
+creative briefs for B2B SaaS, B2C, low-ticket, infoproduct or e-commerce
+acquisition. Pair with [offer brief](offer-brief.md) for ICP/segment and
+verified proof, [copywriting](copywriting.md) for claim hygiene,
+[direct-response persuasion](direct-response.md) when operating in `full` mode
+(and for its automated 4-Role Offer Review Squad on complete campaigns),
+[attention triggers](attention-triggers.md) for curiosity/hook angles,
+[positioning and distribution](positioning-distribution.md#ethical-ad-library-reverse-engineering)
+for official ad-library teardowns, and [paid ads](paid-ads.md) for ad-account
+delivery and spend gates. Hand actual video production, editing and render QA
+to `video-craft`.
 
 ## Post-MVP 80/20 distribution discipline
 
@@ -31,13 +36,56 @@ Never burn paid media budget on an untested hook or unvalidated pain angle:
    or profile visits) rather than boosting every asset blindly.
 
 Keep two reusable grounding folders outside ad-hoc drafts so creative quality
-compounds over time:
+compounds over time (zero customer PII, zero credentials, zero copied rival
+assets):
 
-- **Product demos (`demos/`):** clean, real recordings of core workflows (no
-  faked UI), recorded once per release and reused across angles.
-- **Validated winners (`validated-ads/`):** only creatives that cleared
-  down-funnel cost targets, each paired with a short note recording the angle,
-  hook family and buyer objection it answered.
+- **Product demos (`demos/`):** clean, real recordings of core workflows or
+  unboxed/live products (no faked UI), recorded once per release and reused
+  across angles.
+- **Copy & Pattern Vault (`copy-vault/` or `validated-ads/`):** stores **only**
+  your own proven winners across surfaces (paid video/static ads, VSLs, landing
+  pages, checkout bumps, carousels, emails) as structured **Pattern Cards**
+  (`PV-YYYY-NNN`) plus a cross-niche `transfers/` log and `retired/` archive.
+
+### Copy & Pattern Vault (`PV-YYYY-NNN`) and Skin-in-the-Game promotion loop
+
+Feed every new `H × B × C` batch from three ranked sources: (1) promoted
+`Pattern Cards` from the Vault, (2) verbatim buyer language from
+[offer brief](offer-brief.md), and (3) abstract skeletons distilled via
+[ethical ad-library reverse engineering](positioning-distribution.md#ethical-ad-library-reverse-engineering)
+(after passing the originality leak check).
+
+Each `Pattern Card` (`copy-vault/patterns/PV-YYYY-NNN.md`) separates the
+**reusable structure** from niche-specific expression:
+
+- **Metadata:** `pattern_id`, `status` (`hypothesis | testing | validated_winner
+  | cross_niche_proven | fatigued | retired`), `persuasion_mode` (`light | full`),
+  `surface`, `origin_model` (`saas_b2b | low_ticket_infoproduct |
+  ecommerce_physical | consumer_app | service`), `awareness_level` (`1–5`),
+  `original_asset`, `ledger_refs`, `approved_by_human`.
+- **Psychological signature:** dominant motivator, curiosity/hook mechanic,
+  triggers/biases used, and which of the 10 universal objections it kills.
+- **Niche-agnostic `structural_skeleton`:** `H_slot -> Bridge -> Mechanism ->
+  Proof_slot -> Objection_kills -> CTA_slot` with zero rival or niche phrasing.
+- **Verified downstream evidence (mandatory before promotion):**
+  `tracking_verified = true` (no open `INVESTIGATE` flag — Hard Floor #3),
+  closed attribution window (`>= 72 h` lag), sample size, hook/hold/CTR, and
+  **settled net economics** (`net_CPA <= target_CPA` or `net_CPT <= target_CPT`,
+  refund/early-churn rate, net ROAS/payback).
+
+**Skin-in-the-Game lifecycle & cross-niche transfer rules:**
+1. Promote to `validated_winner` only after verified tracking, closed window,
+   settled downstream target pass and explicit human approval (linking organic
+   winners from `content-ops`'s `T+24h/T+7d` learning ledger).
+2. When transferring a `PV-*` skeleton across models (SaaS <-> low ticket <->
+   infoproduct <-> e-commerce), port **only** the beat architecture and
+   psychological dynamics: re-anchor 100% of vocabulary, mechanism, proofs,
+   unit economics (`max_net_CPT` vs `max_net_CPA`) and platform-policy checks
+   from the new `offer-brief.md`, logging the attempt in `transfers/` as
+   `hypothesis` until proven on its own settled data (`>= 2` independent offers
+   earns `cross_niche_proven`).
+3. Move fatigued or high-refund winners to `retired/` with date and
+   counter-evidence rather than deleting history.
 
 ## The 3-Hook Kit and modular `H × B × C` matrix
 
@@ -114,11 +162,19 @@ day triggers algorithmic similarity penalties and burns finite B2B markets):
 - **Skit-to-Demo:** open with a crisp 3–5 second recognizable operational
   friction moment (short realistic dialogue or relatable scene), then hard-cut
   directly into the **real product screen** resolving that exact friction.
-- **Explicit ICP qualification in 0–3s (mandatory for B2B paid media):** on
-  broad algorithmic feeds, name the exact buyer role and operational context
-  within the first 3 seconds (who this is for and what it replaces) so
-  non-buyers scroll past immediately. Filtering out consumers or curious
-  non-buyers protects delivery models and downstream CAC.
+- **Explicit 0–3s qualification (B2B vs. low-ticket / e-commerce):** on broad
+  algorithmic feeds for **B2B paid media**, name the exact buyer role and
+  operational context within the first 3 seconds so non-buyers scroll past
+  immediately. For **low-ticket, infoproduct or e-commerce (`full` mode)**,
+  qualify in 0–3 s through an observable lived pain scene + visual *information
+  gap* (respecting Meta/Google personal-attribute rules; see
+  [direct-response persuasion](direct-response.md#paid-ad-policy-radar))
+  so qualified impulse buyers stop without pulling irrelevant clicks.
+- **Segment-specific motivator splits:** when one product serves two or more
+  distinct buyer segments (for example, founders seeking predictability vs.
+  operators seeking relief from manual chores), split creative hooks and tests
+  by each segment's dominant motivator rather than running one generic angle
+  across all audiences.
 - **Frame 0 with zero fade-from-black:** start frame 0 immediately on live
   motion, high contrast and readable focal text inside the safe zone so the
   video doubles as an effective feed/Explore cover.

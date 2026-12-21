@@ -1,9 +1,15 @@
 # Marketing copy
 
 Read when writing, editing or refreshing persuasive text: page copy, headlines,
-calls to action, scripts and captions. This guide stands alone; it does not
-depend on any one surface. Product labels, errors and operational feedback are
-not marketing copy; use the consuming skill's guidance for interface text.
+calls to action, scripts and captions. This guide stands alone in the default
+**`light` (consultative)** register; when the task is direct-response sales
+copy, a low-ticket/infoproduct offer, a VSL, an e-commerce product ad or an
+explicit `"full mode"` request, also load
+[direct-response persuasion](direct-response.md). Both registers keep three
+non-negotiable hard floors: zero fabricated proof or fake scarcity/timers, zero
+ToS-violating scrapers, and zero skipping broken tracking checks. Product
+labels, errors and operational feedback are not marketing copy; use the
+consuming skill's guidance for interface text.
 
 ## Commercial brief and claim inventory
 
@@ -59,6 +65,32 @@ sample, match its sentence length, punctuation habits and a few words the defaul
 voice would not choose. Before returning, give each change a reason; a change
 that is merely different, not better, is reverted.
 
+### Calibrate to persuasion mode, micro-decisions and awareness
+
+Declare **`Mode` (`light` | `full`) + `Awareness` (1–5) + `Target micro-decision`**
+before drafting new sales copy:
+
+- **Sell one micro-decision per block:** copy moves buyers step by step:
+  `Stop (attention) -> Click (entry) -> Hold (read/watch) -> Believe (mechanism & proof) -> Act (buy/commit) -> Justify (post-purchase confidence)`.
+  Diagnose weak copy by the exact step that failed.
+- **Match lead, pain depth and offer weight to buyer awareness (1–5):**
+
+| Awareness | Lead with | Copy balance | Opening rule |
+| --- | --- | --- | --- |
+| 1. Unaware | Relatable scene, hidden cost or counterintuitive story | Heavy story & hidden pain -> mechanism -> proof -> offer | Never open with product name or price; earn curiosity first |
+| 2. Problem-Aware | Verbatim pain, symptom accuracy and cost of inaction | Pain & root cause -> mechanism -> proof -> offer | Name felt pain sharply before pitching any solution |
+| 3. Solution-Aware | Category/mechanism reframe (why old methods fail) | Old-way flaw -> Unique Mechanism -> proof -> offer | Lead with differentiation and why past approaches break |
+| 4. Product-Aware | Similarity-matched proof, objection removal and risk reversal | Proof & objection sweep -> demo -> offer & guarantee | Show results for buyers like them and kill the #1 blocker |
+| 5. Most Aware | Direct offer, clear deliverables, real terms and CTA | Offer, real deadline/bonus (if any), guarantee -> CTA | Put offer and next action in the first screen without filler |
+
+- **Build every sales argument in two layers (Emotional Decision -> Rational
+  Justification):** lead with the buyer's real pain and cost of inaction before
+  painting abstract gains (felt pain breaks inertia faster than abstract
+  upside), then immediately supply the **rational shield**—plain mechanism,
+  attributable proof, payback or honest *Reason-Why Pricing*, and clear risk
+  terms—so the buyer can justify the purchase to themselves and any co-decider
+  without remorse.
+
 ### Generate headline alternatives
 
 When asked to explore a headline, treat the families below as a menu for
@@ -92,7 +124,7 @@ closest supportable alternative and state the evidence that would unlock the
 original: a review export, a written guarantee policy, a certification, a citable
 study or dataset. A declined claim with an unlock path is an action item for its
 owner; without one it is a dead end. Mark the gap in the copy with a visible
-placeholder, such as `[NEED: proof]`, instead of replacing a vague phrase with a
+placeholder, such as `[NEEDED: proof]`, instead of replacing a vague phrase with a
 plausible number.
 
 ### Voice and naturalness
@@ -153,6 +185,33 @@ uncertainty; never add personal experience, customer quotations or numbers for a
 more natural voice. Treat stylistic patterns as editing cues, not evidence of
 who wrote the text; punctuation bans and fixed sentence or paragraph counts are
 not quality measures.
+
+### Storytelling, category reframing and the 3 fatal errors
+
+Storytelling buys the attention time needed to move cold or skeptical buyers up
+the awareness ladder before presenting the price. Use concise 3–5 line real
+customer micro-stories in `light` mode and full 3-act arcs / VSL scripts in
+`full` mode ([direct-response](direct-response.md)):
+
+- **Reframe the category or mechanism before listing features:** expose why the
+  conventional approach fails structurally (Problem Mechanism), name the real
+  verifiable shift your product makes (Unique Solution Mechanism / new category
+  frame), and connect it to the buyer's outcome.
+- **Keep Beginning -> Middle -> End moving with tension:** open inside a
+  recognizable conflict (never a company bio), escalate through failed old ways
+  into the mechanism discovery and proof, and use short 1-to-1 **explanatory
+  analogies** (1–2 sentences) only to clarify complex mechanisms—never as a
+  substitute for proof.
+- **Pass the 3 Fatal Storytelling Errors check before delivery:**
+  1. **Generic story (FAIL if swappable):** replace clichés with concrete,
+     brief-sourced workflow details and verbatim customer language (never
+     fabricated anecdotes).
+  2. **Product or founder as hero (FAIL if self-centered):** keep the buyer (or
+     a lookalike customer) as protagonist; the product/founder is the guide and
+     mechanism.
+  3. **Broken closing bridge (FAIL if CTA feels bolted on):** close with the
+     **3-Sentence Bridge** (*story truth -> DIY time/error dilemma -> how this
+     offer packages the exact mechanism*).
 
 ### Review signals in generated-sounding copy
 
@@ -282,10 +341,53 @@ comparisons whose gap closed. Log affected lines in the
 [claim inventory](#commercial-brief-and-claim-inventory) and update or qualify
 them alongside the release.
 
+### Run the framing editing pass
+
+After a draft is factually verified against the
+[claim inventory](#commercial-brief-and-claim-inventory), run one dedicated
+sentence-level **framing pass** on high-leverage blocks (paid ads, VSL hooks,
+email subjects, carousel slides, landing headlines, subheads, opening leads,
+pain blocks, mechanism bullets, proof metrics, price reveals, guarantees and
+CTAs). Present the **same true fact** through the frame that resolves the
+buyer's dominant barrier without distorting scope, totals or risk:
+
+| Frame | Raw wording cue | Truthful reframing move | Mandatory guardrail |
+| --- | --- | --- | --- |
+| **Attribute / positive stat** | Residual failure or negative rate (*"2% refunds"*, *"5% fat"*) | State the verified positive share (*"98% retained after 30 days"*, *"95% fat-free"*—never misstate substance such as calling fat-free meat "protein") | Keep real denominator, date and sample scope; never conceal material failure, health or financial risks |
+| **Loss / cost of inaction** | Abstract future gain (*"be more productive"*) | Name the concrete ongoing cost of the status quo (recurring hours, rework, missed leads/revenue) | Use buyer-supplied numbers or labeled assumptions; never invent losses or threaten disappearing user data |
+| **Price / unit equivalent** | Unanchored lump sum (*"$365/year"*, *"$47"*) | Pair the real total with an intuitive unit equivalent (per day, seat or deliverable) or real alternative cost | Keep the **full charged amount, currency and billing cadence** visible beside the unit equivalent |
+| **Mechanism / effort** | Heavy volume that reads like homework (*"42 lessons"*, *"90 settings"*) | Lead with the shortest guided path to first value (*"3 guided 15-min steps this week"*), then list depth as on-demand reference | Preserve real prerequisites, setup time and ongoing effort; never imply zero work |
+| **Risk / guarantee & CTA polarity** | Defensive boilerplate (*"7-day refund per policy"*) or generic button (*"Submit"*) | Frame real policy as active protection (*"test 7 days; 1-email full refund"*) and test loss-stopping vs. gain-starting CTAs (*"Stop leaking leads"* vs. *"Start recovering leads"*) | Match the actual working refund/cancel path and state any real eligibility conditions beside the promise |
+
+Worked mini-example (`raw -> framed`, same true facts): *"Software with 45
+reports for $588/yr; 2% refund rate; 7-day refund policy"* -> *"Connect in 10
+minutes to stop 4 h/week of manual CSV reporting (45 custom reports available
+when needed). $49/mo billed $588/yr; 98% of 210 customers kept active past
+day 30; 7-day 1-email full refund."*
+
+During the same pass, verify three companion levers when relevant:
+- **Two-way confirmation:** open by validating 2–3 true buyer frustrations and
+  1–2 accurate positive intuitions from [offer brief](offer-brief.md) verbatim
+  language (offensive), and pre-empt top off-page skeptic searches (complaints,
+  cancellation, fit, low-price catch, product preview) with proof and honest
+  *"Not for"* limits (defensive).
+- **One short analogy + negative detachment:** add at most one 1-to-1 analogy
+  (1–2 sentences) where clarity stalls, anchor back to real proof, and detach
+  from low-trust categories where helpful (*"not another 40-hour theory
+  course—an executable kit"*).
+- **Reason-Why beside low or free prices:** when a price sits low enough to
+  trigger skepticism, place the real economic reason right beside the price.
+
+Keep at most one primary frame per sentence, revert edits that are merely
+different rather than clearer, and drop back to plain literal register in
+checkout, billing disclosures, FAQs, legal terms and incident notices.
+
 ### Recheck the edited copy
 
-Select checks for the actual change: clarity, voice, claim support and consistency
-between the promise, CTA and destination. Read changed lines in their surrounding
+Select checks for the actual change: clarity, voice, claim support, framing
+integrity (denominators, full billed totals and limits survived the framing
+pass), storytelling bridge integrity and consistency between the promise, CTA
+and destination. Read changed lines in their surrounding
 context so a smoother sentence does not lose a limit or contradict nearby text.
 For implemented text changes, verify affected wrapping and controls through the
 consuming skill's interface checks, and recheck any public-page contracts the

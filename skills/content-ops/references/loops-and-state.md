@@ -210,12 +210,15 @@ Each built-in loop implements the 9-part contract above and hands drafts to [mak
 
 Maintain a single structured table (stored alongside the channel brief or loop
 state, with zero raw PII) that the Orchestrator / Brief role reads before
-planning the next batch:
+planning the next batch—and that hands proven structures into `gtm-craft`'s
+`Copy & Pattern Vault` (`PV-YYYY-NNN` in [direct-response](direct-response.md#ethical-reverse-engineering-and-copy-vault)):
 
-| Date | Creative / Hook (`H1/H2/H3`) | 3s retention / completion | Comments / DMs / qualified clicks | Diagnosis | New rule (candidate -> promoted) |
-| --- | --- | --- | --- | --- | --- |
-| `YYYY-MM-DD` | `<slug + hook family>` | `<T+24h/T+7d % or N/A>` | `<substantive replies / qualified leads>` | `<0–3s hook drop / 3–9s pacing / CTA mismatch / winner>` | `<scoped candidate rule; promote only after >= 2 runs + human approval>` |
+| Date | Creative / Hook (`H1/H2/H3`) | Pattern ID & Mode | T+24h / T+7d retention & saves | Downstream signal (replies / qualified clicks / settled sales) | Diagnosis | Rule / Vault action |
+| --- | --- | --- | --- | --- | --- | --- |
+| `YYYY-MM-DD` | `<slug + hook family>` | `<PV-YYYY-NNN \| NEW> · <light\|full>` | `<3s hold / completion / saves>` | `<substantive replies / qualified leads / net sales>` | `<0–3s hook drop / 3–9s pacing / CTA mismatch / winner>` | `<candidate -> promote to Copy Vault after >= 2 runs + verified tracking + human approval \| retire>` |
 
-Rules logged here remain **candidates** until they clear the
+Rules and patterns logged here remain **candidates** until they clear the
 [session-end learning promotion gate](#session-end-learning-promotion-gate)
-(`>= 2` runs/campaigns + scoped boundary + explicit human approval).
+(`>= 2` runs/campaigns + verified tracking + scoped boundary + explicit human
+approval). Never promote a pattern whose attribution or analytics source is
+flagged stale or `INVESTIGATE`.

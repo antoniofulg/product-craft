@@ -116,6 +116,35 @@ prices against real buying behavior:
   retention to select a billing unit that scales with realized value rather than
   penalizing adoption.
 
+### Neutralize low-price skepticism and frame totals honestly
+
+When a candidate price sits near or below the buyer's Van Westendorp **PMC
+(Point of Marginal Cheapness)**—common in low-ticket front-end products (e.g.,
+$7–$97 / R$ 19–97), self-serve starter tiers and free plans—the price–quality
+heuristic can reduce conversion because buyers suspect shallow quality, hidden
+fees or a trap.
+
+- **Pair low or free prices with truthful Reason-Why Pricing:** state the real
+  economic or operational reason beside the price: zero marginal digital
+  fulfillment cost, transparent front-end entry offer (works complete on its
+  own while introducing higher tiers), deliberately narrow unbundled scope,
+  direct self-serve distribution without sales/retail overhead, or a genuine
+  capped founding/beta cohort with a disclosed post-beta rate. Never invent
+  fake struck-through compare-at anchors or resetting scarcity to explain a low
+  price.
+- **Test upward price elasticity when cheap offers stall:** if ad CTR and page
+  engagement are strong yet checkout conversion lags alongside credibility
+  doubts (*"what's the catch?"*), run a controlled upward price test on new
+  cohorts (e.g., 1.5x–2x) before discounting further. Judge upward tests by
+  **net revenue and contribution per eligible visitor**, activation/consumption,
+  refund/chargeback rates, support load and downstream retention—never purchase
+  incidence alone.
+- **Keep unit-price framing tied to the full billed total:** per-day, per-seat
+  or per-deliverable equivalents help buyers compare affordability only when
+  the **full amount charged, currency and billing period** remain visible
+  beside the unit equivalent (see
+  [monetization](monetization.md#make-the-value-comparison-understandable)).
+
 Consider price review when value, costs or the served segment materially change.
 Explain what improved and why the offer fits. A new-customer pilot can preserve
 existing contracts while providing evidence; record channel, season and cohort

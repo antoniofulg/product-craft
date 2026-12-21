@@ -55,6 +55,29 @@ padlock is not evidence of payment security; guarantees and certifications must
 match the real offer. Keep reassurance readable without crowding the order
 summary or covering it with an upsell.
 
+### Neutralize last-meter objections and govern honest order bumps
+
+Checkout is not the place for long storytelling, category debates or aggressive
+upsell walls—they distract ready buyers and raise abandonment. Address only the
+five last-meter objections directly beside commitment:
+
+| Last-meter objection | Required checkout element (`light` & `full`) | What to exclude |
+| --- | --- | --- |
+| **#1 Price / payment friction** | Itemized subtotal, taxes/shipping, billing cadence (one-time vs recurring), renewal date, transparent installments and local fast methods (e.g., Pix/wallets) before Pay | Hidden fees revealed after card entry; surprise recurring charges |
+| **#4 Merchant / payment distrust** | Verifiable legal/merchant identity, recognized processor cues, billing descriptor when known and a real support channel (email/chat/hours) | Decorative fake security padlocks, invented ratings or anonymous checkout headers |
+| **#9 Risk / lock-in fear** | One-line literal refund, return or self-serve cancellation condition directly beside the Pay button (matching honored policy) | Policy buried only in a tiny footer link, or promises not honored |
+| **#10 Fulfillment opacity** | Explicit post-payment timeline in the order summary (*"Access emailed within 2 min"* or real shipping window) | Ambiguous *"Buy now"* with no delivery clarity |
+| **#8 Shared approval / billing** *(when relevant)* | Invoice/tax-ID field, downloadable quote/summary or corporate payment method for finance/approvers | Personal-only flows on B2B/reimbursed purchases |
+
+- **Honest order bumps (`full` / e-commerce only):** when offering a
+  complementary add-on at checkout (such as ready templates or a matching
+  accessory), keep the checkbox **unchecked by default**, cap at 1–2 genuinely
+  relevant bumps, state the exact incremental price and recalculate the order
+  total immediately on toggle. Never pre-check add-ons or silently bundle them.
+  In `full` mode, 1–2 brief attributable micro-testimonials may sit outside the
+  input flow only if they never compress the order summary or push the total
+  off-screen.
+
 ### Phone, SMS and WhatsApp opt-in contract
 
 When collecting a phone number for SMS or WhatsApp messaging during checkout,
@@ -109,6 +132,31 @@ mechanisms. Verify confirmed success stays successful after reload, Back and
 return from authentication; check repeated submission for duplicate orders/charges.
 Never place a live purchase solely to verify a design. Confirmation should state
 what succeeded, fulfillment/access timing and the next useful action.
+
+### Reinforce post-choice confidence, ethical OTOs and objection-led recovery
+
+The moment after payment is peak buyer's-remorse risk. Design confirmation to
+validate the purchase with facts and start immediate momentum:
+
+- **Confirm first, unambiguously:** show confirmed order status, reference ID,
+  itemized amount charged, exact delivery/access instructions (plus a `<2 min`
+  first quick-win step), receipt channel and real support contact. Never imply
+  a completed order is incomplete.
+- **Mode split:** in `light` (SaaS) mode, route straight from confirmation into
+  first activation (`gtm-craft`'s `activation.md`) and reserve upgrades for
+  in-product usage moments.
+- **Ethical post-purchase upsells / OTOs (`full` mode only):** if presenting an
+  optional post-purchase offer, enforce four hard guardrails: (1) confirmed
+  primary order displayed clearly at top, (2) logical next-step complement only
+  (never withhold a piece needed for the main item to work), (3) clear,
+  respectful decline control (*"No thanks, take me to my order"*—never
+  *confirmshaming* or hidden links), and (4) explicit added price, 1-click
+  charge disclosure and zero fake countdown timers.
+- **Objection-led abandonment recovery (no reflexive discount spam):** when
+  designing checkout recovery flows (commercial policy owned by `gtm-craft`),
+  address last-meter blockers first—payment glitch/method, delivery clarity
+  (#10), refund/risk terms (#9) and fit/effort doubts (#2/#5)—instead of firing
+  an automatic coupon on first abandonment.
 
 Report the affected step, observed friction or risk, proposed change and how to
 validate it using [commercial findings](review.md#commercial-findings). Measure

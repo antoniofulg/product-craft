@@ -22,7 +22,7 @@ live browser walkthrough.
 | Live product walkthrough | Real app completing a task end to end on screen | [demo](demo.md) |
 | Recordable browser stage | Live-narrated step decks, diagrams and interactive code explainers | [web presentations](web-presentation.md) |
 
-## Six long-form formats
+## Seven long-form formats
 
 Pick one primary format before scripting so pacing, visual assets and licensing
 rules stay coherent across every chapter.
@@ -35,6 +35,7 @@ rules stay coherent across every chapter.
 | Countdown / ranked breakdown | Numbered entries ascending from lowest to #1 with consistent comparison cards | Escalating stakes; make the #1 entry earn the payoff promised in the opening |
 | Presenter lesson | Talking-head A-roll paired with structured visual cutaways and diagrams | Alternate presenter and diagram beats to explain one concept per chapter |
 | Documentary map | Continuous 16:9 pan/zoom over Public Domain vector map data (such as Natural Earth) with regional highlights and synced counters | Keep one persistent geographic orientation; chapter by region or phase |
+| **Long-form VSL (`10–30 min`, `full` mode)** | Presenter A-roll + real workflow/product demos, simple cause-and-effect diagrams, attributable proof exhibits, clean Value Stack and guarantee cards | 10-act persuasion arc ([direct-response](direct-response.md#long-vsl-blueprint)); test 3 modular 15–30 s opening hooks over one shared body; enforce all 3 hard floors (no fake proof/timers, no ToS scrapers, no scaling over broken tracking) and Paid-Ad Policy Radar (no Meta personal-attribute callouts or unsubstantiated income/health claims) |
 
 ## 16:9 YouTube packaging lock
 
@@ -173,7 +174,10 @@ or drift, and vertical spin-offs have rewritten hooks.
 ## Chapter validator
 
 Validate the description chapter block against the stitched master duration
-before handoff:
+before handoff (for **YouTube organic** uploads and educational replays; for a
+**Long-Form VSL hosted on a dedicated sales page**, omit public jump-ahead
+chapters that pull cold viewers straight to price before the mechanism is
+understood—never simulate a fake progress bar or fake offer timer):
 
 1. **Starts at `00:00`:** the very first line must begin at `00:00` (or
    `00:00:00` for videos over an hour).
@@ -234,6 +238,9 @@ not automatic rules:
 | Sharp `0–30 s` drop | Packaging-to-hook mismatch, slow logo intro or opening sentence that delays the promised topic | Tighten the opening 15 s so frame 0 and line 1 confirm the title/thumbnail promise immediately |
 | Steady mid-video drop | Unmotivated tangent, missing visual reset (static layout past `20–40 s`) or repeated explanation | Cut the tangent, vary visual density more often and tighten chapter transitions |
 | Sudden spike (rewatch or jump-in peak) | Dense, high-value explanation or payoff viewers replay or seek directly | Clip into a standalone 9:16 vertical spin-off (with a fresh cold hook) or clarify that point earlier in future videos |
+| **VSL mid-drop (`25–55%`)** | Confusing mechanism, generic story, brand-as-hero drift or static visuals past `20–40 s` | Clarify mechanism with 1 concrete analogy, cut generic filler and tighten visual density shifts |
+| **VSL offer-bridge cliff (`65–75%`)** | Broken closing bridge (pitch feels bolted on) or premature price reveal before value feels tangible | Rewrite with the 3-Sentence Bridge ([direct-response](direct-response.md#three-fatal-storytelling-errors)) and stack deliverables before revealing price |
+| **VSL high finish, weak CTA clicks** | Unexplained price (missing *Reason-Why*), weak guarantee or unresolved dominant objection | Add spoken FAQ addressing the top 4–5 active objections and strengthen verifiable proof before risk reversal |
 
 **Upload handoff and API caveat:** unaudited YouTube Data API projects force
 programmatic uploads to stay **private** until Google approves an API audit,

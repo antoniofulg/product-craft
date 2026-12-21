@@ -1778,3 +1778,24 @@ computed from time and never springs or overshoots, because the overshoot shows
 a false value. The duration band, the announcement rule and the reduced-motion
 behavior are this skill's own. Its spring-role table and other motion numbers
 were not taken.
+
+## Direct-response persuasion (`light` vs. `full`) and sales-page / checkout expansion (1.6.0)
+
+Original CC BY 4.0 guidance added via the shared
+[direct-response](references/direct-response.md) module (alongside updates to
+[offer brief](references/offer-brief.md),
+[copywriting](references/copywriting.md),
+[behavioral design](references/behavioral-design.md),
+[landing pages](references/landing-pages.md),
+[commercial visuals](references/commercial-visuals.md) and
+[checkout](references/checkout.md)): two-register sales-page architecture
+(`light` default vs. `full` direct-response), automated 4-Role Offer Review
+Squad, 8-block sales-page and objection-to-zone mapping (blocking footer-FAQ
+dumping), VSL hero and tangible value-stack layout rules, *Reason-Why Pricing*
+callouts, 5 last-meter checkout objections, unchecked-by-default honest order
+bumps, *Post-Choice Confidence*, ethical post-purchase OTOs and objection-led
+abandonment recovery. Practitioner topic audit informed by Matheus Borges
+(*"Como vender qualquer coisa em 40 minutos"*, reviewed 2026-12-21); zero
+upstream prose copied, scientific citations verified (Levin & Gaeth 1988,
+Loewenstein 1994, Zeigarnik 1927), and fake timers, fabricated proof and
+ToS-violating scrapers explicitly barred.

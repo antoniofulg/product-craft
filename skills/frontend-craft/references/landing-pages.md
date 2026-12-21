@@ -9,7 +9,11 @@ Route the unresolved question: the [offer brief](offer-brief.md) (or
 `gtm-craft`'s commercial strategy reference) for audience, offer or objective;
 [commercial visuals](commercial-visuals.md) for composition and proof placement;
 [marketing copy](copywriting.md#write-edit-and-refresh-marketing-copy)
-for wording and claim maintenance; [technical SEO and discovery](technical-seo.md)
+for wording, storytelling and claim maintenance;
+[direct-response persuasion](direct-response.md) when building or auditing
+`full`-mode direct-sales pages, low-ticket/infoproduct funnels or VSL landing
+pages (`light` consultative mode remains the default);
+[technical SEO and discovery](technical-seo.md)
 for initial HTML, indexing and discovery. Use
 [commercial findings](review.md#commercial-findings) to report a conversion
 audit. These routes are alternatives or complements, not prerequisites.
@@ -123,6 +127,41 @@ to `gtm-craft`'s monetization reference, purchase/form completion to
 [checkout](checkout.md), and post-signup value to
 `gtm-craft`'s activation reference only when they fall within the review scope.
 
+## Sales-page block architecture and objection mapping (`light` vs. `full`)
+
+Default to **`light` (consultative)** mode for B2B SaaS, technical products and
+evaluated services. Switch to **`full` (direct-response)** via
+[direct-response persuasion](direct-response.md) automatically for low-ticket
+offers, infoproducts, product-ad funnels, VSL pages or explicit direct-response
+requests—and automatically run the 4-Role Offer Review Squad on complete
+sales-page builds before delivery. Three hard floors apply in **both** modes:
+**never ship fabricated proof, scarcity or resetting countdown timers**,
+**never use ToS-violating scraped competitor assets**, and **never skip
+verifying tracking and checkout paths before scaling**.
+
+Do not dump every buyer doubt into a bottom-of-page accordion; visitors leave
+in the hero or mid-page long before reaching a footer FAQ. Map active doubts
+from the [10 universal objections](offer-brief.md#map-the-10-universal-objections-and-smoke-screens)
+to the zone where each doubt fires. On cold `full`-mode traffic, walk all 8
+blocks in order; on warm or `product-aware` `light` traffic, compress blocks
+2–3 and bring demo, proof and pricing closer to the fold:
+
+| Page block | Micro-decision & objections owned | `light` mode (SaaS / consultative) | `full` mode (Low ticket / direct-response) | Observable failure (flag in review) |
+| --- | --- | --- | --- | --- |
+| **1. Hero (Fold 1)** | Earn the next 30 s; **#10 Clarity, #4 Trust, #5 Fit, #9 Initial low risk** | Outcome + mechanism headline, real product view, literal CTA + terms, verifiable proof cue | High-contrast pain/outcome headline, curiosity subhead, optional short VSL (2–5 min) with static first-paint poster and accessible CTA, guarantee/delivery cue | Visitor cannot tell what it is or what clicking CTA does within 5 s, or sees hype with zero proof |
+| **2. Pain & Cost of Inaction** | Break status-quo inertia; **#6 Timing, #3 Inertia, #5 Fit** | Concise operational bottlenecks and documented status-quo cost (label seller-assumed math) | Concrete daily *pain recall* scenes in verbatim buyer words + real compounding cost of inaction before the offer | Page sells abstract upside while leaving the status quo painless |
+| **3. Mechanism & Storytelling** | Prove why this works when past tries failed; **#7 Past failures, #10 Clarity, #2 Time** | Old-vs-new workflow contrast, architecture/live demo, explicit limits and real setup time | Named real Unique Mechanism in 3 steps, specific non-generic story (buyer as hero) + tension *open loops* into proof | Feature list with no explanation of why previous alternatives failed or real setup effort |
+| **4. Proof by Similarity & Authority** | Confirm *"works for someone like me"*; **#4 Trust, #5 Self-efficacy, #7, #8** | Named cases with scope/dates, real UI output, honest rating distribution, verified compliance | Attributable reviews/redacted captures grouped by constraint (beginner, low time, switcher) + explicit **"For you / Not for you"**; if greenfield, show full inside-the-product walkthrough (never fake reviews) | Unmatched outlier-only testimonials or *"for everyone"* positioning |
+| **5. Offer & Value Stack** | Picture deliverables and see value > price; **#10 Clarity, #2 Time, #1 Price prep** | Clear plan entitlements, real quotas, integrations and limits in plain HTML | Tangible core deliverables + 1–3 real objection-killing bonuses (templates/checklists); only real standalone prices or honest alternative comparisons | Vague deliverables or fabricated inflated retail values |
+| **6. Pricing, Anchoring & Reason-Why** | See price as logical and trustworthy; **#1 Money, #4 Low-price suspicion, #8 Approval** | Comparable plans, aligned billing units, fit-based recommendation (no fake "most popular" badge), forwardable summary for approvers | 1–2 clear options, real anchor, unit equivalent **beside full charged total**, and explicit **"Why only $X?" *Reason-Why Pricing*** box on low-ticket offers | Unexplained cheap price triggering scam doubt, buried annual total or fake timers |
+| **7. Strategic FAQ (10 Objections)** | Clear remaining excuses in plain factual register; **residual #1–#10** | Direct HTML answers on ROI, setup time, security, migration, invoicing/approval, cancellation and data export | Verbatim buyer doubts answered plainly (fit edge cases, time, past alternatives, partner approval, exact post-payment delivery, refund steps) | Footer-FAQ dumping ground for basic product clarity (#10) missing above |
+| **8. Risk Reversal, Close & Real Urgency** | Commit without fear; **#9 Risk, #3 Procrastination, #4 Trust** | Transparent trial/cancel/export policy, primary CTA + honest secondary path (e.g., talk to sales) | Clean guarantee block with 1-step refund instructions, two-future *bookend* contrast, real dated batch/bonus terms only, final CTA + real support channel | Missing cancellation/refund terms or fake resetting countdowns |
+
+When leading with a **VSL in the hero**, render a crisp static poster and
+readable headline at first paint, provide captions/transcript access, and keep
+key offer facts, price and CTA reachable without forcing mobile readers through
+an unskippable timer wall.
+
 ## Diagnose comprehension, qualification and trust
 
 When research is in scope and representative buyers are available, separate
@@ -225,6 +264,15 @@ an unordered list—reorder, merge or motivate the transition), carry **one
 concrete thread** (a real record, object or subject from the hero reappearing in
 a new state later), and **bookend the close** by answering the opening promise
 with the fact the page earned.
+
+On story-led sales pages, enforce the **3 Fatal Storytelling Errors** gate:
+avoid **generic stories** (must survive the competitor swap test using real
+brief details), avoid **product- or founder-as-hero framing** (keep the buyer
+and their stakes as protagonist), and avoid **broken closing bridges**—close
+with the **3-Sentence Bridge** (*story truth -> DIY time/error dilemma -> how
+this offer packages the exact mechanism*). Use inter-section **tension hooks
+(*open loops*)** in transition subheads only when the following section delivers
+a genuine payoff (cap active loops at 2 maximum).
 
 When asked to explore messaging, offer a small set of headline/CTA alternatives
 (see the [headline menu](copywriting.md#generate-headline-alternatives))
@@ -377,7 +425,11 @@ strict evidence hygiene alongside the
 
 When traffic/ad context exists, compare the promise before the click with the
 page and the action after it. Review the whole requested path, including form
-errors and confirmation, rather than ending at an attractive hero.
+errors and confirmation, rather than ending at an attractive hero. Audit
+objection coverage against the page-zone table above: flag as a conversion
+blocker whenever a primary brief objection (#10 clarity, #4 trust, #5
+self-efficacy, #7 past failures or #9 risk) is missing before the primary
+decision point or buried exclusively inside a footer FAQ.
 
 Separate observed usability defects from conversion hypotheses. Analytics can
 locate drop-off but does not by itself establish the cause. State missing data

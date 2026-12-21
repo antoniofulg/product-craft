@@ -8,6 +8,77 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
 `content-ops-vX.Y.Z`.
 
+## Direct-response persuasion (`light` vs. `full`) & multi-model expansion — 2026-12-21
+
+Expanded `gtm-craft` (`0.2.0`), `frontend-craft` (`1.6.0`), `video-craft`
+(`0.8.0`) and `content-ops` (`0.4.0`) beyond B2B SaaS to support low-ticket
+offers, infoproducts, e-commerce product ads and VSLs via a two-register
+persuasion architecture (`light` consultative default vs. `full` direct-response
+in new CC BY 4.0 shared module `shared/direct-response.md`), keeping three
+non-negotiable hard floors intact in both modes (zero fabricated proof or fake
+timers/scarcity, zero ToS-violating scrapers, zero scaling on broken tracking).
+
+- **New shared reference (`shared/direct-response.md`, synced to 4 skills):**
+  register selection (`light` vs. `full`), automated **4-Role Offer Review
+  Squad** (Maker + 3 flags-only clean-context reviewers for curiosity/loss/
+  storytelling/framing, skeptical 10-objection buyer checks, and proof/
+  congruence/ad-policy checks, plus hybrid per-surface register & `content-ops`
+  Phase 3/Phase 4 precedence), 6-mechanism Curiosity Engine (*Information Gap*,
+  *Open Loops* capped at 2 active, `I-type`/`D-type`, attention micro-urgency,
+  MAYA, incomplete specificity + anti-clickbait payoff contract), *Loss-Led
+  Acquisition* (*Pain Recall* + *Cost of Inaction* + *Negative Future-Pacing* +
+  scarcity/deadline/consequence pairing), 8 clean human motivators (with 1+1
+  stacking, provider pride & abundance) & segmented *Benefit Laddering*, 4
+  ethical authority levers + 5 extra classic triggers, `full`-mode headline
+  shapes + PAS/BAB/4Ps/PASTOR frameworks + 4-lever Value Equation bonus
+  selector, Storytelling & *Category/Mechanism Reframing* with the 3 Fatal
+  Storytelling Errors gate + 3-Sentence Bridge, *Reason-Why Pricing*, all 10
+  objections (including active working-incumbent branch in `#7`) + 6-touch
+  opt-in abandonment/lead-nurture sequence, Short (`2–5 min`) & Long
+  (`10–30 min`) VSL blueprints, Meta/Google/TikTok Paid-Ad Policy Radar,
+  ethical 6-lens official Ad-Library/YouTube/marketplace reverse engineering +
+  mechanical originality leak check, and `Copy & Pattern Vault` (`PV-YYYY-NNN`).
+- **Shared upgrades (`offer-brief.md`, `copywriting.md`, `attention-triggers.md`,
+  `behavioral-design.md`):** 5 buyer awareness levels (including `Unaware`),
+  Problem vs. Unique Solution Mechanism, 10 universal objections + smoke-screen
+  diagnosis, 6 micro-decisions, Dual-Layer persuasion (emotional decision ->
+  rational shield), Storytelling + 3 Fatal Errors, sentence-by-sentence
+  *Framing Editing Pass* with worked example & CTA polarity, Trigger #6
+  (*Specific curiosity gap*), retention vs. acquisition *Loss aversion*, and
+  9 behavioral table additions (*Framing effect*, *Price–quality / Reason-Why
+  Pricing*, *Social proof & benign comparison*, *Information gap & open loops*,
+  *Associative analogies*, *Two-way confirmation bias*, *Optimism bias*,
+  *Demonstrated authority*, and *Real scarcity & attention urgency*).
+- **`gtm-craft` (`0.2.0`):** `SKILL.md` 1st-hop routing & additive discovery;
+  10-objection diagnostic table + 1-step guarantee mechanics + B2C/SMB 4-line
+  forwardable summary (`growth-sales.md`); low-price skepticism & upward price
+  tests (`pricing-economics.md`, `monetization.md`); funnel-stage objection
+  allocation (`commercial-strategy.md`); ethical official Ad-Library teardown
+  (`positioning-distribution.md`); `Copy & Pattern Vault` & low-ticket 0–3 s
+  qualification (`creative-testing.md`); direct-purchase `max_net_CPA` &
+  `breakeven_ROAS` + checkout branch (`paid-ads.md`, `GTM-GUIDELINE.template.md`).
+- **`frontend-craft` (`1.6.0`):** `SKILL.md` 1st-hop routing; 8-block
+  sales-page architecture + objection-to-zone mapping blocking footer-FAQ
+  dumping (`landing-pages.md`); VSL hero, tangible value stacks & *Reason-Why*
+  callouts (`commercial-visuals.md`); 5 last-meter objections, unchecked-by-default
+  honest order bumps, *Post-Choice Confidence*, ethical OTOs and objection-led
+  abandonment recovery (`checkout.md`).
+- **`video-craft` (`0.8.0`):** `SKILL.md` 1st-hop VSL/ad routing; Short VSL &
+  Direct-Response Ad structures, awareness matrix column, Paid-Ad Policy Radar
+  inline and qualified open-loop rule (`hooks-and-scripts.md`); Long-Form VSL
+  format + dedicated sales-page chapter exception + VSL retention CSV forensics
+  (`long-form.md`); persuasive teardown bridge (`style-guide.md`).
+- **`content-ops` (`0.4.0`):** `SKILL.md` 1st-hop routing; inter-slide open
+  loops, `Story-to-Offer` bridge and optional `card_script.json` persuasion
+  telemetry (`carousels-and-visual-assets.md`); `Pattern ID & Mode` + settled
+  downstream columns linking the `T+24h/T+7d` learning ledger to the Copy Vault
+  (`loops-and-state.md`).
+- **Evals (`evals/trigger-queries.json`, `evals/scenarios.md`):** added
+  low-ticket/VSL/teardown/Copy Vault queries, `<skill>/direct-response.md`
+  internal routes (including `content-ops`) and 10 synthetic regression
+  scenarios including negative controls for `light` default, `content-ops`
+  Phase 3/Phase 4 precedence and all 3 hard floors.
+
 ## video-craft 0.7.2 — 2026-12-21
 
 Found by running four of the 0.7.0 cases with fresh agents

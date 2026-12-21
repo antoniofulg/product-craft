@@ -97,7 +97,10 @@ guarantee second**): an aggressive guarantee cannot repair unclear value, weak
 proof or poor fit. Before publishing any guarantee, run a **10% invocation
 stress-test** against unit economics and cash flow; if 10% claims would break
 contribution margin or delivery capacity, tighten qualification, narrow the
-scope or choose a safer mechanism.
+scope or choose a safer mechanism. Match the guarantee to the buyer's real risk
+subtype (financial, operational/migration, technical/data or reputational) and
+state the **exact 1-step claim or cancellation mechanic** beside the offer
+(specific email/button and refund window, no hidden hoops).
 
 | Guarantee type | Mechanism | When it fits |
 | --- | --- | --- |
@@ -145,12 +148,34 @@ a useful result, address the decisive uncertainty and agree on the next evaluati
 or buying step. Feature tours are appropriate only where those details are needed
 to evaluate the product.
 
-Classify objections before responding: poor fit, unclear value, inadequate proof,
-price/budget, timing, implementation risk or approval. Prepare an accurate answer
-with evidence and a next action; discovery can reveal a genuine mismatch that
-should disqualify the opportunity. A blanket discount can sacrifice margin without
-resolving risk or urgency. Test a scoped pilot, package adjustment or implementation
-plan when it addresses the actual objection and the economics support it.
+### Diagnose the 10 universal objections and separate smoke screens
+
+Never rebut a buyer's first objection at face value or offer a blanket discount
+before isolating the real barrier. Classify every stall against the
+[10 universal objections](offer-brief.md#map-the-10-universal-objections-and-smoke-screens),
+separating **surface smoke screens** (polite exits such as *"I need to think"*,
+*"too expensive"* or *"not now"*) from the **root cause**, and matching each to
+an evidence-backed lever—or honest disqualification when fit is genuinely wrong:
+
+| Objection | Root diagnosis to verify | Diagnostic check (assisted) | Evidence / commercial lever (no blanket discount) |
+| --- | --- | --- | --- |
+| 1. No budget / too expensive | True liquidity block (disqualify/downscope) vs perceived value < price | *"If budget weren't fixed this quarter, would this solve a priority problem—or is the return still unclear?"* | Cost-of-alternative / payback math, scoped entry tier, or honest *Reason-Why Pricing* on low-ticket offers |
+| 2. No time | Setup burden, team bandwidth or learning-curve fear | *"Which part of rollout looks heaviest for you right now?"* | Scoped setup/migration, ready templates, verified time-to-first-value |
+| 3. "I need to think" *(smoke screen)* | Unstated doubt (#4, #5, #9, #10) or invisible urgency (#6) | *"So I don't send generic follow-up, what weighs most: fit for your workflow, setup effort, ROI proof or delivery risk?"* | Isolate hidden blocker, send exact proof or propose low-friction risk-reversed next step with dated check-in |
+| 4. Don't trust vendor | Unfamiliar brand, scam reflex, unexplained low price or off-page red flags | Inspect what the skeptic searches off-page (reviews, complaints, cancellation, identity) | Verifiable references, inside-the-product preview, legal/support identity, honest limits and *Reason-Why Pricing* |
+| 5. "Won't work for me" *(self-efficacy)* | Believes testimonials worked for *others*, not their scale, stack or level | *"What makes your situation different from the examples you've seen?"* | Similarity-matched customer proof, worked example on their scenario and explicit fit/anti-fit boundaries |
+| 6. Not needed now | Real blocking event vs invisible cost of inaction | *"What happens over the next 90 days if the current workaround stays as-is?"* | Buyer-input cost-of-inaction math; if timing is genuinely blocked, schedule a trigger-based revisit |
+| 7. Tried similar; failed / already have one | Burned by prior tool/agency/course OR inertia on active incumbent/free tool | *"What broke in the last solution—or what does your current tool still leave manual?"* | **Past failure:** diagnose structural flaw + verifiable Unique Mechanism + switcher proof. **Working incumbent:** clarify replacement vs. plug-in coexistence and net switching payoff |
+| 8. Need to consult someone | Shared budget/IT/partner/spouse authority + blame fear | *"What is the #1 question [approver] will challenge first?"* | Forwardable 4-line summary (B2C/SMB) or [buyer business case](#build-a-buyer-business-case) (B2B) + brief joint Q&A |
+| 9. Too risky | Financial, operational/migration, data or reputational downside | *"If this failed in 30 days, what would the worst consequence be?"* | Proof first, then matched risk reversal ([guarantee taxonomy](#guarantee-taxonomy-and-acquisition-offer-hygiene)), parallel run or scoped pilot |
+| 10. Don't understand how it works | Mechanism opacity or unclear delivery/onboarding path | *"How do you picture this running in week one?"* | Plain 3-step workflow walkthrough, live demo and explicit first-5-minute post-purchase delivery milestones |
+
+**Confirmation-bias check before scaling or proposing:** audit what a skeptical
+buyer finds externally (reviews, complaints, billing/cancellation friction,
+competitor comparisons). Pre-empt valid doubts in proposals and pages with
+verifiable facts; fix real operational contradictions before spending more on
+acquisition. For self-serve direct-response funnels without a salesperson,
+apply [direct-response persuasion](direct-response.md#pre-emptive-neutralization-of-the-10-universal-objections).
 
 Draft proposals around outcome, scope, responsibilities, supported proof, price,
 payment terms, implementation and the decision step. Draft follow-up around the
@@ -174,7 +199,7 @@ tactical spend, not a price threshold.
 
 | Deal | Artifact |
 | --- | --- |
-| Transactional, one decider | A payback line with one or two value drivers and the full cost |
+| Transactional, one decider (or B2C / SMB partner/spouse) | A forwardable 4-line summary (problem solved, full total cost, core proof/outcome, risk-free guarantee/cancel rule) or single payback line |
 | Mid-market | One page plus a light model: an input ledger, three or four drivers, three scenarios and sensitivity on the inputs the result hinges on |
 | Enterprise or committee | A full model, a summary for the economic buyer and a separate finance version with sourced assumptions |
 

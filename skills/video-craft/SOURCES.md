@@ -391,6 +391,26 @@ everything tied to the vendor's service or to paid APIs. Two pacing figures
 attributed to it in the first review pass could not be found in the source on
 the second pass and were dropped.
 
+## Direct-response persuasion, VSL blueprints and Paid-Ad Policy Radar (0.8.0)
+
+Original CC BY 4.0 guidance added via the shared
+[direct-response](references/direct-response.md) module (alongside updates to
+[offer brief](references/offer-brief.md),
+[copywriting](references/copywriting.md),
+[attention triggers](references/attention-triggers.md),
+[hooks and scripts](references/hooks-and-scripts.md),
+[long-form 16:9](references/long-form.md) and
+[style guide](references/style-guide.md)): two-register scripting (`light`
+default vs. `full` direct-response), automated 4-Role Offer Review Squad,
+Trigger #6 (*Specific curiosity gap*), Short (`2–5 min`) and Long (`10–30 min`)
+VSL blueprints, qualified open-loop rule (organic tutorials vs. VSLs), inline
+Meta/Google/TikTok Paid-Ad Policy Radar, dedicated sales-page chapter
+exception, VSL retention CSV forensics (`25–55%` and `65–75%` drop-offs), and
+6-lens persuasive teardown bridge unifying the originality leak check.
+Practitioner topic audit informed by Matheus Borges (*"Como vender qualquer
+coisa em 40 minutos"*, reviewed 2026-12-21); zero Revenue-Centric Design text
+or third-party prose is bundled.
+
 ## Companion and distribution
 
 [Frontend Craft](https://github.com/antoniofulg/product-craft) owns the web

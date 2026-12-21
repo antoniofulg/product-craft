@@ -7,6 +7,12 @@ is optional for a one-off video, and reusable across a channel.
 
 Study decides the edit, not the story. The message, offer and hook come from
 the brief ([hooks-and-scripts](hooks-and-scripts.md), [offer-brief](offer-brief.md)).
+When the user also asks to reverse-engineer **persuasion structure** (curiosity
+gaps, pain framing, storytelling arcs, 10-objection kills and offer bridges) of
+public VSLs or long-running ads, pair this visual/rhythm study with the 6-lens
+persuasion teardown and unified originality leak check in
+[direct response](direct-response.md#ethical-reverse-engineering-and-copy-vault),
+keeping the same official-source and ToS boundaries below.
 
 ## Get the references
 

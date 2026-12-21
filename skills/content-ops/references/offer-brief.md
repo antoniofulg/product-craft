@@ -19,14 +19,14 @@ without it, the work would need an invented offer, number or customer.
 
 | Field | Answer in this form | Common mistake |
 | --- | --- | --- |
-| Offer | What the buyer gets, for what price or commitment, with what limits, in one or two sentences. Name what is available now versus planned | Describing the product category, or a roadmap item as a feature |
-| ICP (account fit) | Firmographic traits of the organizations or households that fit: size, sector, region, stack, stage. Add who is explicitly not a fit | Mixing in the persona's job title or the reason they are buying now |
-| Persona | The people inside those accounts: the **buyer** who owns the budget or decision, the **user** who lives with the product, the **approver** who can say no (security, finance, legal). Say what each cares about | Writing one persona when buyer, user and approver need different evidence |
-| Buying trigger | The event that makes the problem urgent now: a hire, a launch, a failed audit, a price rise, a lost deal. Add the buyer's decision stage: discovering the problem, comparing approaches, evaluating this offer or ready to buy. Together they decide who to reach first and what to open with | Treating a trigger as a fit criterion, so accounts without one are ruled out |
-| Current alternative | What they do today: a competitor, a spreadsheet, an agency, doing nothing. Why it falls short, and what keeps them on it (habit, switching cost, fear of change) | Listing only direct competitors |
-| Objections | The doubts that stall a decision, each with the evidence that answers it or an honest "no, because". Include the reasons good-fit buyers decline | Rebuttals with no evidence behind them |
-| Proof inventory | Facts that can be shown: metrics, customers, quotes, demos, certifications. Each with a source, a date and a provenance label (below) | Numbers with no origin, or a design mock-up counted as a customer |
-| CTA and destination | The one next step and where it lands, with what that page or call will say and do | A call to action that the destination does not continue |
+| Offer | What the buyer gets (exact deliverables/format), for what price or commitment, with what limits, realistic time-to-first-value and what happens in the first 5 minutes post-click. Add **Reason-Why Pricing** when low-ticket/entry-priced. Name what is available now versus planned | Describing the product category, hiding low-price rationale, or pitching a roadmap item as shipped |
+| ICP / Buyer segment | Firmographic traits for B2B accounts (size, sector, region, stack, stage) OR concrete buyer segment + dominant emotional/social motivator for B2C, low-ticket, infoproduct or e-commerce offers. Add who is explicitly not a fit | Mixing in the persona's job title or buying trigger, or using one motivator across different segments |
+| Persona | The people inside those accounts or households: the **buyer** who owns the budget, the **user** who lives with the product, the **approver / co-decider** who can say no (security, finance, legal, business partner or spouse). Say what each cares about | Writing one persona when buyer, user and approver/co-decider need different evidence |
+| Buying trigger & Awareness | The event that makes the problem urgent now (hire, launch, failed audit, price rise, lost deal, active leak), the **cost of inaction** over 30–90 days, and the buyer's **awareness level (1–5)**: Unaware, Problem-Aware, Solution-Aware, Product-Aware, or Most Aware | Treating a trigger as a fit criterion, or omitting `Unaware` cold-feed buyers |
+| Current alternative & Mechanism | What they do today (competitor, spreadsheet, agency, doing nothing), **prior failed attempts** that caused category fatigue, why the old approach breaks structurally (**Problem Mechanism**), and the real, verifiable **Unique Solution Mechanism** | Listing only direct competitors or ignoring why previous purchases failed |
+| Objections | Active doubts mapped against the **10 universal objections** below, separating stated smoke screens from root doubts, the funnel stage where each strikes, confirmation-bias searches skeptics run off-page, and the evidence that answers each (or an honest "no, because") | Rebuttals without evidence, dumping every objection into a footer FAQ, or taking "I need to think" at face value |
+| Proof inventory | Facts that can be shown: metrics, customers (including **similarity-matched** cases per segment), quotes, inside-the-product demos, certifications. Each with a source, a date and a provenance label (below) | Numbers with no origin, outlier-only proof that alienates beginners, or a mock-up counted as a customer |
+| Persuasion mode & CTA | Active register—**`light`** (default consultative) or **`full`** ([direct-response](direct-response.md) for low-ticket, infoproduct, VSL or direct-sales ads)—plus the single next step and destination continuing the promise | Applying aggressive `full` pacing to calm B2B SaaS unasked, or mismatching ad promise and destination |
 
 Keep the buyer's own words where they exist: how they describe the problem, the
 alternative and the offer, with where each phrase came from (review, call,
@@ -53,7 +53,65 @@ would change the statement. Mine lost and stalled deals that matched the
 firmographics for the disqualifiers. With enough closed deals, weights and a
 threshold become defensible, but revisit them when the product, price or
 market changes. Account fit is also not lead scoring, which judges one contact's
-readiness.
+readiness. For B2C, low-ticket, infoproduct or e-commerce offers without
+multi-month deal cycles, replace firmographic ICP with **buyer segment +
+dominant motivator** (functional, emotional and social layers—pick from the 8
+motivators: `Safety · Pride/Provider · Benign Envy · Least Effort · Vitality ·
+Self-Image · Righteous Frustration · Abundance`); the same product often sells
+through different drivers for different segments.
+
+## Calibrate awareness, persuasion mode and mechanism
+
+Record three upstream commercial fields before writing ads, pages or scripts:
+
+- **Persuasion mode:** default to **`light`** (consultative, peer-level—suited
+  to B2B SaaS, technical products, considered services and YMYL). Switch to
+  **`full`** ([direct-response](direct-response.md)) automatically for
+  low-ticket offers, infoproducts, VSLs, dedicated direct-sales pages and
+  direct-response product ads, or whenever the user explicitly asks for
+  aggressive / direct-response copy. Three hard floors hold in **both** modes:
+  no fabricated proof or fake timers/scarcity, no ToS-violating scrapers, and
+  no skipping broken tracking checks.
+- **Buyer awareness (1–5):** (1) **Unaware** (hidden leak/latent pain on cold
+  feeds), (2) **Problem-Aware** (feels symptoms, unsure how to solve),
+  (3) **Solution-Aware** (knows categories, not your mechanism),
+  (4) **Product-Aware** (knows your offer, holds objections/fit doubts),
+  (5) **Most Aware** (ready to buy on clear terms and next step).
+- **Problem Mechanism vs. Unique Solution Mechanism:** explain why the current
+  workaround or prior failed purchases broke structurally (removing self-blame)
+  and the verifiable difference in how your product/method works. On low-ticket
+  or entry offers, record an honest **Reason-Why Pricing** explanation so low
+  price does not trigger skepticism.
+
+## Map the 10 universal objections and smoke screens
+
+Every purchase pits expected gain against perceived risk. Screen the offer
+against all 10 universal objections, mark which ones are active, assign the
+funnel stage where each must be neutralized and pair each with verified proof
+or an honest boundary:
+
+| # | Universal objection | Underlying tension | Primary funnel stage(s) to neutralize |
+| --- | --- | --- | --- |
+| 1 | "I don't have the money" | Certain loss today vs. uncertain gain or cash flow | Offer/price block, payback/alternative anchor, follow-up |
+| 2 | "I don't have the time" | Setup burden, learning curve, fear of another chore | Mid-page/VSL workflow proof, onboarding/templates, FAQ |
+| 3 | "I need to think about it" | Smoke screen hiding an unstated doubt + inertia | Offer clarity, low-friction entry/risk reversal, diagnostic follow-up |
+| 4 | "I don't trust you / the company" | Scam/hype skepticism, confirmation bias, unexplained low price | Ad, Hero, *Reason-Why Pricing*, checkout identity, proof retargeting |
+| 5 | "This won't work for me" | Low self-efficacy or fit doubt even after seeing testimonials | Ad segment call-out, similarity-matched proof, explicit fit/anti-fit, FAQ |
+| 6 | "I don't need this right now" | Invisible cost of inaction; status quo feels painless | Ad hook, mid-page/VSL cost-of-inaction block, real-deadline offer |
+| 7 | "I tried something similar; it failed / already have one" | Category fatigue from past failures OR active incumbent/free-tool inertia | Mid-page/VSL old-way autopsy + verifiable Unique Mechanism, or coexistence & net switching payoff |
+| 8 | "I need to talk to someone else" | Shared decision (partner, spouse, boss, finance/IT) + blame fear | Forwardable 4-line summary / buyer business case, checkout invoicing |
+| 9 | "It's too risky" | Financial, operational, data or reputational downside | Proof first + calibrated risk reversal (1-step claim path), FAQ, checkout |
+| 10 | "I don't understand how it works" | Mechanism opacity or unclear post-click delivery | Ad visual demo, Hero 5-second clarity, 3-step demo, checkout fulfillment |
+
+- **Separate smoke screens from root doubts:** phrases like *"I need to
+  think"*, *"too expensive"* or *"not now"* often mask distrust (#4), fit doubt
+  (#5), risk (#9) or confusion (#10). Label whether an objection is
+  **buyer-stated** or **diagnosed root cause**; never prescribe a reflexive
+  discount before confirming price is the real barrier.
+- **Record confirmation-bias searches:** list what skeptical buyers search
+  off-page (`"[brand] reviews / scam"`, complaints, cancellation, hidden fees,
+  `"vs competitor"`). Pre-empt those doubts with real evidence on-page and flag
+  operational contradictions to the owner.
 
 ## Label every number in the proof inventory
 
@@ -87,7 +145,9 @@ buyer-supplied. Where a figure is missing, leave a visible placeholder such as
 - **Separate observed from assumed.** A buyer's stated reason is evidence; the
   seller's reading of it is an inference. Mark which is which.
 
-Check: each field is sourced, inferred or marked unknown; the ICP, persona and
-trigger are not blended; every number has a label and a source; nothing
+Check: each field is sourced, inferred or marked unknown; the ICP/segment,
+persona and trigger are not blended; persuasion mode (`light`/`full`),
+awareness level (1–5), unique mechanism and active blockers from the 10
+universal objections are mapped; every number has a label and a source; nothing
 internal sits in a customer-facing asset; the CTA's destination continues the
 promise.

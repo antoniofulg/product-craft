@@ -1,10 +1,10 @@
 ---
 name: content-ops
-description: Run supervised or bounded autonomous editorial operations for social posts, carousels, newsletters and opt-in WhatsApp or SMS. Use for content calendars, social listening, Maker-Checker review, YMYL clinical claim and citation checks, consent, approval ledgers, official-API publishing and crisis freezes.
+description: Run supervised or bounded autonomous editorial operations for social posts, funnel carousels, newsletters and opt-in WhatsApp or SMS. Use for content calendars, social listening, outlier pattern logs, Maker-Checker review, YMYL clinical claim and citation checks, consent, approval and learning ledgers, official-API publishing and crisis freezes.
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Content Ops
@@ -58,7 +58,8 @@ policy files, loop state or briefs before proposing new ones.
 | Fact-check a draft, run isolated Maker-Checker review, verify scientific/clinical/financial/legal YMYL claims or audit citations | [maker-checker and fact-check](references/maker-checker-and-fact-check.md) | Atomic claims breakdown, refute-first findings, CEBM/GRADE evidence ceiling check, retraction status, structured verdict and `provenance-ledger.json` |
 | Design or operate recurring content loops, editorial calendars, social listening, stateful run logs, `review.html` staging or T+24h/T+7d performance loops | [loops and state](references/loops-and-state.md) | Loop schedule, sanitized state files, listening filters, local review staging and outcome-driven learning rules |
 | Choose the angle or hook for a post, carousel, thread or newsletter; explain why a post broke out or stalled | [attention triggers](references/attention-triggers.md), then [copywriting](references/copywriting.md) for claim wording | One named trigger per piece with its guardrail checked, recorded next to the draft for the T+24h/T+7d comparison |
-| Plan, write or produce multi-slide carousels (Instagram, LinkedIn, Threads), quote cards, infographics or visual asset QA | [carousels and visual assets](references/carousels-and-visual-assets.md), [copywriting](references/copywriting.md) | Slide-by-slide narrative architecture, safe visual specs, deterministic asset hashes and pre-staging visual QA |
+| Plan, write or produce multi-slide carousels (Instagram, LinkedIn, Threads), quote cards, infographics or visual asset QA | [carousels and visual assets](references/carousels-and-visual-assets.md), [copywriting](references/copywriting.md) | Slide-by-slide narrative architecture, inter-slide open loops, safe visual specs, deterministic asset hashes and pre-staging visual QA |
+| Write persuasive funnel carousels or direct-response campaigns (`full` mode for low-ticket, infoproduct, e-commerce or explicit direct-response requests; `light` stays default), or promote proven patterns from T+24h/T+7d outcomes to the Copy Vault | [direct response](references/direct-response.md), [loops and state](references/loops-and-state.md) | Mode-gated drafts obeying all 3 hard floors inline (zero fabricated proof or fake scarcity/timers, zero ToS-violating scrapers, zero promotion on broken tracking); run the automated 4-Role Offer Review Squad during **Phase 3 drafting** while **Phase 4** isolated Maker-Checker (`PASS` / `REVISE_CLAIM` / `BLOCK_HUMAN_REQUIRED`, flags-only), YMYL gates and `approval_hash` still govern staging/dispatch; `pattern_id`-linked ledger updates requiring `>=2` runs, verified tracking and human sign-off |
 | Adapt and distribute content across social feeds, newsletters, opt-in WhatsApp or SMS broadcasts, lead magnets, referrals or creator collaborations | [channels and distribution](references/channels-and-distribution.md) | Channel-native drafts, official-API dispatch constraints, opt-in/quiet-hours/disclosure checks and compliance caveats (not legal advice) |
 | Establish or audit audience, offer, ICP, buying triggers, objections, proof provenance or voice before writing content | [offer brief](references/offer-brief.md), [copywriting](references/copywriting.md) | A sourced one-page brief and claim inventory with provenance labels (`buyer-supplied`, `named benchmark`, `seller-assumed`) |
 
@@ -80,10 +81,13 @@ craft and content operations into standalone skills that interoperate cleanly:
   acquisition, creative testing matrices, pricing, activation, retention and
   GTM measurement; **`frontend-craft`** owns web interface design, landing-page
   and checkout layouts, technical SEO and frontend implementation. Both share
-  [offer brief](references/offer-brief.md) and
-  [copywriting](references/copywriting.md) with `content-ops`; when absent,
-  Content Ops uses those bundled references directly and asks the user for
-  missing commercial facts.
+  [offer brief](references/offer-brief.md),
+  [copywriting](references/copywriting.md) and
+  [direct response](references/direct-response.md) with `content-ops`; when
+  absent, Content Ops uses those bundled references directly and asks the user
+  for missing commercial facts. Proven creative patterns promoted in the
+  `T+24h/T+7d` learning ledger hand off cleanly into `gtm-craft`'s Copy & Pattern
+  Vault.
 - **`video-craft`** owns video production, editing, captions, audio and render
   QA, and never publishes. When a content calendar calls for video assets, hand
   production to `video-craft` and consume its finished exports and delivery

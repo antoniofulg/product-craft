@@ -182,3 +182,35 @@ fragmentation, `+50%/day` budget jumps, intraday automated pauses ignoring
 attribution lag or minimum sample size, high-volume near-duplicate AI video
 spam, astroturf/fake comment accounts, impersonated UGC testimonials, DM spam
 and fake loading screens.
+
+## Direct-response persuasion (`light` vs. `full`) and multi-model expansion (0.2.0)
+
+Original CC BY 4.0 operational guidance added across the new shared reference
+[direct-response](references/direct-response.md) and updated references
+([offer brief](references/offer-brief.md),
+[copywriting](references/copywriting.md),
+[attention triggers](references/attention-triggers.md),
+[behavioral design](references/behavioral-design.md),
+[commercial strategy](references/commercial-strategy.md),
+[growth and sales](references/growth-sales.md),
+[pricing economics](references/pricing-economics.md),
+[monetization](references/monetization.md),
+[creative testing](references/creative-testing.md),
+[positioning and distribution](references/positioning-distribution.md),
+[paid ads](references/paid-ads.md)): two-register persuasion (`light`
+consultative default vs. `full` direct-response for low-ticket, infoproduct,
+VSL and e-commerce offers), automated 4-Role Offer Review Squad, 6-mechanism
+Curiosity Engine (Loewenstein 1994, Zeigarnik 1927, Litman 2005), *Loss-Led
+Acquisition* and *Pain Recall*, segmented *Benefit Laddering* and 8 clean
+human motivators, sentence-level *Framing Editing Pass* (Tversky & Kahneman
+1981; Levin & Gaeth 1988), *Reason-Why Pricing* and upward price-floor tests
+(Rao & Monroe 1989), two-way confirmation bias, optimism bias calibration,
+benign social comparison (van de Ven et al. 2009), Storytelling & 3 Fatal
+Errors gate, 10 universal objections + smoke-screen diagnostics, direct-purchase
+`max_net_CPA` / `breakeven_ROAS`, official Ad-Library ethical reverse
+engineering + originality leak check, and the transferable `Copy & Pattern
+Vault`. Practitioner commentary from Matheus Borges (*"Como vender qualquer
+coisa em 40 minutos"*, reviewed 2026-12-21) informed topic selection; no
+upstream text is bundled, literal triune "reptilian brain" framing was replaced
+by modern behavioral psychology, and fabricated scarcity, spy scrapers and
+unsubstantiated claims were explicitly rejected.

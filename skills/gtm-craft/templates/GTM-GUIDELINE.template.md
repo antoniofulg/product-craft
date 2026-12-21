@@ -9,7 +9,8 @@ ask before assuming pricing, margins, conversion rates, budgets or claims.
 - **Product name:** `UNDEFINED`
 - **Category & one-sentence job-to-be-done:** `UNDEFINED`
 - **Stage:** `pre-launch | early validation | repeatable acquisition | scaling`
-- **Business model:** `B2B SaaS | B2B2C | B2C subscription | marketplace | service`
+- **Business model:** `B2B SaaS | B2B2C | B2C subscription | low-ticket / infoproduct | e-commerce / physical product | marketplace | service`
+- **Persuasion register:** `light (default consultative) | full (direct-response)`
 - **Delivery surface:** `Web / PWA | Native iOS & Android | Hybrid (Web + Native)`
 - **Current non-software alternatives buyers use today:** `UNDEFINED`
 
@@ -27,11 +28,11 @@ ask before assuming pricing, margins, conversion rates, budgets or claims.
 - **Canonical reporting currency:** `UNDEFINED` (e.g., `USD`, `BRL`, `EUR`)
 - **Canonical reporting timezone:** `UNDEFINED` (e.g., `America/New_York`, `America/Sao_Paulo`, `UTC`)
 - **Published plans & prices (gross):** `UNDEFINED`
-- **Payment gateway / store fees & typical tax rate:** `UNDEFINED`
-- **Active discounts / coupons policy:** `UNDEFINED`
-- **Entry motion:** `no-card trial | card-required trial | freemium | direct purchase | sales demo`
-- **Historical trial-to-paid or lead-to-close rate (with date & sample size):** `UNDEFINED`
-- **Target CAC / max net CPT and payback ceiling:** `UNDEFINED`
+- **Payment gateway / store fees, COGS / shipping (if e-commerce/infoproduct) & typical tax rate:** `UNDEFINED`
+- **Active discounts / coupons & Reason-Why Pricing policy:** `UNDEFINED`
+- **Entry motion:** `no-card trial | card-required trial | freemium | direct purchase | low-ticket front-end (+ bump/upsell) | sales demo`
+- **Historical trial-to-paid, lead-to-close or refund / chargeback rate (with date & sample size):** `UNDEFINED`
+- **Target CAC / max net CPT (SaaS) or max net CPA & breakeven ROAS (direct purchase) and payback ceiling:** `UNDEFINED`
 
 ## 4. Brand Truthfulness and Compliance Limits
 

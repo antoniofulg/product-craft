@@ -1,10 +1,10 @@
 ---
 name: frontend-craft
-description: Design, build, debug or review web interfaces, including mobile web and PWAs. Use for new screens, visual exploration, design systems, Figma fidelity, UI microcopy, interactions, accessibility, animation, modernizing legacy UI with native web APIs, landing-page and checkout layouts, frontend security, performance, testing, technical SEO and backend handoffs.
+description: Design, build, debug or review web interfaces, including mobile web and PWAs. Use for new screens, visual exploration, design systems, Figma fidelity, UI microcopy, interactions, accessibility, animation, modernizing legacy UI with native web APIs, landing-page, sales-page and checkout layouts (order bumps, upsells and conversion flows), frontend security, performance, testing, technical SEO and backend handoffs.
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "1.5.0"
+  version: "1.6.0"
 ---
 
 # Frontend Craft
@@ -44,9 +44,17 @@ change live accounts or release software.
   Project requirements outweigh example layouts, stylistic defaults and companion
   recommendations. Resolve conflicting precedents by intent and authority.
 - **Public & commercial pages:** identify the audience, offer, proof and actual
-  next step before choosing layout or visual hierarchy. Label assumptions and
-  unknowns; never invent proof or hide costs or exits. Hand standalone growth,
-  pricing, paid-ads, outbound and funnel-measurement strategy to `gtm-craft`.
+  next step before choosing layout or visual hierarchy. Default to **`light`
+  (consultative)** register for SaaS/B2B; switch to **`full`
+  (direct-response)** via [direct-response persuasion](references/direct-response.md)
+  for low-ticket offers, infoproducts, VSL sales pages, product-ad funnels or
+  explicit direct-response requests—and automatically run the 4-Role Offer
+  Review Squad on complete sales-page/funnel builds before delivery. In both
+  modes, keep three hard floors: never ship fabricated proof or fake resetting
+  countdown timers, never rely on ToS-violating scraped competitor assets, and
+  never skip tracking/checkout verification before scaling. Hand standalone
+  growth, pricing, paid-ads, outbound and funnel-measurement strategy to
+  `gtm-craft`.
 
 Before building an interactive surface, use the applicable rows of the
 [build checklist](references/build-verification.md#check-a-build-before-delivery).
@@ -97,10 +105,14 @@ Reuse current evidence; follow links only when the next decision needs them.
   placement, surface rhythm and pricing-card alignment;
   [checkout and lead forms](references/checkout.md) for form completion, opt-in
   UI contracts and payment-outcome recovery.
-- [Offer brief](references/offer-brief.md) for ICP, trigger and proof;
-  [marketing copy](references/copywriting.md) for page wording and claims;
+- [Offer brief](references/offer-brief.md) for ICP/segment, awareness, 10
+  objections and proof; [marketing copy](references/copywriting.md) for page
+  wording, storytelling, framing pass and claims;
+  [direct-response persuasion](references/direct-response.md) for `full`-mode
+  sales-page persuasion, VSL flows, *Reason-Why Pricing* and the automated
+  4-Role Offer Review Squad;
   [behavioral design](references/behavioral-design.md) for smart defaults,
-  cognitive load, halo/peak-end limits and service recovery.
+  framing, cognitive load, halo/peak-end limits and service recovery.
 
 ### Boundaries
 

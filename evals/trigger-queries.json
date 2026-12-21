@@ -16,9 +16,12 @@
       "This admin table looks like generic AI output and overflows on narrow viewports with long customer names — de-template it and stress-test edge-case states.",
       "Should we ship an llms.txt and restructure our public docs for AI search citation and agent readability, or fix our SSR metadata and crawlable links first?",
       "Modernize our frontend: replace hand-rolled modal, tooltip and scroll-lock scripts with native web APIs where browsers support them.",
-      "Play a short sound in our web app when a long export finishes, without annoying people who keep the tab open all day."
+      "Play a short sound in our web app when a long export finishes, without annoying people who keep the tab open all day.",
+      "Design and build a full direct-response sales page layout with a VSL hero fold, similarity-matched proof blocks, tangible value stack, Reason-Why Pricing callout, 10-objection FAQ and honest guarantee without any fake countdown timer.",
+      "Build a mobile-friendly checkout page with an unchecked-by-default complementary order bump, live total recalculation and post-purchase confirmation recovery."
     ],
     "should_not_trigger": [
+      "Audit long-running competitor ads in the Meta Ad Library, calculate breakeven net max CPA for a R$ 47 low-ticket infoproduct, and design a 3-round H x B x C ad-testing matrix.",
       "Fix the SwiftUI WebView shell's native swipe-back gesture without changing the web page.",
       "Our self-serve signups stalled last quarter while enterprise deals keep slipping to no decision — help diagnose the commercial bottleneck and prioritize what to fix first.",
       "Build a tiered prospect list and personalized cold email and LinkedIn outreach sequence for Series B fintech VP Engineering buyers using recent hiring signals.",
@@ -53,9 +56,13 @@
       "Model cannibalization plus combined commission and coupon margin for a tiered affiliate program with separated leaderboards, and calculate our true cost per usable UGC asset.",
       "Reconcile our CRM pipeline and billing scorecard, define payback and attribution rules, and design a lead-enrichment and sales handoff workflow with idempotent retries.",
       "Build a buyer ROI business case from the customer's numbers, review these call notes for deal red flags, and code our last 20 closed deals for win-loss patterns.",
-      "Evaluate our post-MVP 80/20 distribution channels, compare self-serve versus sales-assisted motion, and size a controlled landing-page experiment with power and closed-window denominators."
+      "Evaluate our post-MVP 80/20 distribution channels, compare self-serve versus sales-assisted motion, and size a controlled landing-page experiment with power and closed-window denominators.",
+      "Design a full direct-response offer and ad-testing plan for our R$ 47 low-ticket digital workbook, calculate net max CPA after gateway fees, order-bump attach and refund rate, and map which of the 10 buyer objections to kill in the ad versus the sales page.",
+      "Reverse-engineer five long-running competitor ads from the official Meta Ad Library and Google Ads Transparency Center into a 6-lens persuasion teardown with a mechanical originality leak check, without using any spy scrapers.",
+      "Promote our winning SaaS creative structure into a reusable Copy & Pattern Vault entry and adapt its structural skeleton to a new e-commerce product launch only after verifying CAPI tracking and settled net margin."
     ],
     "should_not_trigger": [
+      "Build the responsive React HTML/CSS layout for our direct-response sales page hero, value stack cards and accessible order-bump checkbox on mobile Safari.",
       "Fix the clipped German renewal label in the pricing page footer CSS and check focus rings across breakpoints.",
       "Consolidate four duplicated React modal and button primitives across our billing routes without breaking dark mode.",
       "Our checkout drawer breaks on iOS Safari because 100vh jumps on scroll and the virtual keyboard hides the submit button.",
@@ -85,7 +92,9 @@
       "Should we tone-map this mixed iPhone HDR footage to BT.709 SDR before editing, and export an OpenTimelineIO (.otio) cut with 30 ms audio crossfades and subtitles burned in last?",
       "Direct an opt-in image-to-video B-roll sequence using beat-1 reference chaining without hand artifacts, and record a Playwright step-sync demo against staging with a production-DB guard.",
       "Lock the 16:9 YouTube title, thumbnail packaging, and validated chapter timestamps for our product deep-dive and generate a hardened local review.html sheet before rendering.",
-      "Cut the repeated takes and long pauses out of this 20-minute talking-head recording using the transcript, without clipping the start of any sentence."
+      "Cut the repeated takes and long pauses out of this 20-minute talking-head recording using the transcript, without clipping the start of any sentence.",
+      "Script and assemble a 3-minute short VSL in full direct-response mode for our low-ticket product with 0-3s curiosity hooks, open loops, real product screen proof, Whisper captions and safe-zone exports.",
+      "Produce three 9:16 vertical product-ad variations from our approved H x B x C brief using FFmpeg and HyperFrames with identical 3.5-second hooks, -14 LUFS loudness and frame-0 covers."
     ],
     "should_not_trigger": [
       "Redesign our SaaS pricing tiers and model freemium conversion economics before our Q3 price increase.",
@@ -114,7 +123,8 @@
       "Set up an opt-in WhatsApp and SMS broadcast workflow using official APIs with quiet hours, unsubscribe handling, and +1 US geo-routing compliance guardrails.",
       "Build a quarterly editorial calendar and pillar plan anchored to our ICP offer brief, buyer objections, and sourced proof provenance labels.",
       "Our automated social loop started showing claim drift and rising human edit deltas — audit the provenance ledger and decide whether to demote the channel from L2 back to L1.",
-      "Coordinate a creator collaboration and referral content drop with FTC material-connection disclosures and staged human sign-off before scheduling."
+      "Coordinate a creator collaboration and referral content drop with FTC material-connection disclosures and staged human sign-off before scheduling.",
+      "Connect our weekly funnel-carousel T+24h and T+7d learning ledger to the Copy & Pattern Vault so only structures that beat author medians across at least two runs with human approval are promoted."
     ],
     "should_not_trigger": [
       "Redesign our SaaS pricing page layout, fix mobile checkout drawer overflow, and audit button contrast across light and dark themes.",
@@ -272,7 +282,8 @@
       "should_route": [
         "Design a 3-Hook Kit and modular H x B x C creative testing matrix validated in static 4:5 and Trial Reels before spending on paid social.",
         "Our vertical video ad loses 65% of viewers by second 3 and drops another 40% between seconds 3 and 9 — diagnose what module to swap first.",
-        "Rewrite our B2B paid-social opening hook so non-buyers scroll past in the first 3 seconds without faking a customer testimonial."
+        "Rewrite our B2B paid-social opening hook so non-buyers scroll past in the first 3 seconds without faking a customer testimonial.",
+        "Structure our Copy & Pattern Vault so winning low-ticket and SaaS ads store transferable structural skeletons and only graduate after settled downstream CPA checks."
       ],
       "should_not_route": [
         "Normalize this interview audio to -14 LUFS and remove room hiss with FFmpeg.",
@@ -404,7 +415,8 @@
       "should_route": [
         "Audit our Google Search and Meta ad accounts using Pass/Fail/Unknown/N/A scoring and separate evidence coverage from account health before grading performance.",
         "Should we pause our non-brand search campaign after 25 clicks with zero conversions, or check Rule-of-3 sample bounds, withheld search terms, and click-date attribution lag first?",
-        "Create a draft Meta Ads campaign via MCP for our SaaS trial, calculate our net max CPT after fees and coupons, and verify the saved optimization event and copy with a read-back table."
+        "Create a draft Meta Ads campaign via MCP for our SaaS trial, calculate our net max CPT after fees and coupons, and verify the saved optimization event and copy with a read-back table.",
+        "Compute our front-end net max CPA and breakeven ROAS for a R$ 67 direct-purchase product with a 22% R$ 29 order bump, 6% gateway fees and 8% refund rate before drafting the Meta Ads campaign."
       ],
       "should_not_route": [
         "Write an organic LinkedIn carousel series and schedule weekly newsletter broadcasts via official APIs.",
@@ -431,6 +443,50 @@
       "should_not_route": [
         "Our sidebar slide-in animation drops frames during scroll; find the CSS property causing jank.",
         "Write the pricing page headline and CTA for our new team plan."
+      ]
+    },
+    "gtm-craft/direct-response.md": {
+      "should_route": [
+        "Write a R$ 47 low-ticket digital workbook offer, 3-Hook ad angles and 6-touch opt-in abandonment sequence using curiosity open loops, cost-of-inaction framing, Reason-Why Pricing and all 10 objection kills.",
+        "Run an ethical reverse-engineering teardown of six active ads from Meta Ad Library and LinkedIn Ad Library using the 6-lens framework and run the originality leak check before drafting our hooks.",
+        "Transfer a proven direct-response copy skeleton from our Copy & Pattern Vault across niches (infoproduct to e-commerce) while preserving all three hard-floor rules."
+      ],
+      "should_not_route": [
+        "Tighten the plain consultative headline on our enterprise B2B SaaS security page in default light mode without changing the tone to direct response.",
+        "Reconcile Stripe webhook Subscribe events against Meta CAPI event_id deduplication and timezone offsets."
+      ]
+    },
+    "frontend-craft/direct-response.md": {
+      "should_route": [
+        "Structure our R$ 37 infoproduct sales page block by block—VSL hero, pain recall, unique mechanism, value stack, Reason-Why Pricing, 10-objection FAQ and real guarantee—with zero fake countdown timers.",
+        "Review our low-ticket sales page and order-bump checkout UI in full mode to verify which objections each fold kills while keeping opt-ins honest and accessible.",
+        "Convert our approved direct-response offer brief into a high-converting sales-page section flow and honest post-purchase upsell screen."
+      ],
+      "should_not_route": [
+        "Fix a clipped focus ring and dark-mode contrast regression on our internal admin billing table.",
+        "Keep our B2B SaaS landing page in calm consultative light mode and align the three pricing cards on CSS Grid."
+      ]
+    },
+    "video-craft/direct-response.md": {
+      "should_route": [
+        "Write a beat-by-beat 4-minute short VSL script for our R$ 47 e-commerce bundle with 0-3s information-gap hooks, mid-video open loops, storytelling bridge and Meta/Google ad-policy checks.",
+        "Dissect the persuasion architecture (6 lenses) of three public VSLs alongside their editing rhythm, then pass the originality leak check before storyboarding our product ad.",
+        "Adapt a validated direct-response video ad skeleton from our Copy Vault for a new low-ticket e-commerce offer without fabricating testimonials."
+      ],
+      "should_not_route": [
+        "Trim dead air and repeated takes from this 18-minute podcast interview in FFmpeg and normalize audio to -14 LUFS.",
+        "Encode an 8-second silent looping WebM and MP4 hero background video with a frame-0 poster."
+      ]
+    },
+    "content-ops/direct-response.md": {
+      "should_route": [
+        "Draft a full-mode Story-to-Offer Instagram carousel funnel for our R$ 47 template kit with inter-slide open loops, Reason-Why Pricing in the caption and consent-first keyword CTA, then pass Phase 4 Maker-Checker.",
+        "Promote our winning funnel-carousel angle from the T+24h/T+7d learning ledger into a Copy Vault pattern card after verifying tracking and two winning runs.",
+        "Write a direct-response product-launch email and opt-in WhatsApp abandonment follow-up sequence while keeping Phase 4 fact-checking and approval_hash gating intact."
+      ],
+      "should_not_route": [
+        "Define an L0/L1/L2 graduated autonomy policy and global KILL_SWITCH for our clinical wellness LinkedIn calendar.",
+        "Audit DOI and PMID retraction status on a nutrition newsletter draft in isolated Maker-Checker review."
       ]
     }
   }
