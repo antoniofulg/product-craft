@@ -64,3 +64,11 @@ licenses/google-modern-web-guidance.txt
 The Apache-2.0 material was changed: rewritten in this skill's own words,
 reduced to the rules named in SOURCES.md and placed under this skill's reuse
 rule. No upstream guide file, script or CLI is bundled.
+The shared UI sound reference in 1.5.0 adapts ruminoob's MIT-licensed
+sound-skill (frequency-sets-the-budget rule, variant rotation, cue families,
+the cue brief and the quick-succession listening test), and the count-up
+recipe adapts a rule from Mort1d's MIT-licensed motion-graphics-skills. Both
+are rewritten; no upstream prose or code is bundled. Retain the upstream
+notices in:
+licenses/ruminoob-sound-skill.txt
+licenses/mort1d-motion-graphics-skills.txt

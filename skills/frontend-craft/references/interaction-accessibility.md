@@ -58,6 +58,27 @@ form awaiting values can retain its form semantics and real disabled controls.
 Value masks and refresh retention follow [performance](performance.md#skeletons-and-loading-states);
 the actual control structure follows [components](components.md#pending-and-ready-composition).
 
+### Sound feedback
+
+Most interface events stay silent. When a task asks for a sound (a completion
+chime, an error tone, a message or timer alert), these hold before any file is
+chosen:
+
+- The information is already visible and announced; sound repeats a signal and
+  never carries one alone
+  ([WCAG 2.2 SC 1.3.3](https://www.w3.org/WAI/WCAG22/Understanding/sensory-characteristics.html)).
+- Nothing plays before a user gesture and nothing plays on page load. An
+  `AudioContext` created earlier starts suspended; resume it in the first
+  click, tap or key handler.
+- The product has a mute setting that is remembered and checked before every
+  play. No CSS media query reports a sound preference, and reduced motion does
+  not stand in for one.
+- Add only the cue that was asked for. A request for one completion sound is
+  not a request for clicks on every button.
+
+Frequency, cue design, the Web Audio playback pattern and the checks are in
+[UI sound](ui-sound.md).
+
 ### Choose announcement priority
 
 | Event | Starting mechanism | Verify |

@@ -64,3 +64,31 @@ Program lead time, organization accounts with D-U-N-S bypassing Google Play's
 12-tester/14-day closed test requirement, Brazil's 2026-09-30 Android developer
 verification deadline, and Apple Expedited Review / appeal criteria. Dates and
 regional policies are flagged for re-verification prior to submission.
+
+## UI sound (shared reference)
+
+The [UI sound](references/ui-sound.md) guide is shared by Frontend Craft and
+Mobile Craft and lives once in `shared/ui-sound.md`. From
+[ruminoob/sound-skill](https://github.com/ruminoob/sound-skill) (MIT,
+[notice](licenses/ruminoob-sound-skill.txt), commit
+`782a9c940cb7cccd80979f0bfce9a6f1f7af8f7c`, read on 2026-12-21 as untrusted
+data, nothing executed): the more often a cue fires the shorter, softer and
+more varied it is; rotating variants; different meanings sounding different
+while a family shares a timbre; matching the visible event; checking quietly
+and in mono; clean edges; the per-cue brief read as a set; the
+quick-succession listening test; and the web rule to decode once, resume on a
+gesture, never autoplay and remember mute. Rewritten; no text or code copied.
+
+Added here and not in that source: the three-condition test for whether a
+sound belongs at all, and every accessibility and platform fact, each checked
+against its primary page on 2026-12-21: WCAG 2.2 SC 1.3.3 and 1.4.2 (both
+Level A), the Media Queries Level 5 draft (no audio preference feature), the
+Chrome autoplay policy and MDN Web Audio best practices, Apple's
+`AVAudioSession.Category` pages for `ambient`, `soloAmbient` and `playback`,
+and Android's `SoundPool`, `AudioAttributes` and audio focus pages. The audio
+focus sentence is a reading of general guidance; the page does not address
+short interface cues specifically.
+
+Not incorporated: the Python synthesis toolkit (numpy, scipy, pedalboard,
+pyloudnorm), the spectrogram and audition scripts, anti-aliasing and limiter
+notes, and the music and harmony references.

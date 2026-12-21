@@ -4,7 +4,7 @@ description: Plan, edit and verify video assets, from social clips, YouTube and 
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.6.0"
+  version: "0.7.0"
 ---
 
 # Video Craft
@@ -32,7 +32,7 @@ not need; a repair does not restart the pipeline.
 | 2. Style guide (optional) | Browser notes, FFmpeg frames and cut detection; yt-dlp only on the user's insistence | [style guide](references/style-guide.md) | The user approves `STYLE_GUIDE.md` before any storyboard |
 | 3. Ingest and transcribe | `ffprobe`, FFmpeg, mlx-whisper or whisper.cpp (or `hyperframes transcribe` with its safe flags) | [captions](references/captions.md#choose-a-whisper-backend), [editing](references/editing.md#probe-and-normalize-first) | The user confirms the corrected transcript, names included |
 | 4. Storyboard | None (a table and `STORYBOARD.md`) | [storyboard](references/storyboard.md) | The user approves the scene table before cutting |
-| 5. Rough cut | FFmpeg: trim, jump cuts, reframe to 9:16 | [editing](references/editing.md) | The user approves a low-resolution preview |
+| 5. Rough cut | FFmpeg: trim, jump cuts, reframe to 9:16; optionally a pinned transcript-indexed editor for talking-head shorts, if approved | [editing](references/editing.md) | The user approves a low-resolution preview |
 | 6. Motion and captions | HyperFrames for graphics; FFmpeg and libass for burned-in captions | [motion](references/motion.md), [captions](references/captions.md#group-the-lines) | The user approves the rebuilt preview |
 | 7. Audio | FFmpeg: dialogue cleanup, music ducking, two-pass loudness | [audio](references/audio.md) | The user approves a preview with sound |
 | 8. Render and QA | FFmpeg export presets or HyperFrames render, then `ffprobe` | [export](references/editing.md#export-presets), [publish checklist](references/publish-checklist.md), [rights and disclosure](references/rights-and-disclosure.md) | Final render only after the approved preview; the files go to `exports/` and the user posts |
@@ -67,7 +67,7 @@ existing workspace, brief or style guide before proposing a new one.
 | Find video references, analyze them frame by frame, write a style guide, or compare a cut back against its reference | [style guide](references/style-guide.md) | Two-pass frame-by-frame analysis, a `STYLE_GUIDE.md` with Motion Spec, signature moves and honest limits, and closed-loop visual comparison against the reference |
 | Pick a visual style without reference videos, or save a reusable house style | [style catalog](references/style-catalog.md) | A chosen style from the 10-style library paired with brand tokens, locked by a 1-still-per-act style-frame approval gate |
 | Plan scenes before cutting | [storyboard](references/storyboard.md) | A scene table the user can scan, mapped to HyperFrames' storyboard format when motion is needed |
-| Cut, remove silence, HDR→SDR tone-map, add semantic B-roll, reframe active speakers or 2-speaker podcasts, export `.otio`/FCPXML or verify a file | [editing](references/editing.md) | A cut-invariant rough cut in BT.709 SDR, optional B-roll/reframe/NLE timeline interchange, a preview and a verified export |
+| Cut, remove silence or repeated takes by transcript, HDR→SDR tone-map, add semantic B-roll, reframe active speakers or 2-speaker podcasts, export `.otio`/FCPXML/FCP7 XML or verify a file | [editing](references/editing.md) | A cut-invariant rough cut in BT.709 SDR with every seam measured, optional B-roll/reframe/NLE timeline interchange, a preview and a verified export |
 | Transcribe, fix names, build or fix captions, design for sound off | [captions](references/captions.md) | A corrected transcript and caption files placed inside the safe band |
 | Clean dialogue, place music, set loudness or guard TTS pronunciation | [audio](references/audio.md), [pronunciation guard template](templates/pronunciation-guard.template.json) | A mix measured on the final track and attached to the picture, with pre-TTS token guards and post-mix audit |
 | Titles, overlays, UI zooms, end cards, a whole composition from HTML | [motion and HyperFrames](references/motion.md) | A handoff to HyperFrames with the storyboard, style and footage paths, previews first |
@@ -158,7 +158,12 @@ Run the [publish checklist](references/publish-checklist.md) sized to the work
 and report what you ran. For the file itself, check it with `ffprobe` against the
 preset, look at frame 0 as the hook and the thumbnail, watch it once muted and
 once with sound on a phone-sized window, and confirm captions match the audio and
-sit inside the safe band. Confirm that every claim, face, voice, clip and track
+sit inside the safe band. For a cut made from a transcript, three things hold
+before the preview: sentence-end cut edges were placed in the measured pause
+and not on Whisper's late word time, the audio on both sides of every seam was
+measured and the loud ones listed for the user's ear, and captions were built
+after the last cut. The final file carries the 48 kHz program mix, never the
+16 kHz transcription extract. Confirm that every claim, face, voice, clip and track
 traces to a source and a permission, that the user approved the final preview,
 and that the files sit in `exports/` under a versioned name. State which platform
 figures you re-verified and which you did not, and list anything you could not

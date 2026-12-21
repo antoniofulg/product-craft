@@ -53,8 +53,34 @@ Frame 0 is the hook and thumbnail for social; check it in row 1. Mute the
 mental audio once: if the table still makes sense without sound, it will work
 muted.
 
+### Lint the table before asking for approval
+
+Read the finished table once as a checker, row by row (shot-list test and
+timing rules adapted from `open-edits` and `motion-graphics-skills`, both MIT;
+see SOURCES; the durations are starting points, and the style guide overrides
+them):
+
+- **The picture shows the words.** For each row, ask whether the "On screen"
+  cell depicts what the speech excerpt says at that moment. A logo, a sticker
+  or generic stock on a plain ground is the last resort, not the default:
+  rewrite any row where the picture is only decoration for the line.
+- **Something happens early and keeps happening.** The first visible event
+  lands within the first second, scene 1 starts at `0`, scene windows leave no
+  hole between them, and no stretch runs longer than about 4 s with nothing
+  changing unless the row says why (a held result, a deliberate pause).
+- **The ending can be read.** The end card or call to action holds about 2.5 s,
+  with at least 1.5 s after the last spoken or sound cue.
+- **No leftovers and no foreign script.** When the project started from an
+  earlier video or a template, search the table, the copy file and the
+  composition for the previous brand's name, handle, URL and contacts. For a
+  localized cut, check that every on-screen string is in the target language's
+  script (a stray Latin string in a Cyrillic or Arabic cut is the usual miss).
+- **Only the brief's facts.** Every number, name and claim on screen traces to
+  the brief or the transcript; nothing was added to make a card look full.
+
 Check: every row has a source timestamp or an asset, durations sum to the
-target, and no scene needs a claim the footage cannot support.
+target, the lint above was run, and no scene needs a claim the footage cannot
+support.
 
 ## Compact product-film and series formats
 

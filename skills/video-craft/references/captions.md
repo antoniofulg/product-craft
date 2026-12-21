@@ -88,6 +88,30 @@ Clean before using:
   `--hallucination-silence-threshold`.
 - One word per entry. Match words to caption words by position, not by text,
   or a repeated word takes the wrong time.
+- whisper.cpp can emit a lone dash, ellipsis or quote mark as its own "word".
+  Merge a punctuation-only token into the neighboring word before grouping, or
+  a caption group opens on it and the highlight lands on it. Treat a closing
+  curly quote after a period as a sentence end too.
+- Whisper splits some numbers (`100` + `,000`, `2` + `.5`): merge them before
+  they drive a caption or an on-screen figure.
+- Sentence-final word times run late; use them to find a phrase, not to place
+  a cut ([editing](editing.md#cut-by-transcript-without-clipping-syllables)).
+- Play the first two seconds against the transcript before locking captions:
+  the opening word is the one Whisper mishears or drops most often, and it is
+  the hook.
+
+### Cut first, then caption
+
+Captions are built from word times and do not move when the picture is cut
+afterwards. Finish every cut, then transcribe (or re-map) and build captions
+from the cut file. Two failure modes to refuse rather than ship: rebuilding
+captions over a timeline that is only partly transcribed wipes the captions on
+the untranscribed clips, and a rebuild that returns no cues empties the track.
+Compare the cue count before and after a rebuild and stop when it drops for no
+reason. For lines of narration cut whole (a scripted voiceover placed scene by
+scene), cut each line on the measured silence around it and use word times only
+inside the line; forced-alignment times at line edges can drift by a few tenths
+of a second and clip a first word.
 
 ## Glossary and names
 
@@ -259,10 +283,29 @@ ffmpeg -i work/vert.mp4 -vf "subtitles=work/captions.ass:fontsdir=<fonts-dir>" \
 
 This needs the FFmpeg build with libass ([workspace](workspace.md#preflight-checks)).
 Use a font whose license allows the use (Inter is OFL) and point `fontsdir` at
-it; a missing font falls back silently to another face. Run from the folder
+it; a missing font falls back silently to another face, and only the first
+face of a font collection (`.ttc`, as with Helvetica Neue or Avenir Next on
+macOS) is opened, so a bold or light request silently renders the regular
+weight: use a single-face `.ttf`/`.otf`. Normalize caption text to Unicode NFC
+before measuring or burning it; decomposed accents (NFD, common in text copied
+from macOS file names) measure taller and can miss glyphs. Run from the folder
 that holds the files: colons and commas in paths must be escaped in filter
 strings. Preview a frame before the full render:
 `ffmpeg -ss 1.0 -i work/vert.mp4 -vf "subtitles=work/captions.ass" -frames:v 1 work/cap_check.png`.
+
+### Text through `drawtext`
+
+For a title or label drawn with FFmpeg's `drawtext` rather than libass, never
+put user or transcript text in `text=`. A filter value is parsed twice (option
+parser, then graph parser), and `drawtext` then expands `%{...}` and
+backslashes a third time: "50% off" fails with a stray-`%` error and a
+backslash disappears. Write the text to a file and pass
+`textfile=<file>:expansion=none`. The same double parsing applies to any path
+or string inside a filtergraph: escape `\`, `'` and `:` for the option parser,
+then quote for the graph. A concat list cannot represent a file name that
+contains a newline; rename such a file instead of trying to quote it. (From
+the FFmpeg filter documentation and the MakeMyClip editor's bug notes; the
+Homebrew build checked here has no `drawtext`, so these were not re-run.)
 
 ### HTML/CSS caption rendering invariants
 

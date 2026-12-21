@@ -19,7 +19,9 @@ model behavior. Helper tests and isolated install instructions are in README.md.
 Treat recurring user corrections and production handoffs as regression
 protections, not model workarounds. Preserve the outcome, when the agent
 applies it, and the proof required. For a new correction, capture the failure
-as a realistic case in `evals/scenarios.md` without private project details.
+as a realistic case in `evals/scenarios.md` without private project details. When a
+`.leak-terms` list exists, run `python3 -I scripts/leak_guard.py --all` before
+handing off.
 
 Before deleting, softening or making a protection harder to reach, apply
 [the handoff regression check](evals/scenarios.md#handoff-regression-check).

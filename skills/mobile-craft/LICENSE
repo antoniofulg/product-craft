@@ -45,3 +45,9 @@ independently authored.
   (`truongduy2611/app-store-preflight-skills`): app-type-scoped iOS store
   review preflight modules. License notice:
   licenses/app-store-preflight-skills.txt
+
+- ruminoob's MIT-licensed sound-skill (`ruminoob/sound-skill`): the
+  frequency-sets-the-budget rule, variant rotation, cue families and the
+  quick-succession listening test in the shared UI sound reference. License
+  notice:
+  licenses/ruminoob-sound-skill.txt

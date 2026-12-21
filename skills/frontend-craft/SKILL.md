@@ -4,7 +4,7 @@ description: Design, build, debug or review web interfaces, including mobile web
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "1.4.1"
+  version: "1.5.0"
 ---
 
 # Frontend Craft
@@ -82,7 +82,7 @@ Reuse current evidence; follow links only when the next decision needs them.
 - [New interfaces](references/reuse-consistency.md#design-a-new-interface), [variants](references/reuse-consistency.md#compare-variants-when-direction-is-open), [design-to-token mapping](references/reuse-consistency.md#implement-from-a-design-and-map-tokens), [prototypes](references/reuse-consistency.md#prototype-with-production-components), [in-project design playground](references/design-playground.md) and [annotation review](references/reuse-consistency.md#review-states-top-level).
 - [Frontend inventory](references/mapping.md) when requested; verify and maintain affected entries in an existing map per project policy. [Design systems](references/design-systems.md) for system review or evolution; [shared UI](references/shared-ui-patterns.md) for style ownership, migration and safe dead-code removal.
 - [components.md](references/components.md) covers component contracts, collections, decision support, [pending submissions, async recovery and undo](references/components.md#async-state-and-recovery). For API requirements use [backend handoff](references/backend-handoff.md).
-- [interaction-accessibility.md](references/interaction-accessibility.md) covers controls, forms, keyboard, feedback, layers, [navigation and drafts](references/interaction-accessibility.md#navigation-and-draft-resilience) and onboarding/auth. Use [mobile web](references/mobile-web.md) for phone layouts and PWAs, and [UI copy and localization](references/ui-copy-and-localization.md) for content restraint, currency/date formatting and translations.
+- [interaction-accessibility.md](references/interaction-accessibility.md) covers controls, forms, keyboard, feedback, [sound feedback](references/interaction-accessibility.md#sound-feedback) (cue design and playback in [UI sound](references/ui-sound.md)), layers, [navigation and drafts](references/interaction-accessibility.md#navigation-and-draft-resilience) and onboarding/auth. Use [mobile web](references/mobile-web.md) for phone layouts and PWAs, and [UI copy and localization](references/ui-copy-and-localization.md) for content restraint, currency/date formatting and translations.
 - [Dashboards](references/dashboards.md), [charts and maps](references/charts.md), [AI and streaming UI](references/ai-interfaces.md), [loading states](references/performance.md#skeletons-and-loading-states).
 - [Typography, color and dark themes](references/visual-details.md), [imagery and provenance](references/imagery.md), [motion and gestures](references/motion.md), [motion tuning and choreography](references/motion-tuning.md), [effect names](references/motion-vocabulary.md), [GPU-heavy effects](references/gpu-effects.md).
 - [Web platform and browser support](references/web-platform.md), [security boundaries](references/security.md), [performance](references/performance.md), [technical SEO, AI discovery and public launch](references/technical-seo.md).

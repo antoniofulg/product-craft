@@ -32,6 +32,32 @@ FFmpeg applies rotation metadata automatically. Pick one frame rate for the
 whole project (30 for most social work; keep 24 or 25 only when the footage or
 brand calls for it) and do not mix.
 
+### Source traps to clear at the probe
+
+Hand-built filtergraphs fail quietly on a few source shapes. Check for each
+before the first cut (trap list adapted from the MakeMyClip editor's bug notes,
+MIT; see SOURCES; the first one was reproduced locally on FFmpeg 9.1):
+
+- **Non-square pixels:** when `sample_aspect_ratio` is not `1:1` (1440x1080
+  anamorphic HDV, some DV and broadcast files), a crop or scale computed from
+  `iw`/`ih` squeezes the picture. Square the pixels first, in the working copy:
+  `-vf "scale=trunc(iw*sar/2)*2:ih,setsar=1"`.
+- **Odd dimensions:** 4:2:0 encoding needs even width and height. Depending on
+  the build, an odd canvas fails in libx264 or silently loses a pixel (641x361
+  came out 640x360 here). Compute every crop and canvas as an even number, and
+  do not let `force_divisible_by=2` round a side under 2 px down to zero.
+- **Resolution change mid-clip:** a recording that switches size part-way
+  (screen share, some phone captures) makes FFmpeg rebuild the filtergraph and
+  can drop frames at the switch. Compare the first and last frame sizes; when
+  they differ, re-encode the source to one size before any other filter.
+- **Sources at different levels:** see
+  [audio](audio.md#match-clip-levels-before-the-program-loudness); normalizing
+  the joined file keeps the jump between a quiet and a loud source.
+- **Stills and very short pieces:** loop a still explicitly (`-loop 1 -t <s>`)
+  instead of relying on a low input frame rate, and refuse any card or segment
+  shorter than one frame at the project rate (33 ms at 30 fps): a zero-frame
+  piece can hang or vanish in the join.
+
 ### HDR to SDR tone-mapping and color tags
 
 Modern iPhones and mirrorless cameras frequently record 10-bit HDR
@@ -94,13 +120,17 @@ and crisp:
 
 - **~30 ms audio fades on every hard cut:** apply
   `afade=t=in:d=0.03,afade=t=out:st=<dur-0.03>:d=0.03` on each cut segment so
-  waveform discontinuities never click or pop.
+  waveform discontinuities never click or pop. Skip the fade at a
+  **through-edit**, where both sides continue the same source with no time
+  jump (a split made only to change zoom or add an overlay): fading there dips
+  continuous speech for no reason.
 - **Reset timestamps on every trimmed segment:** apply `setpts=PTS-STARTPTS`
   and `asetpts=PTS-STARTPTS` whenever trimming inside a filtergraph or before
   concatenation so downstream A/V timing never drifts.
 - **Pad ASR-driven speech cuts:** leave `~80–120 ms` of pre/post padding around
   Whisper word boundaries so plosives (`p`, `t`, `k`) and trailing consonants
-  are never clipped.
+  are never clipped. At a sentence break, place the edge by the audio, not the
+  word time ([cut by transcript](#cut-by-transcript-without-clipping-syllables)).
 - **Strict spec-match before `xfade`:** every clip entering `xfade` (and
   `acrossfade`) must share identical resolution, `pix_fmt`, fps and timebase
   (`fps=30,settb=AVTB` or matching `-video_track_timescale`). Pre-render static
@@ -144,6 +174,112 @@ For many ranges, use the EDL below. [auto-editor](https://github.com/WyattBlue/a
 cut every second or two hides pauses but also removes natural breath; listen
 to the result and restore a beat before a punchline or a number.
 
+### Cut by transcript without clipping syllables
+
+Word timestamps are good enough to find a phrase and not good enough to place
+a cut at a sentence end. Whisper tends to give the pause after a sentence to
+the last word, so that word's `end` can run late, up to about 0.75 s in the
+measurements of the MakeMyClip editor (MIT; see SOURCES; their whisper.cpp
+build, not re-measured here). A cut placed on it removes the first syllable of
+the next sentence.
+
+- **Place sentence-boundary edges in the real pause.** Measure RMS in 10 ms
+  frames from about 0.9 s before the word boundary to 0.05 s after it and take
+  the quiet run closest to the boundary. Starting thresholds: a frame is quiet
+  when it sits near the clip's noise floor (about 10 dB above the 5th
+  percentile and at least 20 dB under the 95th), a pause lasts at least 80 ms,
+  and a burst of 40 ms or less inside it is ignored. Tune per recording.
+  `astats` per window gives the levels with no extra package:
+  `ffmpeg -ss <T-0.9> -t 0.95 -i <in.wav> -af "asetnsamples=480,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level:file=work/pause.txt" -f null -`
+  (480 samples is 10 ms at 48 kHz).
+- **Flag ambiguity instead of guessing.** When two or more pauses of 0.12 s or
+  longer are in reach, or none is, keep the transcript time, list the edge as
+  unverified and put its timestamp on the ear-check list.
+- **Only sentence breaks and restarts move.** Inside a sentence the edge
+  follows the word times plus the usual padding.
+- **Leave room tone.** Keep the speaker's own pause before the removed words
+  and about 0.1 s of room tone before the next ones. Keep at least 60 ms of
+  audio on each kept side so the seam check below has something to measure.
+- **Detect immediate retakes by rule, then confirm.** A retake is a phrase of
+  2 to 12 words said twice in a row, compared after lowercasing and stripping
+  punctuation, longest match first; cut the earlier take. A single repeated
+  word ("very very", "no, no, no") is emphasis, not a retake, and stays. List
+  the matches and their times for the user before cutting. Whisper often drops
+  fillers such as "um", so a transcript search does not find them; use silence
+  and ear for those.
+- **Never cut by a stale word index.** A cut changes every later timestamp and
+  index. Record which transcript (file, model, language, date) each cut list
+  was built from, and re-transcribe the result before the next round of
+  word-based cuts. Refuse a cut list built on an older transcript rather than
+  applying it shifted.
+- **Cut first, caption last.** Captions do not follow a later cut; see
+  [captions](captions.md#cut-first-then-caption).
+
+### Check every seam
+
+A seam can pass the duration check and still clip a word. After each cutting
+round, measure both sides of every hard cut and look at the picture jump:
+
+```bash
+# Peak in the 60 ms on each side of a seam at T seconds in the rough cut
+ffmpeg -hide_banner -ss <T-0.06> -t 0.12 -i work/rough.mp4 -vn \
+  -af astats=measure_overall=Peak_level:measure_perchannel=none -f null - 2>&1 | grep "Peak level"
+
+# Last frame before and first frame after the seam, side by side
+ffmpeg -ss <T-1/fps> -i work/rough.mp4 -frames:v 1 -vf "scale=320:-2,tile=2x1" work/seam_<n>.jpg
+```
+
+A peak above about -30 dBFS means the cut runs through sound: usually a
+clipped word, sometimes a click. It is a reason to move the edge and listen,
+not a verdict; a cut inside steady room noise can read loud and be fine. Put
+every flagged seam's timestamp in the ear-check list of the
+[listening gate](audio.md#listening-gate), and read the frame pairs for a jump
+that looks like a glitch rather than a cut. Seam times come from the running
+sum of the EDL durations. The threshold and the 60 ms window follow the same
+MakeMyClip check.
+
+### Optional tool: a transcript-indexed editor
+
+For one job class, a **local talking-head, podcast or tutorial recording cut
+down to a short** (pauses, retakes, word cuts, captions, a 9:16 version), the
+[MakeMyClip editor](https://github.com/MakeMyClip/editor) (MIT) is the
+preferred path when the user approves installing it. It applies the rules
+above itself, refuses a word cut built on a stale transcript instead of
+misplacing it, and makes every timeline edit undoable. Propose it like any
+other install ([workspace](workspace.md#propose-installs-then-wait)) and say
+all of this first:
+
+- It needs Node 24 or later and a user-installed whisper.cpp with a model
+  (`MAKEMYCLIP_WHISPER_MODEL`); it has no mlx-whisper path.
+- The package downloads its own FFmpeg (`ffmpeg-static`) at install: a network
+  step and a GPL or nonfree binary depending on the platform. Point it at the
+  already-checked local build with `MAKEMYCLIP_FFMPEG_PATH` instead.
+- It is pre-1.0 (0.7.7 on 2026-12-21). Pin the version; never run a floating
+  `npx -y`. Its default workspace is the system temp folder: set
+  `MAKEMYCLIP_WORKSPACE` to the project's `work/` folder.
+- Its upstream notes say it is not tuned for timelines over about 30 minutes
+  or hundreds of clips, and its NLE export drops reframes, zooms, speed
+  changes, color and split edits.
+
+```bash
+export MAKEMYCLIP_WORKSPACE="$PWD/work/makemyclip" MAKEMYCLIP_FFMPEG_PATH="$(command -v ffmpeg)"
+npx @makemyclip/editor@0.7.7 doctor                                  # setup report
+npx @makemyclip/editor@0.7.7 timeline transcribe <clipId> --sentences
+npx @makemyclip/editor@0.7.7 timeline silence <clipId> --dry-run     # then without --dry-run
+npx @makemyclip/editor@0.7.7 timeline remove-retakes <clipId> --dry-run
+npx @makemyclip/editor@0.7.7 timeline cut-words <clipId> <from> <to> --transcript <transcriptId>
+npx @makemyclip/editor@0.7.7 timeline check --sheet work/seams.jpg   # flagged joins and frame pairs
+```
+
+Commands are from its skill text at commit `c1873ff` and were not run here:
+run `--help` first, since a pre-1.0 CLI moves. The approval gates of this
+skill still apply on top: `raw/` stays read-only (ingest a working copy), a
+low-resolution preview before any final export, nothing published. Keep the
+FFmpeg path in this file for everything else: HDR or variable-frame-rate
+sources (normalize first, then either path), long or multi-source timelines,
+mixed-source transitions, music ducking, two-speaker layouts and anything with
+motion graphics, and as the fallback when the tool is not approved or misbehaves.
+
 ### Presenter rough-cut heuristics
 
 When assembling a single-camera talking head from raw takes:
@@ -153,7 +289,10 @@ When assembling a single-camera talking head from raw takes:
   delivery note, `pick`/`drop` reason) so the selection is auditable and easy
   to swap without re-hunting raw clips.
 - **Last complete retake wins:** when a speaker restarts or stumbles mid-thought,
-  drop the false starts and keep the final clean delivery.
+  drop the false starts and keep the final clean delivery. The
+  [immediate-repeat rule](#cut-by-transcript-without-clipping-syllables) finds
+  the back-to-back ones; retakes separated by other speech still need the
+  manifest above.
 - **Alternating punch-in zoom (`100% / 110%`):** alternate a subtle crop/scale
   bump across consecutive jump cuts (`scale=iw*1.1:ih*1.1,crop=iw/1.1:ih/1.1`)
   so single-camera cuts look intentional rather than glitchy.
@@ -208,8 +347,43 @@ timeline instead of baking irreversible cuts:
   extra dependencies, referencing `raw/` clips and exact source timecodes for
   Final Cut Pro and DaVinci Resolve.
 
+- **Pick the format by the destination (reported behavior; re-test on the
+  user's version):** Premiere Pro does not import FCPXML, so give it FCP7 XML
+  (`xmeml`) or `.otio`. For DaVinci Resolve, the MakeMyClip project reports
+  (one tester, Resolve 21.2.1, December 2026) that FCPXML import can misplace
+  titles and turn colored cards black, and that `xmeml` round-trips cleaner.
+  Final Cut Pro takes FCPXML.
+- **Say what does not survive.** A cut list carries clips, in/out points and
+  order. Speed changes, color, keys, reframes and zooms, rotation, wipes and
+  J/L split edits generally do not cross; list the ones the edit uses in the
+  handoff so the editor rebuilds them on purpose.
+- **Captions travel as a sidecar.** Write the `.srt` beside the timeline file
+  and import it as a subtitle track by timecode; do not rely on titles inside
+  the XML.
+- **Media stays put.** Interchange files reference source paths; moving or
+  renaming `raw/` after export breaks the relink.
+
 Check: the rough cut's duration matches the sum of the EDL, speech starts and
-ends on the right words, and no audio click or clipped syllable at a seam.
+ends on the right words, every seam was measured and the flagged ones were
+listened to, and no audio click or clipped syllable remains at a seam.
+
+### Split edits and speed ramps
+
+- **J-cuts and L-cuts go last.** In a J-cut the next clip's sound starts under
+  the outgoing picture; in an L-cut the outgoing sound runs under the next
+  picture. Move only the picture cut and leave the sound cut where it was:
+  place a J-cut's picture cut at the first pause in the incoming speech and an
+  L-cut's just before the outgoing clip's last phrase, about 0.5 s when no
+  transcript exists, and leave each clip at least 1 s of its own picture. Do
+  them after all cuts and trims, because a later cut through a split edit can
+  leave a clip with sound and no picture.
+- **A speed ramp is a time map, and captions must follow it.** A constant
+  `setpts` change is in [trim and join](#trim-and-join). For a ramp, treat the
+  move as a curve from output time to source time: its slope is the speed and
+  a flat stretch is a freeze. Any word timestamp taken from the source has to
+  pass through the same curve before it places a caption or a sound cue, or
+  captions drift on every ramped shot. Never ramp a shot where someone is
+  speaking on camera unless the sound is replaced.
 
 ## Field shooting and semantic B-roll
 
@@ -265,6 +439,24 @@ caption below it, and a split for before and after. One timeline, several
 aspect templates: do not edit each aspect separately. Record mobile UI at 9:16
 natively when the product has a mobile app. Details and safe areas:
 [demo](demo.md) and [social](social.md#safe-zones).
+
+Before cropping a talking head into a band or a split layout, scan the
+**whole clip**, not one frame: recorders and call apps shift the framing or
+add letterbox bars part-way, and a crop tuned on frame 0 then shows a black
+strip later.
+
+```bash
+# Detected picture area twice a second; more than one distinct value means the framing changes
+ffmpeg -hide_banner -i <in.mp4> -vf "fps=2,cropdetect=limit=24:round=2:reset=1" -an -f null - 2>&1 \
+  | grep -o "crop=[0-9:]*" | sort | uniq -c
+```
+
+Crop inside the smallest area the scan reports (raise the crop top rather than
+lower it), and treat a run of near-black frames at the head or tail (a logo
+slate, a "recording started" card) as "no speaker" so a picture-in-picture or
+band never shows black there; `blackdetect` in
+[verify the file](#verify-the-file) finds those runs. Idea adapted from
+`open-edits` (MIT; see SOURCES).
 
 A 1080p source cropped to 9:16 has only 608 px of width; scaling it to 1080
 softens the image. Shoot or screen-record with a vertical delivery in mind
@@ -364,10 +556,43 @@ ffmpeg -i exports/<file>.mp4 -vf "blackdetect=d=0.1:pix_th=0.10,freezedetect=n=-
 # Frame 0 and a mid frame, to look at
 ffmpeg -i exports/<file>.mp4 -frames:v 1 work/check_first.png
 ffmpeg -ss 00:00:05 -i exports/<file>.mp4 -frames:v 1 work/check_mid.png
+
+# Frame-to-frame change (mean absolute luma difference, 0-255) and luma range per frame
+ffmpeg -v error -i exports/<file>.mp4 -vf \
+  "scale=96:-2,format=yuv420p,tblend=all_mode=difference,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=work/framediff.txt" \
+  -an -f null -
+ffmpeg -v error -i exports/<file>.mp4 -vf \
+  "scale=96:-2,format=yuv420p,signalstats,metadata=print:key=lavfi.signalstats.YMIN:file=work/ymin.txt,metadata=print:key=lavfi.signalstats.YMAX:file=work/ymax.txt" \
+  -an -f null -
 ```
 
+Read the two logs for three defects that `blackdetect` and `freezedetect` miss
+(checks adapted from `motion-graphics-skills`, MIT; see SOURCES; the pattern
+and thresholds below were re-derived and tried here on a synthetic clip, so
+treat the numbers as starting points and confirm every hit on extracted frames):
+
+- **One-frame pop:** a hard cut is one spike in `framediff.txt`; a stray flash
+  frame is **two adjacent spikes** (into the wrong frame and out of it) with
+  ordinary values on both sides. Flag two neighbors above about 4 whose
+  surrounding frames are under about a third of the smaller spike.
+- **Flat-frame gap:** two or more consecutive frames where `YMAX - YMIN` is
+  under about 16 are a uniform colour: a hole between scene windows, a missing
+  layer or an unrendered canvas. Ignore the first and last second and any
+  deliberate solid card in the storyboard.
+- **Still opening:** when the storyboard says frame 0 moves, the differences
+  inside the first 1.5 s should not sit at the noise floor for more than about
+  0.5 s. Film grain or encoder noise alone reads about 0.2 to 0.4 on this
+  scale, so compare against the floor measured on a deliberate hold in the
+  same file, never against zero.
+
+When grabbing a still near the end, clamp the time to the last video frame: if
+the audio outlasts the picture, a grab in the tail can write nothing and
+report success.
+
 Expect h264 High, `yuv420p`, 1080x1920, `r_frame_rate` equal to
-`avg_frame_rate`, aac at 48000 Hz, zero full-stream decode errors, no
+`avg_frame_rate`, aac at 48000 Hz with the source's channel count (a 16 kHz
+mono track means the Whisper scratch file was muxed; see
+[audio](audio.md#attach-to-the-picture)), zero full-stream decode errors, no
 unintended `blackdetect` or `freezedetect` hits (tune `freezedetect` duration
 when deliberate static holds exist), and duration drift within `< 0.6 s` of the
 planned storyboard runtime (and within a frame of the approved preview). Check

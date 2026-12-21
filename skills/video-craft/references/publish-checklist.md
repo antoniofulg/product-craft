@@ -37,6 +37,19 @@ visual review:
   and `freezedetect=n=-60dB:d=2` (tuned to any deliberate holds) to catch
   corrupt, blank or frozen frames ([editing](editing.md)), and confirm no
   unintended strobing or hard white cuts.
+- **Frame-difference defect scan:** from the per-frame difference and luma
+  range logs in [editing](editing.md#verify-the-file), flag one-frame pops (two
+  adjacent difference spikes), flat-colour gaps of two or more frames away from
+  the head and tail, and an opening that sits at the noise floor when the
+  storyboard says it moves. Confirm every hit on extracted frames before
+  editing; grain raises the floor, so thresholds are relative to a known hold.
+- **Seam check:** every hard cut was measured on both sides and its frame pair
+  inspected ([editing](editing.md#check-every-seam)); flagged seams are on the
+  ear-check list.
+- **Audio stream is the program mix:** the final file carries 48 kHz audio
+  with the expected channel count, not the 16 kHz mono transcription extract,
+  and the true peak was re-measured on the encoded file
+  ([audio](audio.md#attach-to-the-picture)).
 - **Loudness (`ebur128`):** measure integrated loudness and true peak; confirm
   speech sits cleanly above music with no clipping. Working target is about
   `-14 LUFS` integrated and `-1 dBTP` true peak (hypothesis; no platform
@@ -70,6 +83,12 @@ Render targeted stills from the encoded output and inspect them directly:
   event-anchored CTA still. Overlay the conservative 9:16 safe-zone guide for
   vertical exports ([social](social.md#safe-zones)) and verify the 3:4 grid
   cover crop (`y 240` to `1680` on `1080x1920`) reads at thumbnail size.
+- **First two seconds, five stills:** extract frames at `0.0, 0.5, 1.0, 1.5`
+  and `2.0 s` and read them in order. Fail the opening when frame 0 is blank,
+  an empty panel, an input bar or small grey text; when no headline or subject
+  stays on screen from 0.5 to 1.5 s; or when the text hook is not readable by
+  1.5 s. This is a structural check on the storyboard's hook, not a retention
+  claim.
 - **0.2 s motion-delta pair:** render a two-frame side-by-side strip
   (`-vf "select='eq(n,0)+eq(n,6)',tile=2x1"` at 30 fps) to verify opening
   motion or lip-sync is alive rather than frozen.

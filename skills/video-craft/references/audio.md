@@ -132,6 +132,19 @@ keep levels restrained and timing deliberate:
 - **Restraint:** trigger SFX only on visible on-screen actions, and avoid
   repeating the exact same SFX more than twice in a short video.
 
+- **Frequency sets the budget:** the more often a cue fires, the shorter,
+  quieter and more varied it has to be. Rotate two or three variants of a cue
+  that repeats, and listen to it several times in quick succession before
+  keeping it.
+- **Clean edges on every cue:** fade both ends, and make the file long enough
+  for the tail to decay inside it; a fade does not repair a tail that was cut
+  off. A cue that starts at full level clicks on, and one whose last couple of
+  milliseconds are still well above silence (about -40 dB relative to its peak
+  is a workable line) clicks off.
+- **Sync struck sounds on their attack, swells on their peak:** place a pop or
+  hit so its first attack lands on the cue frame, a riser so its peak does,
+  and a bed so it starts on the cue.
+
 ### Deterministic FFmpeg multi-SFX mixing
 
 Convert each visual cue frame to milliseconds with `round(frame / fps * 1000)`,
@@ -189,6 +202,16 @@ ffmpeg -i <music.mp3> \
   -f null -
 ```
 
+## Match clip levels before the program loudness
+
+`loudnorm` over the joined file sets the average of the whole program; it does
+not bring a quiet source up to a loud one, so a video assembled from two
+recordings keeps an audible jump at the seam. Measure each source's integrated
+loudness (`ebur128`, or pass 1 below), apply a plain `volume=<dB>` offset per
+clip so dialogue sits within about 1 to 2 LU across sources, then mix and
+normalize the program once. Use static gain here, not a second `loudnorm`
+pass per clip, which would break the "normalize once" rule above.
+
 ## Set the loudness
 
 Platforms re-encode and often normalize uploads. Neither TikTok, Instagram nor
@@ -234,7 +257,17 @@ ffmpeg -i work/master.wav -af ebur128=peak=true -f null - 2>&1 | tail -14
 ```
 
 Read `I` (integrated), `LRA` and the true `Peak` in the summary. Within about
-1 LU of the target is fine; do not chase decimals.
+1 LU of the target is fine; do not chase decimals. Keep the same `I`, `TP` and
+`LRA` targets in both passes: the measured offset is valid only for the
+targets it was measured against.
+
+Measure the true peak again **on the encoded deliverable**, not only on the
+`.wav`: a lossy encode can overshoot the ceiling on sharp transients (clicks,
+pops, synthesized hits). When the AAC file reads above the ceiling, lower the
+mix gain by the excess and re-encode rather than accepting it. Upstream notes
+in `motion-graphics-skills` report a 5 dB overshoot on one synthesized score
+and a fix with `-aac_pns 0 -aac_is 0`; that was not reproduced here on FFmpeg
+9.1 with a click test, so treat the flags as something to try, not a default.
 
 ## Attach to the picture
 
@@ -244,6 +277,12 @@ Replace the track without touching the video stream:
 ffmpeg -i work/captioned.mp4 -i work/master.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 48000 \
   -shortest -movflags +faststart work/final_candidate.mp4
 ```
+
+Mux the **program audio at full quality**, never an analysis file. The 16 kHz
+mono extract made for Whisper ([captions](captions.md#choose-a-whisper-backend))
+sits in the same `work/` folder and is easy to attach by mistake; when the
+video keeps its original sound, map it from the source or the mix and confirm
+with `ffprobe` that the final file is 48 kHz with the expected channel count.
 
 Add the audio at the final export so the video is encoded once; a lossy
 encode of already-lossy audio degrades it. If the music has a recognizable
@@ -304,6 +343,12 @@ requires a mandatory human ear-check:
   looped on musical phrase boundaries rather than arbitrary timestamps
 - Critical brand names, acronyms and product terms (never rely on STT alone)
 - The final loudness reading (`I`, `LRA`, `TP`)
+
+When the user compares takes or variants by ear (two music beds, three SFX
+candidates, two voice reads), **match their loudness first**: the louder one
+tends to win regardless of quality. Bring each to the same integrated level
+with a static gain, lowering all of them if one would otherwise pass -1 dBTP,
+and label the files so the comparison is blind to order where possible.
 
 Ask for explicit approval before rendering the final master. Silent web loops
 have no audio track at all ([web](web.md)).

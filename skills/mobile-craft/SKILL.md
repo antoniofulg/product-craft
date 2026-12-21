@@ -4,7 +4,7 @@ description: Design, build and audit native iOS and Android apps, including Reac
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Mobile Craft
@@ -28,7 +28,7 @@ as permissions, deep links or build settings.
 | Request | Read | Deliver |
 | --- | --- | --- |
 | Design or audit iOS vs Android visual idioms, navigation stacks, sheets, floating translucent bars, safe areas, edge-to-edge insets, haptics, system pickers or WebView boundaries | [platform idioms](references/platform-idioms.md) | Platform-faithful iOS and Android decisions separating what diverges by OS from what stays brand-consistent |
-| Build or fix touch targets, thumb reach, tap counts of repeated flows, swipe or long-press row actions, gestures, swipe-back vs carousel conflicts, IME/keyboard avoidance, touch feedback or 60/120Hz springs | [interaction and gestures](references/interaction-and-gestures.md) | Responsive, interruptible touch interactions with unobstructed inputs and safe gesture arbitration |
+| Build or fix touch targets, thumb reach, tap counts of repeated flows, swipe or long-press row actions, gestures, swipe-back vs carousel conflicts, IME/keyboard avoidance, touch feedback, interface sounds or 60/120Hz springs | [interaction and gestures](references/interaction-and-gestures.md), [UI sound](references/ui-sound.md) | Responsive, interruptible touch interactions with unobstructed inputs and safe gesture arbitration |
 | Audit or implement VoiceOver, TalkBack, Dynamic Type (up to AX5), Android `fontScale` (up to 200%), Reduce Motion, high contrast or RTL | [accessibility and typography](references/accessibility-and-typography.md) | Accessible semantics, scaling-safe layouts that reflow without clipping, and verified contrast/motion alternatives |
 | Design offline resilience, timers and open-session reconciliation, mutation queues, OS process-death restoration, interruption recovery, runtime permissions, deep links, Keychain/Keystore or web-to-mobile token parity | [architecture and resilience](references/architecture-and-resilience.md) | Resilient state and lifecycle contracts that survive backgrounding, process kills, poor networks and cold-start deep links |
 | Diagnose dropped frames, janky lists, slow cold start, ANRs, memory/thermal issues, OEM battery limits or low-end Android performance | [performance and device tiers](references/performance-and-device-tiers.md) | Release-mode measured causes, virtualized list and memory fixes, and explicit low-end device-tier boundaries |

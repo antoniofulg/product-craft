@@ -6,10 +6,10 @@ They install separately and cooperate when present together.
 
 | Skill | Version | Purpose | Release tag |
 | --- | --- | --- | --- |
-| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **1.4.1** | Web interface design, implementation and review: design systems, components, accessibility, motion, landing/checkout UI, performance, frontend security, testing and technical SEO | `vX.Y.Z` (for example `v1.4.1`) |
+| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **1.5.0** | Web interface design, implementation and review: design systems, components, accessibility, motion, landing/checkout UI, performance, frontend security, testing and technical SEO | `vX.Y.Z` (for example `v1.4.1`) |
 | [`gtm-craft`](skills/gtm-craft/SKILL.md) | **0.1.0** | Go-to-market strategy, positioning, offers, sales, outbound, paid acquisition & MCP safety, modular creative testing, pricing, onboarding activation, retention, partnerships/UGC, experimentation and GTM measurement/automation | `gtm-craft-vX.Y.Z` (for example `gtm-craft-v0.1.0`) |
-| [`mobile-craft`](skills/mobile-craft/SKILL.md) | **0.3.0** | Stack-neutral native iOS and Android craft: Apple HIG vs Material 3 parity, gestures/haptics, IME avoidance, VoiceOver/TalkBack, Dynamic Type/`fontScale`, offline & process-death resilience, simulator/emulator QA and dual-store release preflight (including Brazil store ops) | `mobile-craft-vX.Y.Z` (for example `mobile-craft-v0.3.0`) |
-| [`video-craft`](skills/video-craft/SKILL.md) | **0.6.0** | Social videos, 16:9 YouTube & archival documentaries, landing loops, scripted Playwright & DOM-snapshot demos, opt-in AI/I2V directing, quantitative `mimic` rhythm matching, pre-TTS pronunciation guards, HDR→SDR editing, frame-by-frame analysis and captions | `video-craft-vX.Y.Z` (for example `video-craft-v0.6.0`) |
+| [`mobile-craft`](skills/mobile-craft/SKILL.md) | **0.4.0** | Stack-neutral native iOS and Android craft: Apple HIG vs Material 3 parity, gestures/haptics, IME avoidance, VoiceOver/TalkBack, Dynamic Type/`fontScale`, offline & process-death resilience, simulator/emulator QA and dual-store release preflight (including Brazil store ops) | `mobile-craft-vX.Y.Z` (for example `mobile-craft-v0.3.0`) |
+| [`video-craft`](skills/video-craft/SKILL.md) | **0.7.0** | Social videos, 16:9 YouTube & archival documentaries, landing loops, scripted Playwright & DOM-snapshot demos, opt-in AI/I2V directing, quantitative `mimic` rhythm matching, pre-TTS pronunciation guards, HDR→SDR editing, frame-by-frame analysis and captions | `video-craft-vX.Y.Z` (for example `video-craft-v0.7.0`) |
 | [`content-ops`](skills/content-ops/SKILL.md) | **0.3.0** | Supervised-to-autonomous content operations: 4-role pipelines with context-isolated Maker-Checker & YMYL fact-checking, carousels, social/newsletter/WhatsApp distribution, atomic schedule swaps, tool-less reply isolation, graduated autonomy (`L0→L1→L2`), cryptographic approval binding and live `T+24h/T+7d` learning ledgers | `content-ops-vX.Y.Z` (for example `content-ops-v0.3.0`) |
 
 See the [release notes](CHANGELOG.md); each entry is headed by the skill name and
@@ -526,7 +526,11 @@ closed-loop visual QA. Version `0.4.0` adds opt-in generative AI/I2V directing
 ([`ai-video.md`](skills/video-craft/references/ai-video.md)), HDR→SDR
 tone-mapping and color-tag discipline, scripted Playwright and DOM-snapshot
 demos, 16:9 YouTube packaging locks and chapter validation, field shooting and
-semantic B-roll pipelines, and `.otio`/FCPXML NLE interchange. It produces files
+semantic B-roll pipelines, and `.otio`/FCPXML NLE interchange. Version `0.7.0`
+adds transcript-driven cuts that place sentence edges in the measured pause,
+per-seam audio and frame checks, frame-difference defect scans, a list of
+FFmpeg source and filtergraph traps, and an optional pinned transcript-indexed
+editor for talking-head shorts. It produces files
 and draft text; it never logs in, uploads or posts, installs nothing without a
 yes, requires explicit cost consent before any paid generation API, and runs
 HyperFrames with telemetry off.
@@ -613,6 +617,12 @@ python3 scripts/validate_package.py
 npx skills add . --list
 ```
 
+To keep private project names out of commits, list them one per line in an
+untracked `.leak-terms` file and enable the hooks once per clone with
+`git config core.hooksPath .githooks`. [`scripts/leak_guard.py`](scripts/leak_guard.py)
+then checks added lines and commit messages (`--all` scans tracked files). It
+does nothing when the term list is absent.
+
 The package validator checks every `skills/*/` directory for metadata shape, local
 links, reference reachability, required distribution files, hidden-content
 security hazards (`check_hidden_content`, such as hidden Unicode/bidi controls
@@ -658,7 +668,9 @@ add a consumer, add the skill to the manifest and re-run the sync. Four skills (
 `gtm-craft`, `video-craft` and `content-ops` share
 [`attention-triggers.md`](skills/gtm-craft/references/attention-triggers.md);
 `frontend-craft` and `gtm-craft` also share
-[`behavioral-design.md`](skills/frontend-craft/references/behavioral-design.md). Behavioral evaluation tasks and their distinct failure criteria live in
+[`behavioral-design.md`](skills/frontend-craft/references/behavioral-design.md);
+`frontend-craft` and `mobile-craft` share
+[`ui-sound.md`](skills/frontend-craft/references/ui-sound.md). Behavioral evaluation tasks and their distinct failure criteria live in
 [evals/scenarios.md](evals/scenarios.md). Static checks and successful installation
 do not prove better agent decisions; report behavioral evidence separately.
 Before relaxing a rule learned from a production failure, use the

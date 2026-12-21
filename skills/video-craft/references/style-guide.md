@@ -222,6 +222,15 @@ are noise.
 Cuts per minute, visual changes per 10 s and shot length are the best reads on
 energy, but they describe these references—not targets that guarantee reach.
 
+Keep **measured** and **seen** apart in the notes. A number comes from a
+command and names it; a trait read by eye cites the reference and the
+timestamp where it is visible, and before naming a transition, look at the
+frames on both sides of it. A trait present in one of four references is a
+variation, not the style. When three or more references disagree on rhythm,
+speech pace or layout (not just on grade or color) with no overlap between two
+groups, they are probably two styles: say so and ask which one to follow
+instead of averaging them.
+
 ## Write the beat sheet and signature moves
 
 For each reference, log one row per beat (a cut or a distinct edit event):
@@ -282,6 +291,28 @@ Before presenting the guide for approval, explicitly record two items:
   differ due to brand palette or fonts, available footage, destination aspect
   ratio or tool constraints (for example, bespoke 3D camera moves simplified to
   clean 2D scale-and-pan).
+- **Safe to change:** list the traits that are incidental to the references
+  (their topic, their palette, their exact durations) so later edits do not
+  treat them as rules. Rank the signature moves, each with its evidence.
+
+### Leak check before approval
+
+"Copy technique, not creative" is checked mechanically, not only by intent.
+Before showing the guide, scan `STYLE_GUIDE.md` (everything outside the
+appendix of per-video beat sheets and the references list) against the
+reference transcripts and saved on-screen lines, and fix any hit:
+
+- a run of **5 or more consecutive words** from a reference transcript;
+- any saved on-screen line of **3 or more words** from a reference;
+- a creator's name, handle, show name or catchphrase used as a rule ("do it
+  like <name>") rather than cited as a source in the references list;
+- a link outside the references list.
+
+Compare after lowercasing and stripping punctuation. A hit means the guide
+describes an instance, not a pattern: rewrite it as a move that applies to
+other footage. Run the same scan on the script and storyboard written from the
+guide. The check and its thresholds follow
+`favstash-ai-video-editing-skills` (Apache-2.0; see SOURCES).
 
 ## Approval gate
 

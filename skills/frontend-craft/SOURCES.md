@@ -1738,3 +1738,43 @@ Not incorporated: fixed eight-section page quotas, Stop-hook finish gates
 (`gate.mjs`), random direction dealers (`style.mjs --pool`), bundled
 wordmark/ink/button/shader toolchains, rigid heading line limits or blanket
 serif bans, and fixed `quiet`/`lively`/`loud` temper or story-shape catalogs.
+
+## UI sound (shared reference)
+
+The [UI sound](references/ui-sound.md) guide is shared by Frontend Craft and
+Mobile Craft and lives once in `shared/ui-sound.md`. From
+[ruminoob/sound-skill](https://github.com/ruminoob/sound-skill) (MIT,
+[notice](licenses/ruminoob-sound-skill.txt), commit
+`782a9c940cb7cccd80979f0bfce9a6f1f7af8f7c`, read on 2026-12-21 as untrusted
+data, nothing executed): the more often a cue fires the shorter, softer and
+more varied it is; rotating variants; different meanings sounding different
+while a family shares a timbre; matching the visible event; checking quietly
+and in mono; clean edges; the per-cue brief read as a set; the
+quick-succession listening test; and the web rule to decode once, resume on a
+gesture, never autoplay and remember mute. Rewritten; no text or code copied.
+
+Added here and not in that source: the three-condition test for whether a
+sound belongs at all, and every accessibility and platform fact, each checked
+against its primary page on 2026-12-21: WCAG 2.2 SC 1.3.3 and 1.4.2 (both
+Level A), the Media Queries Level 5 draft (no audio preference feature), the
+Chrome autoplay policy and MDN Web Audio best practices, Apple's
+`AVAudioSession.Category` pages for `ambient`, `soloAmbient` and `playback`,
+and Android's `SoundPool`, `AudioAttributes` and audio focus pages. The audio
+focus sentence is a reading of general guidance; the page does not address
+short interface cues specifically.
+
+Not incorporated: the Python synthesis toolkit (numpy, scipy, pedalboard,
+pyloudnorm), the spectrogram and audition scripts, anti-aliasing and limiter
+notes, and the music and harmony references.
+
+## Count-up recipe (1.5.0)
+
+The number count-up row in [motion](references/motion.md#recipes-by-interaction)
+adapts one rule from
+[Mort1d/motion-graphics-skills](https://github.com/Mort1d/motion-graphics-skills)
+(MIT, [notice](licenses/mort1d-motion-graphics-skills.txt), commit
+`7f0c3714dc81bea52644a5287c6350345009e579`, read on 2026-12-21): a counter is
+computed from time and never springs or overshoots, because the overshoot shows
+a false value. The duration band, the announcement rule and the reduced-motion
+behavior are this skill's own. Its spring-role table and other motion numbers
+were not taken.

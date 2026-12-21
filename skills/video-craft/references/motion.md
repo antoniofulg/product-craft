@@ -80,6 +80,26 @@ browser window animating DOM nodes.
   raw 1 px CSS boxes, flat default cards, generic system fonts, unbranded
   neon-grid templates and idle bobbing decorations that add motion without
   meaning.
+- **No production chrome on screen:** reject scene counters ("01/06",
+  "SCENE 03"), progress dots, timecodes, corner brackets and other HUD
+  furniture that nobody asked for. Generated compositions add them by default
+  and they read as a template. Every number on screen is a fact about the
+  product or the offer, from the brief.
+- **Counters never overshoot:** a number that counts up is computed from
+  timeline time and eased to its final value; no spring, bounce or overshoot,
+  because the overshoot frames show a value that is not true. Show the full
+  figure the script states, land it on the spoken word, and do not animate a
+  bare version or list number (a "2" in "version 2") as if it were a metric.
+- **One moving stream per band, and exits before entrances:** a ticker, orbit
+  or conveyor shares its horizontal band with nothing else that moves, and a
+  large element leaves before the next one lands in the same area. Punch-ins
+  and shakes are rare accents on one word per section, never applied to a
+  person's face.
+- **Whips and blur follow the cue, not the nearest marker:** a whip or wipe
+  runs from the outgoing scene's exit cue to the next scene's landing cue and
+  continues the outgoing picture's direction. Skip motion blur on a move
+  shorter than the element itself, on fades and color changes, and on any text
+  that has to be read while it moves.
 - **Physics, timing and reading holds:** avoid linear easing on UI and
   typography entrances (reserve linear for continuous scrolls and tickers).
   Scale duration to visual mass: micro-toasts around 150–250 ms, cards around
@@ -157,6 +177,19 @@ From its core rules (checked 2026-11-11):
   real-time video playback.
 - Fonts and media are local files, and licensed for the use.
 
+Prove it instead of assuming it: capture the same handful of timestamps in
+forward order, in reverse and shuffled, and compare the stills (hash the image
+files, or diff them with `ffmpeg ... -lavfi ssim`). Any mismatch means state is
+leaking between frames: a timer, an unseeded random, a `tl.set` that depends on
+play order. Run it once per composition before the first full render and again
+after touching shared code. For a localized cut, the same comparison on the
+other language's stills shows whether a shared-code change altered it.
+
+Before encoding an image sequence, assert that every frame from `0` to `N-1`
+exists and is non-empty. An image-sequence input stops at the first missing
+number, so one failed capture truncates the video with no error; compare the
+file count with `duration x fps` and the encoded duration with the plan.
+
 Loop for each change: validate (`npx hyperframes check` reports problems),
 preview in Studio (`npx hyperframes preview`), get the user's approval, then
 render. Flags: `render [-o <file>] [--quality draft|looks|delivery] [--fps 30]
@@ -219,6 +252,17 @@ HyperFrames, keep the WebGL layer strictly deterministic:
   <key-timestamps>` (or equivalent frame exports) before committing to a full
   MP4 render. If `npx hyperframes check` lingers after finishing, run it with
   `CI=1` (confirm both flags against your installed CLI version).
+- **Reported render failures to rule out first (HyperFrames 0.8.x, from
+  `favstash-ai-video-editing-skills`; not reproduced here, recheck on the
+  installed version):** an animated CSS `filter` on a layer that holds a large
+  video crashed headless Chrome at a repeatable frame (animate an overlay or
+  pre-render the effect instead); a zero-duration `tl.set` at `t=0` reverted on
+  seek (use `gsap.set` for initial state); fading an ancestor of a
+  `backdrop-filter` surface made the blur pop (fade the surface itself); long
+  compositions rendered more reliably one section at a time; and video inputs
+  that are seeked frame by frame behaved better re-encoded with a short GOP
+  (`-g 15 -keyint_min 15`). After stopping a render, confirm no orphan browser
+  or FFmpeg process is left and delete the partial file.
 - **Hide inactive scenes with `display: none`, never `visibility: hidden`:**
   child nodes carrying `visibility: visible` leak straight through a
   `visibility: hidden` parent and ghost over active scenes.

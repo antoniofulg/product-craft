@@ -72,6 +72,10 @@ ffmpeg -i loop.mp4 -frames:v 1 first.png
 ffmpeg -i first.png -i last.png -lavfi ssim -f null -   # closer to 1 is better
 ```
 
+   A whole-frame score hides a small local jump (a cursor, a blinking dot, one
+   particle): also crop the region that moves and compare that, then watch the
+   seam looped three times.
+
 ## Encode the ladder
 
 Order matters: the browser takes the first `<source>` it can play. AV1 is first

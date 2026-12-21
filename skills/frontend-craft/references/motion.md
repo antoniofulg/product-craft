@@ -424,6 +424,7 @@ Choose by distance, size, frequency and input method, then inspect the real resu
 | Form conditional reveal | Height plus optional fade, 150–200 ms, `ease-out` | [Preserve layout context](#reveal-conditional-content-smoothly) and keep validation and feedback immediate |
 | Toast | Modest translate/fade, 150–220 ms | Repeated items update/reflow coherently; essential information survives dismissal |
 | Drag/snap | Damped spring following gesture velocity | Constrain movement, settle predictably and provide a non-drag action |
+| Number count-up | Value computed from elapsed time, eased out to the final figure, 400–900 ms; tabular numerals | No spring, bounce or overshoot: the overshoot frames show a value that is not true. Final value is in the DOM and announced once, not per tick; reduced motion shows it at once; never count a version, year or list number as if it were a metric |
 
 Choose easing by what the element is doing: decelerating (`ease-out`) for
 anything entering or responding to the user, because the movement is fastest at

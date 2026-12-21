@@ -8,6 +8,72 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
 `content-ops-vX.Y.Z`.
 
+## video-craft 0.7.0 — 2026-12-21
+
+Transcript cuts, seam and frame checks, and FFmpeg traps, from a two-pass
+review of four open-source repositories (MakeMyClip editor, Mort1d
+motion-graphics-skills, kevinbadi open-edits, FavStash AI video editing
+skills). Ideas only, rewritten; no upstream code or assets bundled. Commits,
+licenses and what was left out are in
+[`SOURCES.md`](skills/video-craft/SOURCES.md).
+
+- **Cut by transcript (`references/editing.md`, `SKILL.md`):** sentence-end
+  edges placed in the measured pause instead of Whisper's late word time, with
+  an ambiguity fallback; 0.1 s of room tone; immediate-repeat retake rule that
+  spares single-word emphasis; stale-transcript guard; cut before captioning.
+- **Seam and frame checks (`references/editing.md`, `references/publish-checklist.md`):**
+  peak and frame pair at every hard cut; one-frame pop, flat-colour gap and
+  still-opening scans from per-frame difference logs; five-still read of the
+  first two seconds; program-audio check on the final file.
+- **FFmpeg traps (`references/editing.md`, `references/captions.md`, `references/audio.md`):**
+  non-square pixels, odd sizes, mid-clip resolution change, `drawtext`
+  expansion and filtergraph escaping, font collections, NFC, punctuation-only
+  tokens, through-edit fades, per-clip level matching, encoded true peak.
+- **Reframing and interchange (`references/editing.md`):** whole-clip framing
+  scan before cropping a talking head; FCP7 XML for Premiere and Resolve
+  (reported behavior); what does not survive interchange; J/L cuts and speed
+  ramps with caption mapping.
+- **Motion (`references/motion.md`, `references/demo.md`, `references/storyboard.md`, `references/web.md`):**
+  out-of-order determinism comparison, contiguous-frame assert, no scene
+  counters or HUD chrome, counters without overshoot, reported HyperFrames
+  render failures, log-space zoom, storyboard lint, local loop-seam check.
+- **Style and rights (`references/style-guide.md`, `references/rights-and-disclosure.md`):**
+  mechanical leak check on the style guide, measured-versus-seen notes,
+  "safe to change", rights status per asset, own-voice-only cloning.
+- **Optional tool (`references/editing.md`, `references/workspace.md`):** the
+  MakeMyClip editor, pinned, as the preferred path for talking-head shorts
+  when the user approves it; the FFmpeg path stays for everything else.
+- Commands were written and run locally on FFmpeg 9.1 unless the text says
+  otherwise. Five regression cases added in `evals/scenarios.md`; not
+  exercised with agents. See
+  [`evals/verification-video-craft-0.7.0.md`](evals/verification-video-craft-0.7.0.md).
+
+## frontend-craft 1.5.0 — 2026-12-21
+
+- **UI sound (`references/ui-sound.md`, `references/interaction-accessibility.md`, `SKILL.md`):**
+  new shared reference on whether an interface sound belongs, cue design by
+  frequency, user control and accessibility (WCAG 2.2 SC 1.3.3 and 1.4.2), and
+  Web Audio playback after a user gesture. The must-hold rules sit inline in
+  the interaction reference. Cue-design rules adapted from `ruminoob/sound-skill`
+  (MIT); platform facts checked against primary pages on 2026-12-21.
+- **Number count-up (`references/motion.md`):** recipe row; computed from time,
+  no spring or overshoot, announced once, instant under reduced motion.
+- Two regression cases and one trigger query added; not exercised with agents.
+
+## mobile-craft 0.4.0 — 2026-12-21
+
+- **Sound feedback (`references/ui-sound.md`, `references/interaction-and-gestures.md`, `SKILL.md`):**
+  the shared UI sound reference plus an inline section beside haptics: the
+  `ambient` audio session on iOS, `SoundPool` with the sonification usage on
+  Android, silent switch and music respected, in-app setting.
+- One regression case and one trigger query added; not exercised with agents.
+
+## Repository — 2026-12-21
+
+- Added `scripts/leak_guard.py` with `.githooks/` stubs and
+  `scripts/test_leak_guard.py`: blocks terms from an untracked `.leak-terms`
+  list in added lines, commit messages or tracked files. Opt-in per clone.
+
 ## frontend-craft 1.4.1 — 2026-12-21
 
 - **Click budget for every main use case (`SKILL.md`, `references/components.md`, `references/build-verification.md`, `references/review.md`):**

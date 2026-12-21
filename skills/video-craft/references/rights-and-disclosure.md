@@ -99,7 +99,28 @@ include other apps' watermarks or usernames. Remix only what the user may reuse.
   before the call runs**; read API keys only from environment variables or the
   OS Keychain (never print them in logs), and disclose synthetic voice or
   visuals per platform rules (see [AI labels](#ai-labels)).
+- A cloned or synthetic copy of a real person's voice is used only for that
+  person's own words, with their recorded agreement to this use; never to put
+  words in someone else's mouth.
 - The agent does not decide that consent exists; it asks and records the answer.
+
+### Rights status per asset
+
+Keep one line per asset (clip, still, track, effect, font, logo) in
+`CREDITS.txt` or the project's asset list, with a status from a closed set, so
+"where did this come from" is answered before the render and not after:
+
+| Status | May appear in the output | Record |
+| --- | --- | --- |
+| `owned` | Yes | Who made it and when |
+| `licensed` | Yes, within the license | Source, license, permitted uses and platforms |
+| `public-domain` / `cc0` | Yes | Source and how the status was verified |
+| `cc-by` | Yes, with credit | Source and the exact attribution line |
+| `analysis-only` | **No** | Why it is in the workspace (reference study) |
+
+Anything without a status is treated as `analysis-only`. Reference downloads
+are always `analysis-only`. The status set follows
+`favstash-ai-video-editing-skills` (Apache-2.0; see SOURCES).
 
 ## Reference downloads
 

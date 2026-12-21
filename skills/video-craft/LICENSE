@@ -47,6 +47,25 @@ licenses/anthropic-knowledge-work-plugins.txt
 The Apache-2.0 material was changed: rewritten in this skill's own words and
 reduced to the rules named here.
 
+The transcript-cut placement, seam check, retake rule, interchange notes and
+FFmpeg trap list adapt the MIT-licensed MakeMyClip editor; the frame-difference
+defect checks, determinism comparison, plan lint and counter rules adapt
+Mort1d's MIT-licensed motion-graphics-skills; the whole-clip framing scan,
+program-audio mux rule and shot-list test adapt kevinbadi's MIT-licensed
+open-edits. Each is rewritten and no code is bundled. Retain the upstream MIT
+copyright and permission notices in:
+licenses/makemyclip-editor.txt
+licenses/mort1d-motion-graphics-skills.txt
+licenses/kevinbadi-open-edits.txt
+
+The style-recipe leak check, per-asset rights status set and first-two-seconds
+still read adapt Ali Sadiq's Apache-2.0 favstash-ai-video-editing-skills. The
+license text is kept in:
+licenses/favstash-ai-video-editing-skills.txt
+The repository has no NOTICE file at the recorded commit. The material was
+changed: reduced to the rules named here and rewritten in this skill's own
+words, with corrections recorded in SOURCES.md.
+
 Design references that contributed an idea but whose text was not copied, and
 that are credited in SOURCES.md without a bundled notice: the edit-list idea
 credited to affaan-m/ecc (MIT, not read directly) and the consent-first reply

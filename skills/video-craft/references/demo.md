@@ -241,6 +241,12 @@ browser actions deterministically instead of hand-trimming drift in post.
   and zoom out to re-orient between tasks. Keep the count low; constant zooming
   disorients (rule of thumb). Animate zooms in HyperFrames with a CSS transform
   on the video inside a fixed stage, keyframed for deterministic easing.
+  Interpolate the zoom **factor geometrically, not linearly**: going from 1x to
+  2x should take as long as 2x to 4x, or the move looks like it lurches at the
+  start and crawls at the end (interpolate `log(scale)`, then exponentiate).
+  Land the camera a beat **before** the click it frames, and keep the cursor
+  inside the zoomed layer so it scales and moves with the picture. Record or
+  capture at the deepest zoom's scale so the tightest frame is still sharp.
 
 ```bash
 # Static punch-in on a region for one segment (x:y offset 900:400)

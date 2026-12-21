@@ -126,7 +126,13 @@ brew install whisper.cpp                 # CLI is whisper-cli; models are separa
 pipx install mlx-whisper                 # Apple Silicon; or use a venv; needs ffmpeg
 brew install yt-dlp                      # reference study only
 brew install node                        # if Node 22+ is missing; or the user's version manager
+npx @makemyclip/editor@0.7.7 doctor      # optional transcript editor; Node 24+, pinned; see editing
 ```
+
+The optional transcript editor is proposed only for the job class in
+[editing](editing.md#optional-tool-a-transcript-indexed-editor), with its
+caveats stated: it downloads its own FFmpeg unless `MAKEMYCLIP_FFMPEG_PATH`
+points at the local build, and it needs whisper.cpp.
 
 Model files are the biggest download: `large-v3-turbo` is roughly 1.5 GB in
 ggml form (rule of thumb; check the model page). Say the size before fetching.

@@ -129,6 +129,27 @@ Use platform haptics sparingly so they retain meaning:
   budget vibration motors feel identical to iOS Taptic Engine (keep Android
   haptics shorter and more restrained).
 
+## Sound feedback
+
+Sound follows the same discipline as haptics, with stricter defaults:
+
+- Add a cue only for an event that matters when the person is not looking (a
+  timer ended, a long task finished, a scan succeeded), and only alongside a
+  visible state and an accessibility announcement. Ordinary taps stay silent
+  or use the system's own touch sound.
+- The Silent switch, ringer mode and Do Not Disturb win. On iOS set the
+  `ambient` audio session category for interface cues: it mixes with the
+  user's music and the Silent switch silences it. The default `soloAmbient`
+  interrupts other audio, and `playback` ignores the switch; neither is for
+  feedback. On Android play short cues through `SoundPool` with
+  `AudioAttributes` usage `USAGE_ASSISTANCE_SONIFICATION`.
+- A feedback cue never pauses or ducks the user's music or podcast.
+- Offer an in-app setting, remember it, and check it before playing.
+- Add only the cue that was asked for.
+
+Cue design, frequency rules and the platform references are in
+[UI sound](ui-sound.md).
+
 Check: count the taps of each repeated happy path. Complete a row by swipe, by
 its visible button and by screen reader; start a swipe diagonally, from the
 screen edge and release it early; none commits by accident. Exercise every form

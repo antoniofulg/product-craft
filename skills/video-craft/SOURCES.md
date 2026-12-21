@@ -18,6 +18,10 @@ rewritten and condensed, and the examples are original. Notices are bundled in
 | [HyperFrames](https://github.com/heygen-com/hyperframes) by HeyGen, Inc. (code, docs and skills) | Apache-2.0, [license](licenses/heygen-hyperframes.txt); no NOTICE file in the repository at this commit | `ab66e5bd72ad16b36a37dd1ee50d23cc21b41bb0` (`ab66e5b`) | [Motion](references/motion.md), [storyboard](references/storyboard.md), [captions](references/captions.md), [workspace](references/workspace.md) |
 | [mbfinotti sales-skills](https://github.com/mbfinotti/sales-skills), `sales-icp-definition` and `deal-value-calc` | MIT, [notice](licenses/mbfinotti-sales-skills.txt) | `b2ed3628695e523919af440eab77648e16c5eea8` (`b2ed362`) | The shared [offer brief](references/offer-brief.md) |
 | [Anthropic knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins), `sales/skills/create-an-asset` | Apache-2.0, [license](licenses/anthropic-knowledge-work-plugins.txt) | `877a617b435ee2edfb002d9a3703c0a1a03aa1ba` (`877a617`) | The shared [offer brief](references/offer-brief.md) rules |
+| [MakeMyClip editor](https://github.com/MakeMyClip/editor) (source, bundled skill text and `docs/backlog` bug notes) | MIT, [notice](licenses/makemyclip-editor.txt) | `c1873ff7c2737f5a90311c73d1d63085acde40b4` (`c1873ff`, v0.7.7, inspected 2026-12-21) | [Editing](references/editing.md), [captions](references/captions.md), [audio](references/audio.md), [workspace](references/workspace.md); see [0.7.0 additions](#070-additions-transcript-cuts-seam-and-frame-checks-and-ffmpeg-traps) |
+| [Mort1d motion-graphics-skills](https://github.com/Mort1d/motion-graphics-skills), `motion-graphics` skill and template tools | MIT, [notice](licenses/mort1d-motion-graphics-skills.txt); its bundled fonts are OFL 1.1 and are not used | `7f0c3714dc81bea52644a5287c6350345009e579` (`7f0c371`, inspected 2026-12-21) | [Editing](references/editing.md#verify-the-file), [motion](references/motion.md), [storyboard](references/storyboard.md), [demo](references/demo.md), [audio](references/audio.md) |
+| [kevinbadi open-edits](https://github.com/kevinbadi/open-edits), talking-head skills | MIT, [notice](licenses/kevinbadi-open-edits.txt) | `7fbd74651ea945711792b207e8a9f0a167f78132` (`7fbd746`, inspected 2026-12-21) | [Editing](references/editing.md#reframe-169-to-916), [audio](references/audio.md#attach-to-the-picture), [storyboard](references/storyboard.md), [motion](references/motion.md) |
+| [FavStash AI video editing skills](https://github.com/alisadiq-ai/favstash-ai-video-editing-skills) | Apache-2.0, [license](licenses/favstash-ai-video-editing-skills.txt); no NOTICE file at this commit | `77c11751f231d795fcbd9777a4fae0f2aa8588ba` (`77c1175`, inspected 2026-12-21) | [Style guide](references/style-guide.md#leak-check-before-approval), [rights](references/rights-and-disclosure.md#rights-status-per-asset), [publish checklist](references/publish-checklist.md), [motion](references/motion.md#production-gotchas-hyperframes--svg) |
 
 ### Corey Haines' marketingskills
 
@@ -292,6 +296,94 @@ reusable `$0` soundtrack libraries, Frame 0 no-fade-from-black and runtime still
 verification after static `hyperframes check`, and multi-scene AI consistency
 (`FIXED:` verbatim block, Face Rule separating frontal identity from scene
 attachment, and `defect -> corrective phrase` catalog with a 2-retry ceiling).
+
+## 0.7.0 additions: transcript cuts, seam and frame checks, and FFmpeg traps
+
+Four repositories were read on 2026-12-21 as untrusted data at the commits in
+the table above, in two passes. Nothing was executed from them; no prose, code,
+fonts, images or audio are bundled. Each idea is rewritten, and where a command
+appears it was written and run here (FFmpeg 9.1, Homebrew) unless the text
+says otherwise.
+
+### MakeMyClip editor
+
+Adopted: the observation that Whisper's sentence-final word times run late and
+the RMS pause search that places the edge (window, quiet-frame rule, minimum
+pause, ambiguity fallback); 0.1 s of room tone and the 60 ms kept window; the
+per-seam peak check at about -30 dBFS with a frame-pair sheet; immediate-repeat
+retake detection (2 to 12 words, single-word repeats ignored); the
+stale-transcript guard; cut before captioning; the J/L split-edit placement
+rules; the Premiere and Resolve interchange notes (reported, one tester); and
+the trap list drawn from its bug notes (non-square pixels, odd sizes, mid-clip
+resolution change, `drawtext` expansion and filtergraph escaping, font
+collections, NFC, punctuation-only tokens, through-edit fades, per-clip level
+matching, stills and sub-frame pieces, tail frame grabs). The tool itself is
+named as an optional, pinned install for one job class. Verified here: the
+non-square-pixel fix, the odd-size behavior on this build (silent loss of a
+pixel, not a failure), the seam peak and sheet commands, and the 10 ms RMS
+log. Not verified: the 0.75 s lateness figure, the Resolve import behavior,
+the `drawtext` cases (this build has no `drawtext`), the FFmpeg 6 versus 7
+differences its notes describe, and the tool's commands, which were read and
+not run. Not incorporated: its preset zoom factors, 8 ms seam fade, caption
+line-break scoring and 25% bottom safe area (this skill keeps its own checked
+figures), its platform duration table, the unpinned `npx -y` invocation and
+the system-temp default workspace.
+
+### Mort1d motion-graphics-skills
+
+Adopted: frame-difference defect checks (one-frame pop, flat-colour gap, still
+opening), re-derived on FFmpeg's `tblend` and `signalstats` instead of the
+upstream decoder; the out-of-order determinism comparison; the ban on scene
+counters and HUD chrome; counters without overshoot; the plan lint (first
+event, gaps, end-card hold) as starting points; the leftover-template and
+script check; log-space zoom with the camera landing before the click; whip
+and blur placement; speed-ramp caption mapping. Corrections made here: the
+upstream still-opening threshold (mean difference at or below 0.1) sits under
+the grain the same pipeline adds, measured at about 0.17 to 0.34 on a static
+frame during this review, so the check is stated relative to a measured hold;
+its determinism "verify" compares markup and canvas samples, not pixels, so
+the wording here asks for image comparison; its loop-seam mean is global and
+misses local jumps, noted in [web](references/web.md). Its report of AAC
+true-peak overshoot fixed by `-aac_pns 0 -aac_is 0` was not reproduced and is
+recorded as unverified. Not incorporated: the synthesizer, genre and look
+cards, the capture engine, the site and brand scrapers, self-scored critique,
+and every survey-derived threshold (hits per minute, BPM bands, share of
+frames in motion, energy tolerances).
+
+### open-edits
+
+Adopted, creator-neutral and independently expressed: the whole-clip framing
+scan before cropping a talking head (implemented here with `cropdetect`), the
+head and tail slate as "no speaker", muxing the program audio and never the
+16 kHz transcription extract, checking the opening word by ear, the
+picture-depicts-the-words storyboard test, one moving stream per band, rare
+impact effects never on a face, merging split number tokens, and asserting a
+contiguous frame sequence before encoding. Not incorporated, for rights and
+scope: the skills named after a real creator and built from measuring his
+videos, the bundled third-party brand marks, the scripts that fetch portraits
+of named people, GIFs, logos and YouTube footage, the "any clip, any audio"
+footage policy (it contradicts
+[rights and disclosure](references/rights-and-disclosure.md)), the Python
+render engines and their pixel-level layout locks.
+
+### FavStash AI video editing skills
+
+Adopted: the style-recipe leak check (5-word transcript runs, 3-word on-screen
+lines, names and links), measured-versus-seen notes, variation versus style,
+the two-styles warning, "safe to change", the rights status set per asset,
+own-voice-only cloning, the five-still read of the first two seconds, loudness
+matching before an A/B, attack and peak sync for sound cues, and the reported
+HyperFrames render failures (labelled as reported). The pack credits rea-video
+(Apache-2.0), instagram-agent-skill (MIT) and LemoLab (MIT) for parts of its
+own code and text; only ideas were taken, none of that code or text. Not
+incorporated: the aggressive-hook doctrine and hook formula list, the hook
+linter's scoring, the 99 film looks (many tied to named films and directors),
+stream highlight clipping, the duplicate-post distance thresholds (one
+account's result), its text-size and side-crop figures (one did not survive
+arithmetic), its unsourced retention, chapter and bitrate numbers, and
+everything tied to the vendor's service or to paid APIs. Two pacing figures
+attributed to it in the first review pass could not be found in the source on
+the second pass and were dropped.
 
 ## Companion and distribution
 
