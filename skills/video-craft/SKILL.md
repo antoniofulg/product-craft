@@ -4,7 +4,7 @@ description: Plan, edit and verify video assets, from social clips, YouTube and 
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.8.0"
+  version: "0.9.0"
 ---
 
 # Video Craft
@@ -28,7 +28,7 @@ not need; a repair does not restart the pipeline.
 | Phase | Tool | Read | Approval gate |
 | --- | --- | --- | --- |
 | 0. Preflight | `ffmpeg`, `ffprobe`, Node, Whisper checks; nothing installed | [workspace](references/workspace.md#preflight-checks) | Each missing tool is proposed with its command, size and effect; install only after a yes per item |
-| 1. Brief | None (a short conversation) | [offer brief](references/offer-brief.md), [hooks and scripts](references/hooks-and-scripts.md), [direct response](references/direct-response.md) (for VSLs, low-ticket, infoproduct, e-commerce or `full`-mode product ads) | Destination, length, audience, persuasion mode (`light` default vs. `full` direct-response), offer and one call to action are stated; unknown facts are asked, not invented |
+| 1. Brief | None (a short conversation) | [offer brief](references/offer-brief.md), [hooks and scripts](references/hooks-and-scripts.md), [direct response](references/direct-response.md) (for VSLs, low-ticket, infoproduct, e-commerce or `aggressive`-mode product ads) | Destination, length, audience, persuasion mode (`light` default vs. `aggressive` direct-response, formerly `full`), offer and one call to action are stated; unknown facts are asked, not invented |
 | 2. Style guide (optional) | Browser notes, FFmpeg frames and cut detection; yt-dlp only on the user's insistence | [style guide](references/style-guide.md) | The user approves `STYLE_GUIDE.md` before any storyboard |
 | 3. Ingest and transcribe | `ffprobe`, FFmpeg, mlx-whisper or whisper.cpp (or `hyperframes transcribe` with its safe flags) | [captions](references/captions.md#choose-a-whisper-backend), [editing](references/editing.md#probe-and-normalize-first) | The user confirms the corrected transcript, names included |
 | 4. Storyboard | None (a table and `STORYBOARD.md`) | [storyboard](references/storyboard.md) | The user approves the scene table before cutting |
@@ -61,7 +61,7 @@ existing workspace, brief or style guide before proposing a new one.
 | Long-form 16:9 YouTube essays, packaging, archival documentaries, timelines, rankings or chaptered lessons | [long-form 16:9](references/long-form.md) | 16:9 YouTube packaging lock (1 title × 3 thumbnails), spoken/text extractability, validated chapters, retention CSV forensics, stitched chapters, archival `CREDITS.txt` and optional 9:16 spin-offs |
 | Plan or review a channel: profile, content intent, search, cadence, cross-posting, replies to interest, testing | [social channel](references/social-channel.md) | A channel plan judged by profile visits, messages and leads, with an outcome log the user owns |
 | Write or review the opening, structure or script of a short video | [hooks and scripts](references/hooks-and-scripts.md), with the [offer brief](references/offer-brief.md) and [attention triggers](references/attention-triggers.md) | Hooks with visual, spoken and caption parts, a bridge, and a script table whose claims have sources |
-| Write or structure a short/long VSL, direct-response product ad (low-ticket, infoproduct, e-commerce or explicit `full` mode) or persuasive teardown | [direct response](references/direct-response.md), [hooks and scripts](references/hooks-and-scripts.md) (or [long-form 16:9](references/long-form.md)) | Beat-by-beat VSL/ad script with curiosity open loops, storytelling bridge, 10-objection coverage, Paid-Ad Policy Radar, leak-checked originality and automated 4-Role Offer Review Squad on complete sales scripts—keeping all 3 hard floors inline (never fake proof/scarcity/timers, never ToS-violating scrapers/downloads, never blame/scale creative over broken tracking) |
+| Write or structure a short/long VSL, direct-response product ad (low-ticket, infoproduct, e-commerce or explicit `aggressive` mode) or persuasive teardown | [direct response](references/direct-response.md), [hooks and scripts](references/hooks-and-scripts.md) (or [long-form 16:9](references/long-form.md)) | Beat-by-beat VSL/ad script with curiosity open loops, storytelling bridge, 10-objection coverage, Paid-Ad Policy Radar, leak-checked originality and automated 4-Role Offer Review Squad on complete sales scripts—keeping all 3 hard floors inline (never fake proof/scarcity/timers, never ToS-violating scrapers/downloads, never blame/scale creative over broken tracking) |
 | Landing-page hero or background loop, section clip, embedded player, poster | [web video](references/web.md) | Encoded files, a poster that equals frame 0, captions where needed and a delivery manifest for the page owner |
 | Product demo or walkthrough video, live Playwright capture or DOM-snapshot product film | [product demos](references/demo.md) | A script written to real product actions, step-synced Playwright capture or DOM-snapshot film, aligned narration and per-aspect exports |
 | Turn an article, talk, lesson or walkthrough into a recordable 16:9 browser presentation | [web presentations](references/web-presentation.md) | A step-driven 16:9 web stage approved from outline through chapter one, verified with a short test capture before full recording |
@@ -116,7 +116,7 @@ delivery manifest and hand it over; do not write page code here.
 families and ICP qualification rules; `frontend-craft` owns web pages and
 `<video>` markup. The offer brief, copywriting, attention-triggers and direct-response guides
 are shared across skills as the common contract. A video script reads them for
-the audience, persuasion mode (`light` default vs. `full` direct-response),
+the audience, persuasion mode (`light` default vs. `aggressive` direct-response),
 offer and every claim, and a claim they do not support does not appear on
 screen or in audio. Without `gtm-craft` or `frontend-craft`, use
 the bundled offer brief directly and ask the user for missing commercial facts.

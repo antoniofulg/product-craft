@@ -35,7 +35,7 @@ rules stay coherent across every chapter.
 | Countdown / ranked breakdown | Numbered entries ascending from lowest to #1 with consistent comparison cards | Escalating stakes; make the #1 entry earn the payoff promised in the opening |
 | Presenter lesson | Talking-head A-roll paired with structured visual cutaways and diagrams | Alternate presenter and diagram beats to explain one concept per chapter |
 | Documentary map | Continuous 16:9 pan/zoom over Public Domain vector map data (such as Natural Earth) with regional highlights and synced counters | Keep one persistent geographic orientation; chapter by region or phase |
-| **Long-form VSL (`10–30 min`, `full` mode)** | Presenter A-roll + real workflow/product demos, simple cause-and-effect diagrams, attributable proof exhibits, clean Value Stack and guarantee cards | 10-act persuasion arc ([direct-response](direct-response.md#long-vsl-blueprint)); test 3 modular 15–30 s opening hooks over one shared body; enforce all 3 hard floors (no fake proof/timers, no ToS scrapers, no scaling over broken tracking) and Paid-Ad Policy Radar (no Meta personal-attribute callouts or unsubstantiated income/health claims) |
+| **Long-form VSL (`10–30 min`, `aggressive` mode)** | Presenter A-roll + real workflow/product demos, simple cause-and-effect diagrams, attributable proof exhibits, clean Value Stack and guarantee cards | 10-act persuasion arc ([direct-response](direct-response.md#long-vsl-blueprint)); test 3 modular 15–30 s opening hooks over one shared body; enforce all 3 hard floors (no fake proof/timers, no ToS scrapers, no scaling over broken tracking) and Paid-Ad Policy Radar (no Meta personal-attribute callouts or unsubstantiated income/health claims) |
 
 ## 16:9 YouTube packaging lock
 

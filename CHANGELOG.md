@@ -8,6 +8,30 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
 `content-ops-vX.Y.Z`.
 
+## `aggressive` register and direct-traffic funnel — 2026-12-21
+
+`gtm-craft` (`0.3.0`), `frontend-craft` (`1.7.0`), `video-craft` (`0.9.0`) and
+`content-ops` (`0.5.0`).
+
+- **Register rename:** the `full` persuasion register is now `aggressive` in
+  every skill, shared reference, template and eval. `"full mode"` and
+  `Persuasion register: full` remain accepted as legacy aliases
+  (`shared/direct-response.md`). The three hard floors are unchanged.
+- **`shared/direct-response.md` (synced to 4 skills):** new *Aggressive-mode
+  escalations for direct-traffic funnels*: late-reveal native ad, result-led
+  hook on the seller's own documented number, saturation reversal, created and
+  enforced deadline with a fixed-end checkout countdown, and third-party
+  (affiliate) offers.
+- **`gtm-craft` `paid-ads.md` sequential funnel diagnostic tree:** VSL-led
+  pages split `LP views -> plays (play rate) -> offer reveal -> CTA clicks`
+  before any script rewrite; direct-purchase checkout splits
+  `InitiateCheckout -> payment attempts -> approved payments` per method so
+  processing declines are not treated as a copy problem.
+- **`gtm-craft` `creative-testing.md`:** feed-native execution as a validated
+  format; disguised ads and re-uploaded third-party creatives as anti-patterns.
+- **Evals & sources:** synthetic regression cases in `evals/scenarios.md`, an
+  `aggressive mode` trigger query, attribution in each `SOURCES.md`.
+
 ## Direct-response persuasion (`light` vs. `full`) & multi-model expansion — 2026-12-21
 
 Expanded `gtm-craft` (`0.2.0`), `frontend-craft` (`1.6.0`), `video-craft`

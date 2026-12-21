@@ -411,6 +411,17 @@ Practitioner topic audit informed by Matheus Borges (*"Como vender qualquer
 coisa em 40 minutos"*, reviewed 2026-12-21); zero Revenue-Centric Design text
 or third-party prose is bundled.
 
+## `aggressive` register rename (0.9.0)
+
+The `full` persuasion register in the synced shared references was renamed
+`aggressive` (`full` stays a legacy alias), and
+[direct-response](references/direct-response.md) gained aggressive-mode
+escalations for direct-traffic funnels. Practitioner commentary from Matheus
+Borges (*"Esse SIMPLES Funil de Vendas me gerou milhões"*,
+<https://www.youtube.com/watch?v=fIbW4a1qDg8>, reviewed 2026-12-21) informed
+topic selection; no upstream text is bundled, and the three hard floors are
+unchanged.
+
 ## Companion and distribution
 
 [Frontend Craft](https://github.com/antoniofulg/product-craft) owns the web

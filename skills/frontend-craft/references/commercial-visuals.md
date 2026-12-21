@@ -158,9 +158,9 @@ testable option, not a default: maintain readable numbers, currency, period and
 terms, and compare comprehension as well as purchases. Apply
 `gtm-craft`'s monetization reference for offer and complete-funnel decisions.
 
-### Single-offer value stacks and direct-response visual hierarchy (`full` mode)
+### Single-offer value stacks and direct-response visual hierarchy (`aggressive` mode)
 
-When a `full`-mode sales page sells a single product or 1–2 low-ticket options
+When an `aggressive`-mode sales page sells a single product or 1–2 low-ticket options
 rather than multi-tier SaaS plans, keep the same surface discipline and proof
 honesty while adapting the visual grammar:
 

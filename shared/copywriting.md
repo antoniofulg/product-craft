@@ -4,7 +4,7 @@ Read when writing, editing or refreshing persuasive text: page copy, headlines,
 calls to action, scripts and captions. This guide stands alone in the default
 **`light` (consultative)** register; when the task is direct-response sales
 copy, a low-ticket/infoproduct offer, a VSL, an e-commerce product ad or an
-explicit `"full mode"` request, also load
+explicit `"aggressive mode"` request, also load
 [direct-response persuasion](direct-response.md). Both registers keep three
 non-negotiable hard floors: zero fabricated proof or fake scarcity/timers, zero
 ToS-violating scrapers, and zero skipping broken tracking checks. Product
@@ -67,7 +67,7 @@ that is merely different, not better, is reverted.
 
 ### Calibrate to persuasion mode, micro-decisions and awareness
 
-Declare **`Mode` (`light` | `full`) + `Awareness` (1–5) + `Target micro-decision`**
+Declare **`Mode` (`light` | `aggressive`) + `Awareness` (1–5) + `Target micro-decision`**
 before drafting new sales copy:
 
 - **Sell one micro-decision per block:** copy moves buyers step by step:
@@ -191,7 +191,7 @@ not quality measures.
 Storytelling buys the attention time needed to move cold or skeptical buyers up
 the awareness ladder before presenting the price. Use concise 3–5 line real
 customer micro-stories in `light` mode and full 3-act arcs / VSL scripts in
-`full` mode ([direct-response](direct-response.md)):
+`aggressive` mode ([direct-response](direct-response.md)):
 
 - **Reframe the category or mechanism before listing features:** expose why the
   conventional approach fails structurally (Problem Mechanism), name the real

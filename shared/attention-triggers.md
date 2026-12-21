@@ -7,7 +7,7 @@ or a search result. This guide stands alone. It chooses the angle;
 [copywriting](copywriting.md) decides what may be claimed and how it is worded,
 [offer brief](offer-brief.md) supplies the audience and their own words, and
 [direct-response](direct-response.md) extends these triggers for high-intensity
-`full`-mode sales assets.
+`aggressive`-mode sales assets.
 
 ## What the viewer does in the first glance
 
@@ -128,7 +128,7 @@ across video beats, carousel slides and sales-page sections.
 - **Match curiosity style to mode:** use **Interest curiosity (`I-type`, Litman
   2005)**—exploratory discovery—for `light` consultative content and SaaS demos;
   use **Deprivation curiosity (`D-type`)**—awareness of a live blind spot or
-  costly leak—for cold paid ads and `full`-mode direct response
+  costly leak—for cold paid ads and `aggressive`-mode direct response
   ([direct-response](direct-response.md)).
 - **Pair with attention micro-urgency:** give an immediate, real reason to stop
   *now*—an active workflow leak, an upcoming decision (*"before your next

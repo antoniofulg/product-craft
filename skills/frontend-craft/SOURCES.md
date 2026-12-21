@@ -1799,3 +1799,14 @@ abandonment recovery. Practitioner topic audit informed by Matheus Borges
 upstream prose copied, scientific citations verified (Levin & Gaeth 1988,
 Loewenstein 1994, Zeigarnik 1927), and fake timers, fabricated proof and
 ToS-violating scrapers explicitly barred.
+
+## `aggressive` register rename (1.7.0)
+
+The `full` persuasion register in the synced shared references was renamed
+`aggressive` (`full` stays a legacy alias), and
+[direct-response](references/direct-response.md) gained aggressive-mode
+escalations for direct-traffic funnels. Practitioner commentary from Matheus
+Borges (*"Esse SIMPLES Funil de Vendas me gerou milhões"*,
+<https://www.youtube.com/watch?v=fIbW4a1qDg8>, reviewed 2026-12-21) informed
+topic selection; no upstream text is bundled, and the three hard floors are
+unchanged.

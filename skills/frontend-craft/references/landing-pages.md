@@ -11,7 +11,7 @@ Route the unresolved question: the [offer brief](offer-brief.md) (or
 [marketing copy](copywriting.md#write-edit-and-refresh-marketing-copy)
 for wording, storytelling and claim maintenance;
 [direct-response persuasion](direct-response.md) when building or auditing
-`full`-mode direct-sales pages, low-ticket/infoproduct funnels or VSL landing
+`aggressive`-mode direct-sales pages, low-ticket/infoproduct funnels or VSL landing
 pages (`light` consultative mode remains the default);
 [technical SEO and discovery](technical-seo.md)
 for initial HTML, indexing and discovery. Use
@@ -127,10 +127,10 @@ to `gtm-craft`'s monetization reference, purchase/form completion to
 [checkout](checkout.md), and post-signup value to
 `gtm-craft`'s activation reference only when they fall within the review scope.
 
-## Sales-page block architecture and objection mapping (`light` vs. `full`)
+## Sales-page block architecture and objection mapping (`light` vs. `aggressive`)
 
 Default to **`light` (consultative)** mode for B2B SaaS, technical products and
-evaluated services. Switch to **`full` (direct-response)** via
+evaluated services. Switch to **`aggressive` (direct-response; formerly `full`)** via
 [direct-response persuasion](direct-response.md) automatically for low-ticket
 offers, infoproducts, product-ad funnels, VSL pages or explicit direct-response
 requests—and automatically run the 4-Role Offer Review Squad on complete
@@ -142,11 +142,11 @@ verifying tracking and checkout paths before scaling**.
 Do not dump every buyer doubt into a bottom-of-page accordion; visitors leave
 in the hero or mid-page long before reaching a footer FAQ. Map active doubts
 from the [10 universal objections](offer-brief.md#map-the-10-universal-objections-and-smoke-screens)
-to the zone where each doubt fires. On cold `full`-mode traffic, walk all 8
+to the zone where each doubt fires. On cold `aggressive`-mode traffic, walk all 8
 blocks in order; on warm or `product-aware` `light` traffic, compress blocks
 2–3 and bring demo, proof and pricing closer to the fold:
 
-| Page block | Micro-decision & objections owned | `light` mode (SaaS / consultative) | `full` mode (Low ticket / direct-response) | Observable failure (flag in review) |
+| Page block | Micro-decision & objections owned | `light` mode (SaaS / consultative) | `aggressive` mode (Low ticket / direct-response) | Observable failure (flag in review) |
 | --- | --- | --- | --- | --- |
 | **1. Hero (Fold 1)** | Earn the next 30 s; **#10 Clarity, #4 Trust, #5 Fit, #9 Initial low risk** | Outcome + mechanism headline, real product view, literal CTA + terms, verifiable proof cue | High-contrast pain/outcome headline, curiosity subhead, optional short VSL (2–5 min) with static first-paint poster and accessible CTA, guarantee/delivery cue | Visitor cannot tell what it is or what clicking CTA does within 5 s, or sees hype with zero proof |
 | **2. Pain & Cost of Inaction** | Break status-quo inertia; **#6 Timing, #3 Inertia, #5 Fit** | Concise operational bottlenecks and documented status-quo cost (label seller-assumed math) | Concrete daily *pain recall* scenes in verbatim buyer words + real compounding cost of inaction before the offer | Page sells abstract upside while leaving the status quo painless |

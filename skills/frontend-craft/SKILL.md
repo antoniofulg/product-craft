@@ -4,7 +4,7 @@ description: Design, build, debug or review web interfaces, including mobile web
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "1.6.0"
+  version: "1.7.0"
 ---
 
 # Frontend Craft
@@ -45,8 +45,8 @@ change live accounts or release software.
   recommendations. Resolve conflicting precedents by intent and authority.
 - **Public & commercial pages:** identify the audience, offer, proof and actual
   next step before choosing layout or visual hierarchy. Default to **`light`
-  (consultative)** register for SaaS/B2B; switch to **`full`
-  (direct-response)** via [direct-response persuasion](references/direct-response.md)
+  (consultative)** register for SaaS/B2B; switch to **`aggressive`
+  (direct-response; formerly `full`, still accepted)** via [direct-response persuasion](references/direct-response.md)
   for low-ticket offers, infoproducts, VSL sales pages, product-ad funnels or
   explicit direct-response requests—and automatically run the 4-Role Offer
   Review Squad on complete sales-page/funnel builds before delivery. In both
@@ -108,7 +108,7 @@ Reuse current evidence; follow links only when the next decision needs them.
 - [Offer brief](references/offer-brief.md) for ICP/segment, awareness, 10
   objections and proof; [marketing copy](references/copywriting.md) for page
   wording, storytelling, framing pass and claims;
-  [direct-response persuasion](references/direct-response.md) for `full`-mode
+  [direct-response persuasion](references/direct-response.md) for `aggressive`-mode
   sales-page persuasion, VSL flows, *Reason-Why Pricing* and the automated
   4-Role Offer Review Squad;
   [behavioral design](references/behavioral-design.md) for smart defaults,

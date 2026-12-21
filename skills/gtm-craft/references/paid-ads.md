@@ -295,13 +295,51 @@ first confirmed failure**:
    ticket) and in-app browser load speed using
    [commercial strategy](commercial-strategy.md#strategic-landing-page-congruence-and-conversion-rubric)
    (hand page layout/UI repairs to `frontend-craft`'s `landing-pages.md`).
+   **When a sales video (VSL) carries the page**, split this step before
+   rewriting anything:
+   `LP views -> video plays (play rate) -> viewers reaching the offer/price reveal -> CTA clicks`.
+   - **Few plays on a page that loads fast:** the headline and poster frame
+     above the player, or a broken ad-to-page promise, own the fix. Leave the
+     script alone.
+   - **Plays are healthy but viewers leave in the opening:** replace the video
+     opening only (3-Hook Kit over the same body, see
+     [creative testing](creative-testing.md#3-hook-kit-rules)).
+   - **Viewers reach the offer reveal but do not click:** audit offer, price
+     framing and guarantee, not the story.
+   - **Guards:** state the play-rate numerator and denominator before comparing
+     periods (`unique plays / landing-page views`, never `/ link clicks`). No
+     fixed threshold applies: call a stage weak against the same page's prior
+     period or a sibling page, and name the stage with the largest relative
+     loss. On
+     autoplay players play rate is meaningless; read retention at a fixed early
+     mark instead. With no player analytics, or too few views to separate the
+     branches, record `INVESTIGATE` and request the data instead of guessing
+     which branch failed.
 4. **Onboarding / ICP fit (SaaS) OR Checkout completion (direct purchase):**
    For SaaS (`Starts -> Activation / Trial`), inspect whether broad delivery is
    pulling non-ICP clicks or onboarding misses the first useful result
    ([activation](activation.md)). For low-ticket/e-commerce
    (`InitiateCheckout -> Settled Purchase`), inspect hidden fees, payment
    method fit (e.g., Pix/wallets), last-meter trust/guarantee clarity and
-   mobile form errors (`frontend-craft`'s `checkout.md`).
+   mobile form errors (`frontend-craft`'s `checkout.md`). Split the step as
+   `InitiateCheckout -> payment attempts -> approved payments` and compute the
+   approval rate per method (`approved / attempted`), because the two halves
+   fail for different reasons:
+   - **Few attempts:** the form, total or trust is the blocker (list above).
+   - **Many attempts, low approval:** a processing problem (issuer declines,
+     anti-fraud rules, authentication challenges, installment limits, or
+     Pix/boleto codes generated and never paid). New copy, discounts or urgency
+     do not fix it. Take the decline reasons to the payment provider and the
+     failure recovery to `frontend-craft`'s `checkout.md`, which reconciles
+     payment status before any new charge attempt.
+   - **Guards:** define an attempt per method and count each order once,
+     whatever the number of retries (card: an authorization was requested;
+     Pix/boleto: a code was generated, and "approved" means it was paid). Never
+     report one blended checkout conversion when methods differ; a
+     generated-but-unpaid Pix code is not a card decline. Without gateway
+     attempt and decline data, or with too few attempts per method to compare,
+     record `INVESTIGATE`; do not infer approval rate from pixel `Purchase`
+     events.
 5. **Offer, billing & product (`Trials -> Settled Paid` OR `Purchase -> Net Retained`):**
    High trial volume with poor trial-to-paid conversion—or strong direct sales
    eroded by high refunds/chargebacks? Audit payment failures, unmet ad

@@ -194,3 +194,14 @@ production, editing, captions, audio and render QA (and never publishes).
 Content Ops works standalone or alongside these companions.
 [Skills CLI](https://github.com/vercel-labs/skills) supplies discovery and
 installation; there is no custom installer.
+
+## `aggressive` register rename (0.5.0)
+
+The `full` persuasion register in the synced shared references was renamed
+`aggressive` (`full` stays a legacy alias), and
+[direct-response](references/direct-response.md) gained aggressive-mode
+escalations for direct-traffic funnels. Practitioner commentary from Matheus
+Borges (*"Esse SIMPLES Funil de Vendas me gerou milhões"*,
+<https://www.youtube.com/watch?v=fIbW4a1qDg8>, reviewed 2026-12-21) informed
+topic selection; no upstream text is bundled, and the three hard floors are
+unchanged.

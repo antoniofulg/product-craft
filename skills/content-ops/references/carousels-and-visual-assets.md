@@ -1,6 +1,6 @@
 # Carousels and static visual assets
 
-Read when planning, scripting, rendering or reviewing multi-slide social carousels (Instagram, LinkedIn PDF) and static social graphics. Angle selection lives in [attention triggers](attention-triggers.md); claim substantiation and copy rules live in [offer brief](offer-brief.md) and [marketing copy](copywriting.md); `full`-mode direct-response persuasion lives in [direct-response persuasion](direct-response.md); independent verification lives in [maker-checker and fact-check](maker-checker-and-fact-check.md); approval binding before publishing lives in [autonomy and governance](autonomy-and-governance.md).
+Read when planning, scripting, rendering or reviewing multi-slide social carousels (Instagram, LinkedIn PDF) and static social graphics. Angle selection lives in [attention triggers](attention-triggers.md); claim substantiation and copy rules live in [offer brief](offer-brief.md) and [marketing copy](copywriting.md); `aggressive`-mode direct-response persuasion lives in [direct-response persuasion](direct-response.md); independent verification lives in [maker-checker and fact-check](maker-checker-and-fact-check.md); approval binding before publishing lives in [autonomy and governance](autonomy-and-governance.md).
 
 ## 5 carousel narrative architectures
 
@@ -25,7 +25,7 @@ Apply these six rules to every carousel regardless of architecture:
 5. **Caption as an independent hook:** write the post caption so it hooks readers on its own and adds context (why this matters now, a brief story or the takeaway), rather than pasting slide 1 verbatim.
 6. **Judge success by saves and slide completion/drop-off:** optimize for saves, shares and swipe-through rate (especially slide 1→2 and slide 2→3 retention), not vanity likes.
 
-## Inter-slide tension, open loops and funnel bridges (`light` vs. `full`)
+## Inter-slide tension, open loops and funnel bridges (`light` vs. `aggressive`)
 
 Swipe retention across slides `1 -> 2 -> 3` determines whether the offer bridge
 on slides `N-1..N` is ever seen. Engineer deliberate **inter-slide open loops**
@@ -44,7 +44,7 @@ Calibrate the closing bridge to the active register:
 - **`light` mode (default — SaaS / editorial):** close on value continuity
   (save/share for top-of-funnel; low-friction resource, teardown or demo for
   mid-funnel) and preserve *Fairness Pivot* discipline.
-- **`full` mode (low-ticket / product / direct-response):** pair `Problem-Proof`,
+- **`aggressive` mode (low-ticket / product / direct-response):** pair `Problem-Proof`,
   `Demo Walkthrough` or an optional **Story-to-Offer** arc (`Cover hook ->
   Pain recall -> Mechanism discovery -> Literal proof -> Value/Reason-Why
   bridge -> Direct CTA + real guarantee`). Run the sentence-level

@@ -4,7 +4,7 @@ description: Plan, audit and operate go-to-market strategy, positioning, offers,
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # GTM Craft
@@ -29,15 +29,15 @@ live read-only data.
 - **Single numbered intake:** when essential commercial facts are missing, ask
   for them together in **one concise numbered list** (product, business model
   such as SaaS / low-ticket / infoproduct / e-commerce & stage, persuasion
-  register `light` vs. `full`, ICP/segment and anti-fit, Web/PWA vs Native
+  register `light` vs. `aggressive`, ICP/segment and anti-fit, Web/PWA vs Native
   Mobile, billing/currency/timezone, published prices, COGS/gateway fees &
   refund rates, observed funnel rates, shipped vs unshipped capabilities, spend
   caps and decision horizon), stating the safe fallback for each item the user
   cannot supply yet. Advance only as far as supplied evidence allows.
-- **Persuasion register (`light` default vs. `full` direct-response), automated
+- **Persuasion register (`light` default vs. `aggressive` direct-response), automated
   review squad & 3 hard floors:** default to **`light` (consultative)** for B2B
-  SaaS, technical tools, considered services and YMYL. Activate **`full`
-  (direct-response)** via [direct-response persuasion](references/direct-response.md)
+  SaaS, technical tools, considered services and YMYL. Activate **`aggressive`
+  (direct-response; formerly `full`, still accepted)** via [direct-response persuasion](references/direct-response.md)
   automatically for low-ticket offers, infoproducts, VSLs, dedicated
   direct-sales pages and product ads (or on explicit user override). On
   complete offer, sales-page, VSL or funnel builds/audits, **automatically run
@@ -84,7 +84,7 @@ current context; follow links only when the next decision requires them.
   unique mechanism, 10 universal objections and sourced proof;
   [marketing copy](references/copywriting.md) for wording, storytelling,
   framing pass and claim inventories; [direct-response persuasion](references/direct-response.md)
-  for `full`-mode sales copy, curiosity/loss-led acquisition, 8 motivators,
+  for `aggressive`-mode sales copy, curiosity/loss-led acquisition, 8 motivators,
   VSLs, *Reason-Why Pricing*, ethical ad-library teardowns, Copy Vault rules
   and the automated 4-Role Offer Review Squad;
   [attention triggers](references/attention-triggers.md) for hook angles and

@@ -24,7 +24,7 @@ without it, the work would need an invented offer, number or customer.
 | Current alternative & Mechanism | What they do today (competitor, spreadsheet, agency, doing nothing), **prior failed attempts** that caused category fatigue, why the old approach breaks structurally (**Problem Mechanism**), and the real, verifiable **Unique Solution Mechanism** | Listing only direct competitors or ignoring why previous purchases failed |
 | Objections | Active doubts mapped against the **10 universal objections** below, separating stated smoke screens from root doubts, the funnel stage where each strikes, confirmation-bias searches skeptics run off-page, and the evidence that answers each (or an honest "no, because") | Rebuttals without evidence, dumping every objection into a footer FAQ, or taking "I need to think" at face value |
 | Proof inventory | Facts that can be shown: metrics, customers (including **similarity-matched** cases per segment), quotes, inside-the-product demos, certifications. Each with a source, a date and a provenance label (below) | Numbers with no origin, outlier-only proof that alienates beginners, or a mock-up counted as a customer |
-| Persuasion mode & CTA | Active register—**`light`** (default consultative) or **`full`** ([direct-response](direct-response.md) for low-ticket, infoproduct, VSL or direct-sales ads)—plus the single next step and destination continuing the promise | Applying aggressive `full` pacing to calm B2B SaaS unasked, or mismatching ad promise and destination |
+| Persuasion mode & CTA | Active register—**`light`** (default consultative) or **`aggressive`** (formerly `full`; [direct-response](direct-response.md) for low-ticket, infoproduct, VSL or direct-sales ads)—plus the single next step and destination continuing the promise | Applying `aggressive` pacing to calm B2B SaaS unasked, or mismatching ad promise and destination |
 
 Keep the buyer's own words where they exist: how they describe the problem, the
 alternative and the offer, with where each phrase came from (review, call,
@@ -64,7 +64,7 @@ Record three upstream commercial fields before writing ads, pages or scripts:
 
 - **Persuasion mode:** default to **`light`** (consultative, peer-level—suited
   to B2B SaaS, technical products, considered services and YMYL). Switch to
-  **`full`** ([direct-response](direct-response.md)) automatically for
+  **`aggressive`** ([direct-response](direct-response.md)) automatically for
   low-ticket offers, infoproducts, VSLs, dedicated direct-sales pages and
   direct-response product ads, or whenever the user explicitly asks for
   aggressive / direct-response copy. Three hard floors hold in **both** modes:
@@ -144,7 +144,7 @@ buyer-supplied. Where a figure is missing, leave a visible placeholder such as
   seller's reading of it is an inference. Mark which is which.
 
 Check: each field is sourced, inferred or marked unknown; the ICP/segment,
-persona and trigger are not blended; persuasion mode (`light`/`full`),
+persona and trigger are not blended; persuasion mode (`light`/`aggressive`),
 awareness level (1–5), unique mechanism and active blockers from the 10
 universal objections are mapped; every number has a label and a source; nothing
 internal sits in a customer-facing asset; the CTA's destination continues the

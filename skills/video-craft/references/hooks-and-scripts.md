@@ -120,8 +120,8 @@ promise or CTA.
 | Story | Hook with the outcome, set the stakes, what happened, the result, one lesson | Case studies, founder stories |
 | Screen demo | Hook with the outcome in the real product, one task, visible result, next step | Product walk-throughs (see [demo](demo.md)) |
 | Skeptic / objection voice | Persona A states the problem or promise, a skeptic voice interrupts with the buyer's exact objection, Persona A answers with proof and CTA | High-friction offers, crowded categories |
-| Direct-response ad (`45–90 s`, `full`) | 0–3 s pain/curiosity hook -> 3–12 s *pain recall* -> 12–35 s Unique Mechanism + real proof/demo -> CTA aligned 1:1 with LP Fold 1 | Paid social acquisition for SaaS, low-ticket, infoproducts and e-commerce ([direct-response](direct-response.md)) |
-| Short VSL (`2–5 min`, `full`) | 1. Hook/qualify + Master Open Loop (0–15 s) -> 2. Pain + old-way autopsy -> 3. Unique Mechanism + inside demo -> 4. Similarity proof -> 5. 3-Sentence Bridge + Value Stack + *Reason-Why Pricing* -> 6. Guarantee + 1-step refund + single CTA | Low-ticket (`$7–$97` / `R$ 19–97`), e-commerce hero offers, self-serve direct offers ([direct-response](direct-response.md)) |
+| Direct-response ad (`45–90 s`, `aggressive`) | 0–3 s pain/curiosity hook -> 3–12 s *pain recall* -> 12–35 s Unique Mechanism + real proof/demo -> CTA aligned 1:1 with LP Fold 1 | Paid social acquisition for SaaS, low-ticket, infoproducts and e-commerce ([direct-response](direct-response.md)) |
+| Short VSL (`2–5 min`, `aggressive`) | 1. Hook/qualify + Master Open Loop (0–15 s) -> 2. Pain + old-way autopsy -> 3. Unique Mechanism + inside demo -> 4. Similarity proof -> 5. 3-Sentence Bridge + Value Stack + *Reason-Why Pricing* -> 6. Guarantee + 1-step refund + single CTA | Low-ticket (`$7–$97` / `R$ 19–97`), e-commerce hero offers, self-serve direct offers ([direct-response](direct-response.md)) |
 
 For the **skeptic / objection-voice** structure, let one persona or voice
 introduce the situation, then bring in a skeptic voice (split cut, over-the-shoulder
@@ -136,9 +136,9 @@ to traffic temperature: lead **cold prospecting** hooks with **#4 trust, #5 fit,
 dedicate **retargeting clips (`one objection per video`)** to **#1 price/ROI,
 #2 time/setup, #3 "need to think", #8 partner/team approval and #9 risk**.
 
-### Paid-Ad Policy Radar (inline 1st-hop check for `full`-mode scripts)
+### Paid-Ad Policy Radar (inline 1st-hop check for `aggressive`-mode scripts)
 
-Before locking any paid ad or VSL hook in `full` mode, run this compliance pass
+Before locking any paid ad or VSL hook in `aggressive` mode, run this compliance pass
 (full rewrite examples in [direct-response](direct-response.md#paid-ad-policy-radar)):
 
 - **No Meta personal-attribute callouts:** never accuse the viewer directly
@@ -190,7 +190,7 @@ minutes, in a setting that matches the topic, then transcribe it
 promise or the surprise. Move it to the start, cut what it makes redundant, and
 rewrite the bridge. Read the final script aloud and replace any line you would
 not say in conversation. For tutorials, organic explainers and `light` mode,
-do not delay a direct answer just to build suspense; for `full`-mode VSLs and
+do not delay a direct answer just to build suspense; for `aggressive`-mode VSLs and
 story-led sales scripts ([direct-response](direct-response.md)), structured
 **open loops** are permitted when capped at 2 active loops and closed with a
 real, proportionate payoff before the offer. For complete VSL or paid-ad kit

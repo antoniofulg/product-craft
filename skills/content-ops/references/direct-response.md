@@ -1,32 +1,34 @@
 <!-- Generated from shared/direct-response.md by scripts/sync_shared.py. Edit the source there, not this copy. -->
 
-# Direct-response persuasion (`full` mode)
+# Direct-response persuasion (`aggressive` mode)
 
 Original guidance licensed CC BY 4.0. Load this reference when the task calls
 for high-intensity direct-response selling—low-ticket offers (e.g., $7–$97 /
 R$ 19–97), infoproducts, impulse e-commerce, VSLs, sales pages, paid product
 ads, ethical ad-library reverse engineering, or whenever the user explicitly
-requests `full` / direct-response / aggressive copy. Consultative B2B SaaS,
+requests `aggressive` mode or direct-response copy. Consultative B2B SaaS,
 technical products, advisory services and regulated YMYL content default to
 `light` mode ([copywriting](copywriting.md)). Always recover facts, verbatim
 buyer language, awareness level, unique mechanism, proof provenance and active
 objections from [offer brief](offer-brief.md) before drafting.
 
-## Register selection (`light` vs. `full`) and three non-negotiable hard floors
+## Register selection (`light` vs. `aggressive`) and three non-negotiable hard floors
 
 Choose the persuasion register automatically from the offer context (or honor
 any explicit user override or project brief setting such as
-`Persuasion register: full`):
+`Persuasion register: aggressive`):
 
 - **Auto-`light` (default consultative):** B2B SaaS, developer/technical tools,
   enterprise procurement, considered services, or YMYL clinical/financial/legal
-  content—unless the user explicitly asks for `full` mode.
-- **Auto-`full` (direct-response):** low-ticket digital or physical offers,
+  content—unless the user explicitly asks for `aggressive` mode.
+- **Auto-`aggressive` (direct-response):** low-ticket digital or physical offers,
   infoproducts, VSLs, dedicated direct-sales landing pages, aggressive paid
-  social ads, or any explicit `"full mode"` / `"direct-response"` / `"aggressive
-  copy"` request.
+  social ads, or any explicit `"aggressive mode"` / `"direct-response"` /
+  `"aggressive copy"` request. `full` is the former name of this register:
+  treat `"full mode"` requests and `Persuasion register: full` in existing
+  briefs as `aggressive`.
 
-Three operational hard floors apply identically in **both** `light` and `full`
+Three operational hard floors apply identically in **both** `light` and `aggressive`
 modes and are never relaxed for intensity:
 
 1. **No fabricated proof or fake scarcity:** never invent testimonials,
@@ -44,7 +46,7 @@ modes and are never relaxed for intensity:
    promote winners into a Copy Vault before live attribution, checkout and
    event tracking (`INVESTIGATE`) are verified clean.
 
-| Dimension | `light` mode (default consultative) | `full` mode (direct-response) |
+| Dimension | `light` mode (default consultative) | `aggressive` mode (direct-response) |
 | --- | --- | --- |
 | Curiosity style | Exploratory insight (`I-type`), clarity first | Active hidden leak (`D-type`), open loops across beats, 0–3 s attention micro-urgency |
 | Pain vs. gain entry | Short diagnostic problem (2–3 lines) -> mechanism & proof | Acute *pain recall* + quantified cost of inaction + negative future-pacing -> relief -> mechanism -> rational shield |
@@ -58,12 +60,12 @@ For single narrow edits (tightening one headline, adjusting one CTA, rewriting
 a short paragraph), execute directly in one pass.
 
 For **complete commercial builds or full-funnel audits** (a full offer, sales
-page, VSL script, paid-ad kit or end-to-end funnel in `light` or `full` mode),
+page, VSL script, paid-ad kit or end-to-end funnel in `light` or `aggressive` mode),
 **automatically run the 4-Role Offer Review Squad** without pausing to ask
 permission to review:
 
 1. **Role 1 — Offer & Copy Architect (Maker):** locks the
-   [offer brief](offer-brief.md), declares `light` or `full` mode and awareness
+   [offer brief](offer-brief.md), declares `light` or `aggressive` mode and awareness
    level (1–5), and drafts the complete asset set (ad hooks, page/VSL script,
    offer stack, pricing/reason-why, FAQ and checkout/follow-up copy).
 2. **Role 2 — Curiosity, Loss, Storytelling & Framing Reviewer (fresh context):**
@@ -94,8 +96,8 @@ permission to review:
   three distinct, sequential review passes before finalizing output.
 - **Hybrid funnels (per-surface register):** when one business mixes motions
   (for example, a B2B SaaS running a paid VSL acquisition funnel, or a
-  low-ticket front-end feeding a consultative SaaS), declare `light` or `full`
-  **per surface** (e.g., `full` ad/VSL -> `light` pricing/onboarding).
+  low-ticket front-end feeding a consultative SaaS), declare `light` or `aggressive`
+  **per surface** (e.g., `aggressive` ad/VSL -> `light` pricing/onboarding).
 - **`content-ops` precedence:** in `content-ops`, the Offer Review Squad runs
   during **Phase 3 drafting**; **Phase 4** isolated Maker-Checker (`PASS` /
   `REVISE_CLAIM` / `BLOCK_HUMAN_REQUIRED`, flags-only), YMYL/credentialed
@@ -127,7 +129,7 @@ where bundled):
    *specific next-step preview*.
 3. **Deprivation (`D-type`) vs. Interest (`I-type`) curiosity:** use `D-type`
    (awareness of an active leak or costly blind spot happening right now) for
-   cold `full`-mode ads and VSL leads; use `I-type` (exploratory discovery) for
+   cold `aggressive`-mode ads and VSL leads; use `I-type` (exploratory discovery) for
    `light` consultative assets and educational top-of-funnel content.
 4. **Continuous attention micro-urgency:** urgency is not only a closing CTA
    tool. Give an immediate, truthful reason to pay attention *now*: an active
@@ -206,7 +208,7 @@ Select the dominant emotional/social angle from eight clean human motivators
 envy, sloth, lust, vanity, wrath, gluttony—into high-converting, policy-safe
 commercial angles):
 
-| Motivator (classic root) | Functional / emotional / social lever | `full`-mode angle | Platform-policy guardrail |
+| Motivator (classic root) | Functional / emotional / social lever | `aggressive`-mode angle | Platform-policy guardrail |
 | --- | --- | --- | --- |
 | **Safety & risk control** *(survival)* | Stop leaks, prevent errors, sleep without dread | *"Stop losing margin silently every month—take control in 15 minutes."* | Proportional real risks only; no fabricated FUD |
 | **Pride, mastery & provider care** *(pride)* | Raise craft, own outcomes, provide for family/parents with pride | *"Deliver senior-grade work yourself—and build predictable income that protects your family."* | Anchor in real skill/deliverable |
@@ -244,7 +246,7 @@ supports them:
 
 ## Direct-response headlines, frameworks and Value Equation
 
-When drafting `full`-mode headlines, ads, emails or sales pages, complement the
+When drafting `aggressive`-mode headlines, ads, emails or sales pages, complement the
 consultative menu in [copywriting](copywriting.md#generate-headline-alternatives)
 with five direct-response headline shapes (every slot populated strictly from
 brief-verified facts):
@@ -300,19 +302,19 @@ a touchscreen"*), reframe the category (*"reinventing the phone"*):
 ### 2. Narrative arcs and explanatory analogies
 
 Pick the arc that matches traffic temperature and available real evidence:
-- **Case-Mirror Story (`light` & `full`):** relatable real customer ->
+- **Case-Mirror Story (`light` & `aggressive`):** relatable real customer ->
   quantified bottleneck -> failed old attempts -> mechanism switch -> verified
   result -> how to replicate.
-- **Discovery / Mechanism Story (`full` VSL & sales pages, Benson/Kell arc):**
+- **Discovery / Mechanism Story (`aggressive` VSL & sales pages, Benson/Kell arc):**
   counterintuitive hook + Master Open Loop -> lived pain + old-way failure ->
   turning point (*"that's when we saw what actually broke"*) -> discovery of
   the Unique Mechanism (clarified with 1 short 1-to-1 analogy, 1–2 sentences
   max) -> stacked proof -> 3-Sentence Bridge into offer. Keep Act 1->2->3
   transitions explicit (*"fixing that solved half the problem—until..."* /
   *"once that mechanism clicked, everything else fell into place"*).
-- **Category Reframe Keynote (`light` & `full`):** fragmented status quo ->
+- **Category Reframe Keynote (`light` & `aggressive`):** fragmented status quo ->
   category shift -> live product proof -> adoption path.
-- **Skeptic-Turned-Believer (`light` & `full`):** open validating buyer
+- **Skeptic-Turned-Believer (`light` & `aggressive`):** open validating buyer
   skepticism -> what forced a real test -> specific mechanism detail -> proof
   -> risk-reversed trial/guarantee.
 
@@ -395,7 +397,7 @@ across the funnel—never dump every objection into a footer FAQ:
 
 ### Direct-response kill moves for all 10 universal objections (`#1`–`#10`)
 
-| # | Objection | Real tension / smoke-screen test | `full`-mode kill move (hard-floor compliant) |
+| # | Objection | Real tension / smoke-screen test | `aggressive`-mode kill move (hard-floor compliant) |
 | --- | --- | --- | --- |
 | **#1** | *"No money / too expensive"* | Certain cash loss today vs. uncertain gain (often masks low perceived value, not zero cash) | Build the ongoing **Cost of Inaction** before revealing price; show tangible Value Stack, honest alternative comparison, transparent installments / daily unit equivalent **beside full charged total** (avoid reflexive first-touch discounting) |
 | **#2** | *"No time"* | Fear of buying another chore or long learning curve | Sell **speed to first win** (not raw lesson volume), show realistic setup/daily time, bundle real shortcuts (ready templates, checklists, guided onboarding) and frame as a net time-saver |
@@ -473,7 +475,7 @@ words), follow the 10-act arc: `1. Pattern Interrupt + Master Loop (0–5%)` ->
 
 ### Paid-Ad Policy Radar
 
-Check every `full`-mode ad hook, VSL lead and landing hero against Meta, Google
+Check every `aggressive`-mode ad hook, VSL lead and landing hero against Meta, Google
 and TikTok policies before launch:
 
 | Risk category | Rejected pattern (avoid) | High-converting compliant rewrite |
@@ -484,6 +486,60 @@ and TikTok policies before launch:
 | **Fake urgency / clickbait / engagement bait** | Resetting timers, *"only 2 spots left!"* (fake), *"comment YES!"* spam | Real backend-enforced deadlines only; curiosity hooks that pay off genuinely. |
 | **Fake UGC / unlabeled realistic AI** | Paid actors or AI avatars impersonating real buyers | Transparent 2nd-person product demos or real consented customers; label realistic AI media. |
 | **Ad-to-page mismatch** | Ad promises *"Free"*, page hides card/recurring charge or legal/refund info | 1:1 promise match on Fold 1, upfront billing terms, real merchant identity and refund policy. |
+
+## Aggressive-mode escalations for direct-traffic funnels
+
+For `ad -> sales page -> checkout` funnels in `aggressive` mode only. Each move
+pushes intensity up to the three hard floors and stops there, because pressure
+built on real facts survives an ad review, a refund dispute and a buyer who
+checks.
+
+1. **Late-reveal native ad:** run the ad as content the placement normally
+   carries and hold brand, product name, logo and price until the CTA (the last
+   ~15–20% of runtime or the final card). Open on the buyer's scene or a
+   counter-intuitive claim, pay off one useful point, then pivot to the offer.
+   Only the pitch waits: the advertiser's page name or handle, the platform's
+   sponsored label and any partnership tag stay as the platform shows them,
+   and price, billing terms and recurring charges are never held back past the
+   landing page. Never borrow the identity of a news outlet, system UI or
+   unrelated customer.
+   Proof: compare with the previous creative on the same placement and spend
+   window; if CTR rises while landing-page conversion falls, move the brief's
+   audience or pain qualifier into the first 3 s.
+2. **Result-led hook:** open on the seller's own documented number (dated
+   gateway or dashboard capture, the period, what it took) instead of a soft
+   benefit. Phrase it as what the seller did, with period, effort and how
+   typical it is, never as what the buyer will earn; without the capture it
+   stays `[NEEDED: proof]`, and a staged or borrowed screenshot breaks Hard
+   Floor #1. In paid ads keep
+   it framed as a case ([Policy Radar](#paid-ad-policy-radar)); the full number
+   stack belongs on the page or VSL.
+3. **Saturation reversal:** when the buyer believes the market is crowded or it
+   is too late (a form of #6 "not now" and #7 "tried before"), attack the
+   belief directly with the seller's own trajectory (same method, two dated
+   captures from different periods, the later one larger) and name the real
+   constraint: skill at ads and offer. Without both captures argue only the
+   constraint and mark `[NEEDED: proof]`. Do not promise unlimited demand.
+4. **Created, enforced deadline:** an evergreen offer with no deadline gets a
+   real one built, never a simulated one: a batch price step, cohort close,
+   bonus removal date or fulfilment cap. Then stack the checkout: a countdown
+   to that fixed end (server time, same end for every visitor, survives reload),
+   the discount against a price actually charged before, a top banner repeating
+   offer and deadline, and a bonus-expiry line. Use it only when the change is
+   committed, stated in the offer terms and enforced server-side; when the
+   clock ends the price or bonus really changes. Otherwise omit the timer. A timer that restarts per visitor is Hard Floor #1.
+5. **Third-party (affiliate) offer:** with someone else's page the ad is the
+   only lever, so work Hook Rate and CTR first (3-Hook Kit, then new angles).
+   Call the offer validated only when the producer shares conversion and
+   refund rates and the commission leaves a positive `max_net_CPA`; otherwise
+   record `INVESTIGATE` before spending. Keep every claim
+   inside what the producer's page substantiates, follow the producer's ad
+   rules and disclose the affiliate relationship where law or platform
+   requires it.
+
+6. **Swap-test the promise:** the headline above the player and the VSL
+   opening carry one promise. If a competitor could say it unchanged, rewrite
+   it around the Unique Mechanism before touching the rest of the script.
 
 ## Ethical reverse engineering and Copy Vault
 

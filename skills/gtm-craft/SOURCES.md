@@ -214,3 +214,26 @@ coisa em 40 minutos"*, reviewed 2026-12-21) informed topic selection; no
 upstream text is bundled, literal triune "reptilian brain" framing was replaced
 by modern behavioral psychology, and fabricated scarcity, spy scrapers and
 unsubstantiated claims were explicitly rejected.
+
+## Direct-traffic funnel and `aggressive` register (0.3.0)
+
+Original CC BY 4.0 guidance added to [paid ads](references/paid-ads.md)
+(sales-video play-rate branch and per-method payment approval split in the
+sequential funnel diagnostic tree),
+[creative testing](references/creative-testing.md) (feed-native execution,
+disguised-ad and re-uploaded-creative anti-patterns) and
+[direct-response](references/direct-response.md) (aggressive-mode escalations:
+late-reveal native ad, result-led hook, saturation reversal, created and
+enforced deadline, third-party offers). The `full` persuasion register was
+renamed `aggressive`; `full` stays accepted as a legacy alias. Practitioner
+commentary from Matheus Borges (*"Esse SIMPLES Funil de Vendas me gerou
+milhões"*, <https://www.youtube.com/watch?v=fIbW4a1qDg8>, reviewed 2026-12-21)
+informed topic selection; no upstream text is bundled. Metric definitions,
+branch order, per-method split, `INVESTIGATE` guards and the limits on each
+escalation are this project's own additions. The source's income, demand and
+urgency tactics were adapted to their documented, enforceable form. Still
+excluded under the three hard floors: guaranteed-income promises, staged
+screenshots, per-visitor resetting timers and ads that impersonate a news
+outlet, system UI or unaffiliated customer. The claim that auctions charge
+more for re-uploaded creatives is recorded as an unverified practitioner
+heuristic.

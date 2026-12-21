@@ -6,7 +6,7 @@ validation order, building a transferable Copy & Pattern Vault, or writing
 creative briefs for B2B SaaS, B2C, low-ticket, infoproduct or e-commerce
 acquisition. Pair with [offer brief](offer-brief.md) for ICP/segment and
 verified proof, [copywriting](copywriting.md) for claim hygiene,
-[direct-response persuasion](direct-response.md) when operating in `full` mode
+[direct-response persuasion](direct-response.md) when operating in `aggressive` mode
 (and for its automated 4-Role Offer Review Squad on complete campaigns),
 [attention triggers](attention-triggers.md) for curiosity/hook angles,
 [positioning and distribution](positioning-distribution.md#ethical-ad-library-reverse-engineering)
@@ -165,7 +165,7 @@ day triggers algorithmic similarity penalties and burns finite B2B markets):
 - **Explicit 0–3s qualification (B2B vs. low-ticket / e-commerce):** on broad
   algorithmic feeds for **B2B paid media**, name the exact buyer role and
   operational context within the first 3 seconds so non-buyers scroll past
-  immediately. For **low-ticket, infoproduct or e-commerce (`full` mode)**,
+  immediately. For **low-ticket, infoproduct or e-commerce (`aggressive` mode)**,
   qualify in 0–3 s through an observable lived pain scene + visual *information
   gap* (respecting Meta/Google personal-attribute rules; see
   [direct-response persuasion](direct-response.md#paid-ad-policy-radar))
@@ -185,6 +185,16 @@ day triggers algorithmic similarity penalties and burns finite B2B markets):
   clips with an easy two-option question grounded in the topic to earn genuine
   comments from real buyers—never use fake/secondary accounts to plant
   astroturf comments.
+- **Feed-native execution with intact disclosure:** shoot and pace the ad like
+  the content its placement normally carries (direct to camera, handheld,
+  platform captions, useful point before the pitch) instead of a banner-style
+  commercial that viewers skip on sight. The platform's sponsored label and any
+  paid-partnership or affiliate disclosure stay visible; the format lowers
+  resistance, it never hides who is selling. Judge it on Hook/Hold **and**
+  post-click conversion: a native look that lifts CTR while landing-page
+  conversion falls is buying curiosity clicks, so fix the promise match first.
+  In `aggressive` mode brand and offer may wait until the CTA
+  ([late-reveal native ad](direct-response.md#aggressive-mode-escalations-for-direct-traffic-funnels)).
 - **Original vertical scripting:** write 9:16 short-form videos as native
   vertical scripts from the ground up; lazy crops or mechanical chops from
   long-form horizontal videos consistently underperform on early retention.
@@ -207,5 +217,14 @@ metadata to `mobile-craft`).
   secondary accounts violates platform policies and destroys buyer trust.
 - **Impersonated UGC testimonials:** hiring creators or synthetic avatars to
   pose as real paying customers when they are not.
+- **Disguised ads:** imitating a news or editorial page, system UI, a fake
+  player or notification, or an unaffiliated customer so the viewer cannot tell
+  it is an ad. Native style is allowed; concealed commercial intent is not.
+- **Re-uploading another advertiser's running creative:** it fails the
+  originality leak check, and practitioners also report worse auction cost for
+  the later, smaller-budget copy. No platform documents that cost effect, so
+  treat it as a hypothesis, not a measured rule. Study the ad through
+  [ethical reverse engineering](direct-response.md#ethical-reverse-engineering-and-copy-vault)
+  and fill the skeleton from your own brief.
 - **Automated cold DM spam:** mass unsolicited DMs risk account restrictions;
   use consent-first reply flows only (see [outbound](outbound.md#sell-socially-only-on-consent)).
