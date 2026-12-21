@@ -8,6 +8,26 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
 `content-ops-vX.Y.Z`.
 
+## video-craft 0.9.1, gtm-craft 0.3.1 and content-ops 0.5.1 — 2026-12-21
+
+Generated live-action product ads as a low-cost creative test tier.
+
+- **`video-craft` `ai-video.md`:** new *Generated live-action product ad in one
+  long clip* (one audience, one message, four planned moments; keyframes only
+  at meaningful moments; shooting-script prompt with an explicit single-shot
+  request; moment-by-moment plan-versus-result review; cost ledger per
+  delivered ad) and *Change one thing in an approved clip* (single-change edit
+  with a check of everything not requested). New defect row for unrequested
+  cuts. Pack-reference, depiction-not-customer and AI-label limits inline.
+- **`gtm-craft` `creative-testing.md`:** opt-in generated-video test tier in
+  the angle ladder, one ad per distinct angle, `cost per tested angle`
+  recorded, winners re-produced only after the usual promotion gate. Pattern
+  Card field `persuasion_mode` now reads `light | aggressive`.
+- **`content-ops` `carousels-and-visual-assets.md`, `loops-and-state.md`:**
+  `persuasion_mode` value and ledger template renamed to `aggressive`; a
+  stored `"full"` is read as `"aggressive"`.
+- **Evals & sources:** synthetic regression cases and attribution.
+
 ## `aggressive` register and direct-traffic funnel — 2026-12-21
 
 `gtm-craft` (`0.3.0`), `frontend-craft` (`1.7.0`), `video-craft` (`0.9.0`) and

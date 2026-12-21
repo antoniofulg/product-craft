@@ -4,7 +4,7 @@ description: Plan, edit and verify video assets, from social clips, YouTube and 
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.9.0"
+  version: "0.9.1"
 ---
 
 # Video Craft
@@ -72,7 +72,7 @@ existing workspace, brief or style guide before proposing a new one.
 | Transcribe, fix names, build or fix captions, design for sound off | [captions](references/captions.md) | A corrected transcript and caption files placed inside the safe band |
 | Clean dialogue, place music, set loudness or guard TTS pronunciation | [audio](references/audio.md), [pronunciation guard template](templates/pronunciation-guard.template.json) | A mix measured on the final track and attached to the picture, with pre-TTS token guards and post-mix audit |
 | Titles, overlays, UI zooms, end cards, a whole composition from HTML | [motion and HyperFrames](references/motion.md) | A handoff to HyperFrames with the storyboard, style and footage paths, previews first |
-| Opt-in generative AI video or image-to-video directing, brand-slots, continuity lock lines or deterministic Manim/MapLibre alternatives | [AI video directing](references/ai-video.md) | Consent- and budget-gated shot table with brand-slots, continuity locks, I2V QC gates or deterministic Manim/MapLibre renders |
+| Opt-in generative AI video or image-to-video directing, a generated live-action product ad from keyframes, a single-change edit of a generated clip, brand-slots, continuity lock lines or deterministic Manim/MapLibre alternatives | [AI video directing](references/ai-video.md) | Consent- and budget-gated shot table with brand-slots, continuity locks, I2V QC gates or deterministic Manim/MapLibre renders |
 | Music, third-party footage, AI labels, paid-partnership labels, consent, studying others' videos | [rights and disclosure](references/rights-and-disclosure.md) | A source, license and permission for every element, and the labels the post needs |
 | Audience, offer, trigger, objections or proof for a script, demo or prospecting clip | [offer brief](references/offer-brief.md), then [copywriting](references/copywriting.md) for claim wording | A sourced brief and a claim inventory with provenance labels |
 | Final check, local `review.html` sheet or pre-handoff QA before posting | [publish checklist](references/publish-checklist.md) | The checks run and not run, hardened `review.html` review sheet, multimodal judge & mandatory human ear-check warnings, files and draft text for the user |

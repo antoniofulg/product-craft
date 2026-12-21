@@ -205,3 +205,8 @@ Borges (*"Esse SIMPLES Funil de Vendas me gerou milhões"*,
 <https://www.youtube.com/watch?v=fIbW4a1qDg8>, reviewed 2026-12-21) informed
 topic selection; no upstream text is bundled, and the three hard floors are
 unchanged.
+
+## `persuasion_mode` value rename (0.5.1)
+
+The `persuasion_mode` telemetry value and learning-ledger template now read
+`aggressive`; a stored `full` is read as `aggressive`. No new source.

@@ -1,8 +1,8 @@
 # Opt-in generative AI video and image-to-video directing
 
 Read only when the user explicitly asks for generative AI video or
-image-to-video (I2V) beats—for example stylized motion ads, conceptual
-editorial cutaways or tactile B-roll that cannot be filmed or built cleanly in
+image-to-video (I2V) beats—for example stylized motion ads, a filmed-looking
+product ad, conceptual editorial cutaways or tactile B-roll that cannot be filmed or built cleanly in
 HTML/SVG. Real product interfaces belong to [product demos](demo.md);
 graphics-first compositions belong to [motion](motion.md); synthetic voice and
 music belong to [audio](audio.md#opt-in-synthetic-audio-only-when-requested).
@@ -33,7 +33,9 @@ Generative imagery and video are **strictly opt-in**, never a silent default.
 
 ## Animated poster, not filmmaking
 
-Treat short-form I2V as an **animated poster**, not live-action cinematography.
+Treat short-form I2V as an **animated poster**, not live-action cinematography
+(the opted-in exception is the
+[generated live-action product ad](#generated-live-action-product-ad-in-one-long-clip)).
 Still composition carries the concept; motion exists only to make already
 composed elements breathe, settle or reveal.
 
@@ -116,7 +118,75 @@ visual drift and runaway credit burn with three mechanical locks:
 | Extra limbs, warped hands or unnatural grip | Remove hand/touch verbs; describe object state change directly and simplify motion to one slow camera push |
 | Garbled on-screen text or distorted product label | Remove text from the generative prompt; generate a clean blank surface and composite real UI/label in post |
 | Background flicker or palette shift | Re-paste exact `FIXED:` block verbatim; lock camera verb to static or slow push; pin `first_frame` |
+| Unrequested cut or second take inside one generation | State "one continuous shot, no cuts" in the prompt and remove any wording that implies a scene change |
 | End-of-clip "realification" or geometry warp | Trim ahead of drift timestamp or split into two shorter anchored beats |
+
+## Generated live-action product ad in one long clip
+
+Use when the user opts in to a filmed-looking product ad made without a shoot
+and the chosen model can generate one long clip conditioned on several
+keyframes. Confirm the model's maximum clip length before planning. The
+animated-poster rules above still govern stylized work; this section governs
+the realistic case.
+
+1. **Plan as a shoot before opening the tool.** Write one audience, one
+   message and four visual moments in order: `problem scene -> product enters
+   -> product in use -> closing product shot`. Approve one still per moment. A
+   plan with two messages or a fifth moment becomes two ads. Set aspect ratio
+   and resolution for the final placement now.
+2. **Pin two stills first, describe the other two.** Pin `product enters` and
+   `closing product shot`, where the product must not move off-reference. The
+   problem and in-use moments go in the prompt text. Pin one of them only
+   after an attempt shows person or product drift at that moment.
+3. **Write the prompt as a shooting script.** In order: action, camera
+   movement, mood, lighting, pace, with one camera verb per moment (the
+   one-motion and `<= 4s` rules above apply to poster beats). A multi-take output is the default failure
+   of long generations, so when one shot is intended the prompt must say "one
+   continuous shot, no cuts".
+4. **Review plan against result at each of the four moments.** Pass only when
+   the person is the same person, the product matches the reference pack, the
+   scene is continuous and no unrequested cut appears. Visual polish alone
+   does not pass. Limit: 2 regenerations of the clip, then the fallbacks in
+   the 2-retry rule above.
+5. **Keep a cost ledger per delivered ad:**
+   `attempt | change made | quoted cost | defect seen | outcome`. Include
+   edits. Report `total cost / delivered ad` at handoff, and stop when the
+   next attempt would exceed the approved cap.
+
+Limits that do not move:
+
+- The product in frame is generated from a reference image of the pack that
+  actually ships, and label text is composited from the real artwork. If the
+  label cannot be tracked cleanly on the moving pack, keep it out of frame
+  and end on a real packshot.
+- Software or app products: any interface appears only as a real capture
+  composited in post ([demo](demo.md#truthfulness-rules)). Never generate
+  screens, metrics or results.
+- A generated person is a depiction, never a customer. No generated
+  testimonial, no generated before-and-after and no generated physical result
+  of using the product ([claims](rights-and-disclosure.md#claims-and-testimonials)).
+- The problem scene shows a situation, not a body flaw, and never addresses a
+  personal attribute of the viewer
+  ([Policy Radar](direct-response.md#paid-ad-policy-radar)).
+- Realistic generated footage carries the platform's AI label
+  ([AI labels](rights-and-disclosure.md#ai-labels)).
+
+### Change one thing in an approved clip
+
+When a reviewer wants one element changed (setting, wardrobe, time of day) and
+the model has a video-edit mode, edit the approved clip instead of
+regenerating the scene:
+
+- Name exactly one change per edit and quote its cost before running it.
+- Compare everything that was **not** requested (person, product, movement,
+  camera rhythm) side by side with the original at the four planned moments.
+  An edit can alter elements outside the request.
+- Any change in an unrequested element fails the edit. Retry once per
+  requested change with the unchanged elements named as locked, then keep the
+  original clip. Edit attempts go in the cost ledger and count against the
+  approved cap.
+- No edit mode: regenerate from the same approved stills and `FIXED:` block,
+  inside the regeneration limit above.
 
 ## I2V failure modes and QC gates
 
@@ -169,4 +239,7 @@ Check: the user explicitly opted in and approved the budget cap, beat 1 and all
 stills were approved before I2V calls, prompts avoid hand tokens and uncleared
 IP, the final 2 seconds of every clip passed drift inspection, captions clear
 any poster-label band, and required platform AI labels are queued for the post
-draft.
+draft. For a live-action product ad: the plan-versus-result review passed at
+all four moments, no unrequested cut remains, the product matches the pack
+reference, and the cost ledger is in the handoff. For an edit: the
+unchanged-element comparison passed.

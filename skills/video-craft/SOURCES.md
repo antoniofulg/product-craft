@@ -422,6 +422,20 @@ Borges (*"Esse SIMPLES Funil de Vendas me gerou milhões"*,
 topic selection; no upstream text is bundled, and the three hard floors are
 unchanged.
 
+## Generated live-action product ad (0.9.1)
+
+Original CC BY 4.0 guidance added to [AI video directing](references/ai-video.md):
+a four-moment plan, keyframe pinning, shooting-script prompts, plan-versus-result
+review, a cost ledger and single-change video edits with an unchanged-element
+check. Practitioner commentary from Matheus Borges (*"Como Crio Anúncios com IA (que
+convertem)"*, <https://www.youtube.com/watch?v=9nIJLHefNn0>, reviewed
+2026-12-21) informed topic selection; no upstream text is bundled. Guidance
+stays provider-neutral: the model and platform named in the source, its
+referral link, its clip-length claim as a minimum for ads and its income
+claims were not adopted. The two-still pinning default, split rule, retry limits, ledger format,
+edit fallback and the pack-reference, depiction, personal-attribute and
+AI-label limits are this project's own.
+
 ## Companion and distribution
 
 [Frontend Craft](https://github.com/antoniofulg/product-craft) owns the web

@@ -94,7 +94,7 @@ Every slide object carries:
 - `visual_slot` (screenshot path, diagram spec, crop focus and alt text)
 - `brand_tokens` reference (palette, type scale, spacing)
 - `qualifier` (required methodological, scope or legal footnotes that must never be dropped or shrunk below legible size)
-- Optional persuasion telemetry fields (recommended for funnel carousels and `T+24h/T+7d` learning): `persuasion_mode` (`"light"` | `"full"`, deck-level), `transition_hook` (inter-slide open loop) and `objection_addressed` (e.g., `"O6-timing"`, `"O7-past-alternatives"`, `"O4-trust"`)
+- Optional persuasion telemetry fields (recommended for funnel carousels and `T+24h/T+7d` learning): `persuasion_mode` (`"light"` | `"aggressive"`, deck-level; read a stored `"full"` as `"aggressive"`), `transition_hook` (inter-slide open loop) and `objection_addressed` (e.g., `"O6-timing"`, `"O7-past-alternatives"`, `"O4-trust"`)
 
 ### Step 2 — Deterministic rendering and hardened local review sheet
 

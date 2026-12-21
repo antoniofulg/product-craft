@@ -215,7 +215,7 @@ planning the next batch—and that hands proven structures into `gtm-craft`'s
 
 | Date | Creative / Hook (`H1/H2/H3`) | Pattern ID & Mode | T+24h / T+7d retention & saves | Downstream signal (replies / qualified clicks / settled sales) | Diagnosis | Rule / Vault action |
 | --- | --- | --- | --- | --- | --- | --- |
-| `YYYY-MM-DD` | `<slug + hook family>` | `<PV-YYYY-NNN \| NEW> · <light\|full>` | `<3s hold / completion / saves>` | `<substantive replies / qualified leads / net sales>` | `<0–3s hook drop / 3–9s pacing / CTA mismatch / winner>` | `<candidate -> promote to Copy Vault after >= 2 runs + verified tracking + human approval \| retire>` |
+| `YYYY-MM-DD` | `<slug + hook family>` | `<PV-YYYY-NNN \| NEW> · <light\|aggressive>` | `<3s hold / completion / saves>` | `<substantive replies / qualified leads / net sales>` | `<0–3s hook drop / 3–9s pacing / CTA mismatch / winner>` | `<candidate -> promote to Copy Vault after >= 2 runs + verified tracking + human approval \| retire>` |
 
 Rules and patterns logged here remain **candidates** until they clear the
 [session-end learning promotion gate](#session-end-learning-promotion-gate)

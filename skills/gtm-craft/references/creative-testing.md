@@ -35,6 +35,23 @@ Never burn paid media budget on an untested hook or unvalidated pain angle:
    retention checks (for example, strong 0–3s hook hold and qualified comments
    or profile visits) rather than boosting every asset blindly.
 
+**Opt-in generated-video test tier.** When the user has opted in to generative
+video and approved a budget cap, a generated ad may run as a paid test creative
+in step 3 before any filmed production. Its value is a lower cost per tested
+angle, not a finished commercial.
+
+- Generate one ad per **distinct angle**: a different pain, objection or buyer
+  segment that already passed step 1 or 2. Changing only the setting or the
+  wording is a near-duplicate and falls under the refused pattern below.
+- Read each one on the same Hook/Hold/CTR and post-click columns as any other
+  creative and record `cost per tested angle` beside the result. Stop the tier
+  when the next angle would exceed the cap.
+- Re-produce a winner at higher quality (filmed, or generated again with every
+  planned moment reviewed) only after it meets the `validated_winner` criteria
+  of the Copy & Pattern Vault below.
+- Hand production, continuity checks and AI labels to `video-craft`'s
+  `ai-video.md`; a generated person is never presented as a customer.
+
 Keep two reusable grounding folders outside ad-hoc drafts so creative quality
 compounds over time (zero customer PII, zero credentials, zero copied rival
 assets):
@@ -59,7 +76,7 @@ Each `Pattern Card` (`copy-vault/patterns/PV-YYYY-NNN.md`) separates the
 **reusable structure** from niche-specific expression:
 
 - **Metadata:** `pattern_id`, `status` (`hypothesis | testing | validated_winner
-  | cross_niche_proven | fatigued | retired`), `persuasion_mode` (`light | full`),
+  | cross_niche_proven | fatigued | retired`), `persuasion_mode` (`light | aggressive`),
   `surface`, `origin_model` (`saas_b2b | low_ticket_infoproduct |
   ecommerce_physical | consumer_app | service`), `awareness_level` (`1–5`),
   `original_asset`, `ledger_refs`, `approved_by_human`.

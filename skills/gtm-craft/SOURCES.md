@@ -237,3 +237,16 @@ screenshots, per-visitor resetting timers and ads that impersonate a news
 outlet, system UI or unaffiliated customer. The claim that auctions charge
 more for re-uploaded creatives is recorded as an unverified practitioner
 heuristic.
+
+## Generated-video test tier (0.3.1)
+
+Original CC BY 4.0 guidance added to
+[creative testing](references/creative-testing.md): an opt-in generated-video
+tier in the angle-testing ladder, read on the same columns as other creatives
+with `cost per tested angle` recorded. Practitioner commentary from Matheus Borges (*"Como Crio Anúncios com IA (que
+convertem)"*, <https://www.youtube.com/watch?v=9nIJLHefNn0>, reviewed
+2026-12-21) informed topic selection; no upstream text is bundled. Guidance
+stays provider-neutral: the model and platform named in the source, its
+referral link, its clip-length claim as a minimum for ads and its income
+claims were not adopted. The placement in the ladder, the distinct-angle test, the budget stop, the
+promotion gate and the customer-depiction limit are this project's own.
