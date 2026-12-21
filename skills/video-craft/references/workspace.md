@@ -131,8 +131,9 @@ npx @makemyclip/editor@0.7.7 doctor      # optional transcript editor; Node 24+,
 
 The optional transcript editor is proposed only for the job class in
 [editing](editing.md#optional-tool-a-transcript-indexed-editor), with its
-caveats stated: it downloads its own FFmpeg unless `MAKEMYCLIP_FFMPEG_PATH`
-points at the local build, and it needs whisper.cpp.
+caveats stated: it needs whisper.cpp and a model, and its package fetches its
+own FFmpeg at install unless `npm_config_ignore_scripts=true` is set and
+`MAKEMYCLIP_FFMPEG_PATH` points at the local build (checked on 0.7.7).
 
 Model files are the biggest download: `large-v3-turbo` is roughly 1.5 GB in
 ggml form (rule of thumb; check the model page). Say the size before fetching.

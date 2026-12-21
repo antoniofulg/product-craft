@@ -321,10 +321,16 @@ matching, stills and sub-frame pieces, tail frame grabs). The tool itself is
 named as an optional, pinned install for one job class. Verified here: the
 non-square-pixel fix, the odd-size behavior on this build (silent loss of a
 pixel, not a failure), the seam peak and sheet commands, and the 10 ms RMS
-log. Not verified: the 0.75 s lateness figure, the Resolve import behavior,
-the `drawtext` cases (this build has no `drawtext`), the FFmpeg 6 versus 7
-differences its notes describe, and the tool's commands, which were read and
-not run. Not incorporated: its preset zoom factors, 8 ms seam fade, caption
+log. In 0.7.1 the tool itself was run (0.7.7, pinned, install scripts disabled, on
+a synthetic clip): setup report, transcription, retake and silence removal,
+seam check, MP4, FCP7 XML and FCPXML export, 9:16 reframe and loudness all
+behaved as its documentation says; the text records the three surprises (text
+needs `drawtext`, the default canvas is 1920x1080, the transcript guard only
+refuses after a re-transcription). The 0.75 s lateness was not reproduced on
+clean synthetic speech, where a different error appeared (zero-length words
+after a pause), and the text now says so. Not verified: the Resolve and
+Premiere import behavior, the `drawtext` cases (this build has no `drawtext`)
+and the FFmpeg 6 versus 7 differences its notes describe. Not incorporated: its preset zoom factors, 8 ms seam fade, caption
 line-break scoring and 25% bottom safe area (this skill keeps its own checked
 figures), its platform duration table, the unpinned `npx -y` invocation and
 the system-temp default workspace.

@@ -179,9 +179,14 @@ to the result and restore a beat before a punchline or a number.
 Word timestamps are good enough to find a phrase and not good enough to place
 a cut at a sentence end. Whisper tends to give the pause after a sentence to
 the last word, so that word's `end` can run late, up to about 0.75 s in the
-measurements of the MakeMyClip editor (MIT; see SOURCES; their whisper.cpp
-build, not re-measured here). A cut placed on it removes the first syllable of
-the next sentence.
+measurements of the MakeMyClip editor (MIT; see SOURCES). A cut placed on it
+removes the first syllable of the next sentence. How wrong the times are
+depends on the recording and the model: on clean synthetic speech with
+whisper.cpp `base` (2026-12-21) the sentence-final ends matched the measured
+silence within 0.04 s, while the first three or four words after each pause
+collapsed to zero length at the pause's end and the period arrived as its own
+token carrying the tail. Either way the word times around a pause are the
+least reliable ones in the file, so measure the pause instead of trusting them.
 
 - **Place sentence-boundary edges in the real pause.** Measure RMS in 10 ms
   frames from about 0.9 s before the word boundary to 0.05 s after it and take
@@ -257,22 +262,46 @@ all of this first:
 - It is pre-1.0 (0.7.7 on 2026-12-21). Pin the version; never run a floating
   `npx -y`. Its default workspace is the system temp folder: set
   `MAKEMYCLIP_WORKSPACE` to the project's `work/` folder.
+- Its captions, titles and cards render with `drawtext`. The slim Homebrew
+  FFmpeg has no `drawtext`, and the tool then refuses any export that contains
+  text (`doctor` reports it up front). Cut with it and burn captions with the
+  libass path in [captions](captions.md), or point it at a build that lists
+  `drawtext`.
+- `timeline new` creates a 1920x1080 canvas whatever the source is: pass
+  `--width`/`--height` (or `reframe`) so a 720p or vertical source is not
+  silently rescaled.
 - Its upstream notes say it is not tuned for timelines over about 30 minutes
   or hundreds of clips, and its NLE export drops reframes, zooms, speed
   changes, color and split edits.
 
 ```bash
 export MAKEMYCLIP_WORKSPACE="$PWD/work/makemyclip" MAKEMYCLIP_FFMPEG_PATH="$(command -v ffmpeg)"
-npx @makemyclip/editor@0.7.7 doctor                                  # setup report
-npx @makemyclip/editor@0.7.7 timeline transcribe <clipId> --sentences
-npx @makemyclip/editor@0.7.7 timeline silence <clipId> --dry-run     # then without --dry-run
-npx @makemyclip/editor@0.7.7 timeline remove-retakes <clipId> --dry-run
-npx @makemyclip/editor@0.7.7 timeline cut-words <clipId> <from> <to> --transcript <transcriptId>
-npx @makemyclip/editor@0.7.7 timeline check --sheet work/seams.jpg   # flagged joins and frame pairs
+export MAKEMYCLIP_WHISPER_MODEL=<path/to/ggml-model.bin>
+export npm_config_ignore_scripts=true      # skips the bundled FFmpeg download; the local build is used
+clip() { npx @makemyclip/editor@0.7.7 "$@"; }
+clip doctor                                                # setup report; read the warnings
+clip timeline new --width <W> --height <H>
+clip timeline add-media work/<clip>_cfr.mp4                # a working copy, never raw/
+clip timeline transcribe --sentences                       # sentence list with word indices and the transcript id
+clip timeline remove-retakes <clipId> --dry-run            # then without --dry-run
+clip timeline silence <clipId> --dry-run                   # per clip; cuts create new clip ids (timeline show)
+clip timeline cut-words <clipId> <from> <to> --transcript <transcriptId>
+clip timeline check --sheet work/seams.jpg                 # peak on both sides of each cut, and frame pairs
+clip timeline reframe 9:16 --fit cover && clip timeline loudness -14
+clip timeline export work/rough.mp4                        # or <name>.xml (FCP7 XML) / <name>.fcpxml
+clip timeline undo                                         # every timeline edit is reversible
 ```
 
-Commands are from its skill text at commit `c1873ff` and were not run here:
-run `--help` first, since a pre-1.0 CLI moves. The approval gates of this
+This sequence was run here on 2026-12-21 (0.7.7, Node 26, FFmpeg 9.1, whisper.cpp
+`base`) on a synthetic talking clip with known pauses and one repeated
+sentence. It removed the earlier take and left "very, very" alone, kept about
+0.09 s after each phrase, exported a cut whose re-transcription had every
+sentence intact, wrote both XML formats, and measured -14.0 LUFS after the
+loudness step. Two things behaved differently from a first reading: `--transcript`
+refuses a cut only when the clip was transcribed again, so a word cut still
+applies after other cuts and the dry run is the real safeguard; and `undo`
+reverts whatever edit was last, so read `timeline log` before using it. Run
+`--help` first on any other version. The approval gates of this
 skill still apply on top: `raw/` stays read-only (ingest a working copy), a
 low-resolution preview before any final export, nothing published. Keep the
 FFmpeg path in this file for everything else: HDR or variable-frame-rate

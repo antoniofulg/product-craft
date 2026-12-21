@@ -8,6 +8,21 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
 `content-ops-vX.Y.Z`.
 
+## video-craft 0.7.1 — 2026-12-21
+
+- **Optional editor tested (`references/editing.md`, `references/workspace.md`):**
+  the MakeMyClip sequence was run end to end on a synthetic talking clip and
+  rewritten from what happened: install scripts disabled so the local FFmpeg
+  is used, explicit canvas size, per-clip silence removal, export formats.
+  Added three caveats found in the run: text and captions need `drawtext`,
+  the default canvas is 1920x1080, and the transcript guard refuses only after
+  a re-transcription.
+- **Word-time caveat corrected (`references/editing.md`):** the sentence-end
+  lateness was not reproduced on clean synthetic speech; a different error
+  appeared (zero-length words after a pause). The rule is unchanged: measure
+  the pause.
+- Record: [`evals/verification-video-craft-0.7.0.md`](evals/verification-video-craft-0.7.0.md#071-follow-up-the-optional-editor-run-for-real).
+
 ## video-craft 0.7.0 — 2026-12-21
 
 Transcript cuts, seam and frame checks, and FFmpeg traps, from a two-pass

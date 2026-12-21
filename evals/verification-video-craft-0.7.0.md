@@ -91,3 +91,41 @@ on synthetic clips only and are worded as starting points. The eight new cases
 in [scenarios](scenarios.md#video-craft-070-ui-sound-and-count-up-cases) and
 the three new trigger queries were not run with agents. No real recording was
 cut with the new rules, and the optional editor was not installed or run.
+
+## 0.7.1 follow-up: the optional editor, run for real
+
+Date: 2026-12-21. Setup: `@makemyclip/editor@0.7.7` through `npx` with
+`npm_config_ignore_scripts=true`, `MAKEMYCLIP_FFMPEG_PATH` set to Homebrew
+FFmpeg 9.1, Node 26.15.1, whisper.cpp from Homebrew with `ggml-base.bin`. With
+install scripts disabled the bundled `ffmpeg-static` folder held no binary and
+`doctor` reported the local FFmpeg in use.
+
+Fixture: a 23.7 s 1280x720 clip, speech from the macOS `say` voice with six
+pauses of 0.6 to 2.2 s (measured with `silencedetect`), one sentence said
+twice in a row and one "very, very".
+
+Observed:
+
+- `timeline transcribe` returned 51 words and one retake (words 5 to 13);
+  "very, very" was not listed.
+- `timeline remove-retakes` and per-clip `timeline silence` cut the take and
+  five pauses; kept regions ended about 0.09 s after the measured speech end.
+- `timeline check --sheet` listed five cuts with peaks between -32 and -74 dB,
+  none flagged, and wrote the frame-pair sheet.
+- `timeline export` wrote a 13.02 s MP4; re-transcribed with whisper.cpp, every
+  sentence was intact and the repeat was gone. Remaining pauses were 0.18 to
+  0.29 s. `.xml` produced `xmeml` and `.fcpxml` produced FCPXML.
+- `timeline reframe 9:16` then `timeline loudness -14` exported 1080x1920 at
+  -14.0 LUFS, -1.9 dBFS peak.
+- `timeline captions` added nine caption clips, and the export then refused
+  with a clear message because this FFmpeg has no `drawtext`.
+- `timeline cut-words ... --transcript <id>` applied after an earlier cut
+  without refusal; `timeline undo` reverted the latest edit.
+- Raw whisper.cpp times: sentence-final word ends within 0.04 s of the
+  measured silence start; the first words after each pause at zero length;
+  periods as separate tokens.
+
+Limits: one synthetic voice, one model size, one short clip. Real recordings
+with room noise, music or overlapping speech were not tried, and neither were
+the imports into Premiere, Resolve or Final Cut.
+
