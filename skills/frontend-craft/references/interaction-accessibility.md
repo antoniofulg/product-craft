@@ -138,6 +138,14 @@ order:
   reveals, dragging, click-on-preview hotspots and hover chips are shortcuts on
   top of visible, labelled controls—never the sole path to editing a property
   or performing essential operations.
+- **A control that covers content can explain itself, then make room.** A button
+  over a picture, video or map may open with icon, name and arrow and shrink to
+  the icon after about 3 seconds (one product's value, not a standard). One tap
+  opens the choices in either form. Use it only when all of this holds: the
+  accessible name stays complete in both forms; it never shrinks while pressed,
+  hovered, focused or open; its touch target stays full size and in place;
+  reduced motion swaps the forms instantly; and the name can also be learned
+  elsewhere, such as in the title of the choices it opens.
 - Preserve navigation expectations, link destinations, and back behavior.
   A button performs an action; a link navigates, using the stack's conventions.
   Changes to history or editable views also use [navigation resilience](#navigation-and-draft-resilience).

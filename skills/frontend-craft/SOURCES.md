@@ -1810,3 +1810,11 @@ Borges (*"Esse SIMPLES Funil de Vendas me gerou milhões"*,
 <https://www.youtube.com/watch?v=fIbW4a1qDg8>, reviewed 2026-12-21) informed
 topic selection; no upstream text is bundled, and the three hard floors are
 unchanged.
+
+## Built-screen review lessons (1.8.0)
+
+Independently authored guidance under CC BY 4.0, from an owner's corrections and
+checks of a built app: quiet actions inside a card, trade shorthand in
+instructions, a control over media that shrinks to its icon, and a fresh review
+of the built screen after its prototype. The 3-second value is one product's
+choice, not a standard.

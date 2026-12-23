@@ -329,6 +329,8 @@ positives. Track three composition checks—**Seen before** (template convergenc
 (visual concept surviving past the hero)—then compare with the brief. Recapture
 blank, partial, unhydrated or failed-asset views first. Name one effective
 choice to preserve during substantial repair so fixes do not dilute what works.
+A prototype's score never closes the built screen: review it again and withhold
+the earlier scores.
 This checks composition, not interaction or
 [fidelity to a binding design](build-verification.md#compare-a-render-with-a-binding-design).
 
@@ -496,6 +498,7 @@ the actual consequence in the affected state. For example:
 | Hover enlarges a tile or reveals its best state | Does it cover a neighbor, hide a necessary control from touch/keyboard, or ignore reduced motion? Keep useful content reachable; the right visual feedback depends on the context. |
 | `transition: all` on interactive or layout elements | Animates unintended layout or paint properties; list the specific animated properties and follow [motion](motion.md). |
 | Accents, edge stripes, badges, translucency or colored values everywhere | Can readers still distinguish real status, emphasis and layer? Keep an established cue that carries meaning; repair a measured contrast or compositing problem, not a style in isolation. |
+| Pills or borders on small actions in a card (help, last value, options), or a colored border on the open item | They compete with the main button. Use the quiet variant and a lighter surface; see [action rank](components.md#rank-the-actions-inside-a-card). |
 | Emphasis token used for hover fills, borders or chrome | Dilutes real emphasis into noise; verify the token's role and use the neutral hover/border role from [shared owners](shared-ui-patterns.md#ownership-contract). |
 | Monospace font used for currency or ordinary numbers | Clashes with the type system and reads like a terminal unless code/ID alignment is intended; use tabular figures (`tabular-nums`) in the body font and reserve monospace for IDs and code. |
 | Four or more opacity tiers of one color in a block | Hierarchy by ad-hoc alpha steps is untokenized color that drifts across themes; replace with two or three explicit semantic text/surface tokens. |

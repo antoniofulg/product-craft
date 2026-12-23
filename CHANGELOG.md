@@ -8,6 +8,35 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
 `content-ops-vX.Y.Z`.
 
+## frontend-craft 1.8.0 and mobile-craft 0.5.0 — 2026-12-23
+
+Lessons from an owner's review of app screens, first as prototypes and then built.
+
+- **Quiet actions inside a card (both skills):** small actions use the quiet
+  variant, a bordered or filled secondary button is only for a real alternative
+  or a control over media, and the open item is marked by a lighter surface.
+  `frontend-craft`: `components.md`, with rows in `build-verification.md` and
+  `review.md`. `mobile-craft`: `interaction-and-gestures.md`.
+- **Trade shorthand in instructions (both skills):** the instruction is a plain
+  sentence unless this reader would say the term; reconciled with the rule that
+  keeps terms buyers do use. `ui-copy-and-localization.md` and
+  `interaction-and-gestures.md`.
+- **A control that explains itself, then makes room (both skills):** conditions
+  for a button over media that shrinks to its icon.
+- **Built screens are reviewed again (both skills):** a prototype score never
+  closes a screen; the reviewer did not design it and does not see earlier scores.
+- **`mobile-craft`:** guard for a button that changes meaning in place; a refusal
+  the app does not understand never erases a queued item; the end of a timer
+  reaches someone who is not looking; QA rows for touch right after a layer
+  closes and for events out of sight.
+- **Evals:** seven synthetic regression cases in `evals/scenarios.md`. One
+  exploratory before/after pair per skill (Opus 5.6, `max` effort, source-only
+  review of synthetic screens). Both versions already kept refused queue items,
+  quieted small card actions and flagged the double tap. Only the new version
+  kept shorthand out of the instruction, asked for a fresh reviewer without the
+  prototype's score and, on mobile, dropped the colored border and tested touch
+  right after a layer closes. One pair does not establish reliability.
+
 ## video-craft 0.9.1, gtm-craft 0.3.1 and content-ops 0.5.1 — 2026-12-21
 
 Generated live-action product ads as a low-cost creative test tier.

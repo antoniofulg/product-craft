@@ -18,6 +18,14 @@ before authentication finishes hydrating.
   idempotency key, persist pending drafts locally, reconcile cleanly on
   reconnect, and surface explicit pending/failed/retry states rather than
   silently dropping writes.
+- **A refusal the app does not understand never erases what the person did.**
+  Dropping a queued item on any `4xx` can lose a whole session of work.
+  - On an unknown refusal or a validation error, keep the item, show it as not
+    synced and retry with a growing wait, and again after an app update. This
+    also covers a new app that meets an older server.
+  - Let the other items pass; hold back only those that depend on the refused one.
+  - Erase only when the server states, in a response the app recognizes, that
+    this item can never be accepted. Then tell the person what was not saved.
 - **No half-destructive mode switches:** toggling between options or sources in a
   mobile editor retains the inactive branch's draft in memory/storage so
   switching back restores input; undo after save reverts only that save without
@@ -49,8 +57,14 @@ a shift, a trip, a recording):
   again at once. Start it after the last item of the group.
 - **Derive time from timestamps.** Store start and event timestamps and compute
   elapsed time from the clock, so backgrounding, process death or a locked
-  screen cannot stop or corrupt a timer. Schedule a local notification for a
-  timer that ends in the background.
+  screen cannot stop or corrupt a timer.
+- **Signal the end to someone who is not looking.** With the app open, vibrate
+  and, where it fits, play a [sound](ui-sound.md) beside the visible state. With
+  the phone locked or the app in the background, a scheduled local notification
+  carries the signal; do not count on the app's own haptics there. Without
+  notification permission, say that nothing will signal the end while the phone is
+  locked. Decide whether the screen stays on while the timer is in use, and release
+  it when the timer ends.
 - **Reconcile a session left open.** On return, detect a session with no recent
   activity. Close it at the timestamp of the last real event, or at the end
   time a system source reports (HealthKit, Health Connect), with consent. Never
@@ -107,6 +121,8 @@ When the product also ships a web app managed with `frontend-craft`:
   [platform idioms](platform-idioms.md).
 
 Check: leave a session open, kill the app and return hours later; the saved
-duration ends at the last real event. Test one critical form with airplane mode toggled mid-submit, test
+duration ends at the last real event. Let a timer end with the phone locked and
+face down. Make the server refuse one queued item with an unknown `4xx`; the item
+survives and the others sync. Test one critical form with airplane mode toggled mid-submit, test
 Android process death (`adb shell am kill` while backgrounded), test a cold-start
 deep link while signed out, and verify zero secrets sit in plain storage.

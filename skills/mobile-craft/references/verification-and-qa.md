@@ -22,6 +22,13 @@ Match verification depth to risk without adding ceremony to one-line edits:
   visual composition only, never keyboard, gesture, accessibility or lifecycle
   readiness.
 
+**A prototype score never closes a screen.** Repeat the critique on the built app,
+with a reviewer who did not design it and has not seen the earlier scores.
+Different reviewers score differently, so compare the findings and ignore small
+gaps between totals. Check time-based events (a timer that ends, a reminder)
+with the phone locked and out of sight: a prototype cannot show that nothing
+signals them.
+
 ## Instrument testability from Screen #1
 
 Before building a second screen, standardize two low-cost habits that cut QA
@@ -95,6 +102,13 @@ to remove manual visual guesswork and assemble one clean review artifact:
 | **Android nav bars** | Gesture nav + 3-button nav (at least once per shell/footer change) | Sticky bottom CTAs or FABs hidden behind 3-button bar |
 | **IME keyboard** | Open keyboard on every form screen | Input or submit CTA obscured; numeric pad missing dismiss path |
 | **Lifecycle** | Background + `adb shell am kill` (Android) / airplane mode toggle | Lost drafts, null-state crashes on process death, broken offline fallback |
+| **Touch after a layer closes** | On a scrolled page, close each kind of layer (sheet, dialog, menu, full screen), touch the page at once several times, then touch something else | Taps that die after the layer closes, for a moment or until the screen reloads |
+| **Out of sight** | Let each timer or reminder end with the phone locked, and with the app open but unwatched | An end that nothing signals |
+
+The touch check comes from a real failure: in one framework's iOS engine, a first
+touch within about 1 second of closing a sheet over a scrolled page stopped every
+later touch. The cause is not confirmed, so test each kind of layer. If the
+automation tool cannot tap within that second, report the check as `not checked`.
 
 ## Explicit simulator versus physical-device boundary
 

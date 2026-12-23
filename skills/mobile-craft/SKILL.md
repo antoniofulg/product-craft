@@ -4,7 +4,7 @@ description: Design, build and audit native iOS and Android apps, including Reac
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Mobile Craft
@@ -28,11 +28,11 @@ as permissions, deep links or build settings.
 | Request | Read | Deliver |
 | --- | --- | --- |
 | Design or audit iOS vs Android visual idioms, navigation stacks, sheets, floating translucent bars, safe areas, edge-to-edge insets, haptics, system pickers or WebView boundaries | [platform idioms](references/platform-idioms.md) | Platform-faithful iOS and Android decisions separating what diverges by OS from what stays brand-consistent |
-| Build or fix touch targets, thumb reach, tap counts of repeated flows, swipe or long-press row actions, gestures, swipe-back vs carousel conflicts, IME/keyboard avoidance, touch feedback, interface sounds or 60/120Hz springs | [interaction and gestures](references/interaction-and-gestures.md), [UI sound](references/ui-sound.md) | Responsive, interruptible touch interactions with unobstructed inputs and safe gesture arbitration |
+| Build or fix touch targets, thumb reach, tap counts of repeated flows, action weight and instruction wording in cards, buttons that change meaning in place, swipe or long-press row actions, gestures, swipe-back vs carousel conflicts, IME/keyboard avoidance, touch feedback, interface sounds or 60/120Hz springs | [interaction and gestures](references/interaction-and-gestures.md), [UI sound](references/ui-sound.md) | Responsive, interruptible touch interactions with unobstructed inputs and safe gesture arbitration |
 | Audit or implement VoiceOver, TalkBack, Dynamic Type (up to AX5), Android `fontScale` (up to 200%), Reduce Motion, high contrast or RTL | [accessibility and typography](references/accessibility-and-typography.md) | Accessible semantics, scaling-safe layouts that reflow without clipping, and verified contrast/motion alternatives |
-| Design offline resilience, timers and open-session reconciliation, mutation queues, OS process-death restoration, interruption recovery, runtime permissions, deep links, Keychain/Keystore or web-to-mobile token parity | [architecture and resilience](references/architecture-and-resilience.md) | Resilient state and lifecycle contracts that survive backgrounding, process kills, poor networks and cold-start deep links |
+| Design offline resilience, timers and open-session reconciliation, mutation queues and refused items, OS process-death restoration, interruption recovery, runtime permissions, deep links, Keychain/Keystore or web-to-mobile token parity | [architecture and resilience](references/architecture-and-resilience.md) | Resilient state and lifecycle contracts that survive backgrounding, process kills, poor networks and cold-start deep links |
 | Diagnose dropped frames, janky lists, slow cold start, ANRs, memory/thermal issues, OEM battery limits or low-end Android performance | [performance and device tiers](references/performance-and-device-tiers.md) | Release-mode measured causes, virtualized list and memory fixes, and explicit low-end device-tier boundaries |
-| Run clean simulator/emulator QA, capture light/dark/large-text matrices, audit accessibility-tree geometry or write Maestro/XCUITest/Compose UI checks | [verification and QA](references/verification-and-qa.md), using [`mobile_device_qa.py`](scripts/mobile_device_qa.py) | Fresh captures, deterministic hierarchy audit findings, single-page `review.html` matrix and explicit `not checked` real-device limits |
+| Run clean simulator/emulator QA, capture light/dark/large-text matrices, audit accessibility-tree geometry, check touch after a sheet closes, re-review a built screen after its prototype or write Maestro/XCUITest/Compose UI checks | [verification and QA](references/verification-and-qa.md), using [`mobile_device_qa.py`](scripts/mobile_device_qa.py) | Fresh captures, deterministic hierarchy audit findings, single-page `review.html` matrix and explicit `not checked` real-device limits |
 | Prepare an App Store or Google Play submission, audit store rejection risks or check privacy/permission/billing/OTA rules | [store release readiness](references/store-release-readiness.md), using [`mobile_preflight.py`](scripts/mobile_preflight.py) | App-type-scoped dual-store preflight report separating deterministic failures, manual review items and unverified console settings |
 
 Use the sections needed for the affected behavior. A keyboard-avoidance fix uses [interaction and gestures](references/interaction-and-gestures.md)

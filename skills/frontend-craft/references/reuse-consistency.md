@@ -333,6 +333,13 @@ translate its declared states, actions and domain assumptions into a
 [backend handoff](backend-handoff.md) rather than letting fixture shapes dictate
 backend schemas.
 
+**A prototype score never closes a screen.** Repeat the critique on the built
+screen, with a reviewer who did not design it and has not seen the earlier
+scores. Different reviewers score differently, so compare the findings and
+ignore small gaps between totals. Look first for what a prototype cannot show:
+real data and latency, the software keyboard, and events that happen while the
+person looks elsewhere, such as a timer that ends in a background tab.
+
 Check: declared prototype states are reachable with isolated fixtures, the
 component prototype uses the real views, and production does not import or
 include it. Inspect each declared state in preview and name any missing proof.

@@ -22,6 +22,12 @@ that compete with app gestures.
 - **Prevent double-submission on taps:** disable or guard mutating primary
   actions while in flight, show pending state inside the button without resizing
   its width, and keep the screen responsive for cancel/back where safe.
+- **Guard a button that changes meaning in place.** When "Finish set" becomes
+  "Skip rest" under the same finger, a double tap also triggers the second
+  action. Ignore touches on that button for a short time after its meaning
+  changes, counted from the change and not from an animation; the rest of the
+  screen stays live. One team uses about 700 ms; that is its choice, not a
+  platform standard. The second action does not wear the main color.
 
 ## Tap budget for repeated flows
 
@@ -40,6 +46,25 @@ that compete with app gestures.
 - **Emphasize what the next action needs.** Give real visual weight to the
   values that decide the immediate action and keep history and secondary
   metadata quiet.
+
+## Quiet cards and plain instructions
+
+- **Small actions in a card stay quiet.** Help, use the last value and options
+  are text or icon buttons with no fill or border at rest, with the full touch
+  target and pressed feedback kept. A bordered or filled secondary button is
+  only for the real alternative beside the main action, or for a control over a
+  picture. Mark the open item with a lighter surface, not a colored border.
+  Pills and borders that compete with the main button are a defect.
+- **An instruction uses words this person would say.** Write the plain sentence
+  ("Stop when you could still do 2 more") and keep the trade's acronym or
+  notation ("RIR 2") in the explanation opened from it. Years of practice do not
+  prove that someone knows the notation. Keep a term that users do say.
+- **A control over media can explain itself, then make room.** It may open with
+  icon, name and arrow and shrink to the icon after about 3 seconds (one
+  product's value); one tap opens the choices in either form. Keep the
+  accessible label complete and the target full size and in place, never shrink
+  it while it is pressed, open or has screen-reader or keyboard focus, swap
+  instantly under Reduce Motion, and let people learn the name elsewhere too.
 
 ## Accelerator gestures on frequent rows
 
@@ -150,7 +175,8 @@ Sound follows the same discipline as haptics, with stricter defaults:
 Cue design, frequency rules and the platform references are in
 [UI sound](ui-sound.md).
 
-Check: count the taps of each repeated happy path. Complete a row by swipe, by
+Check: count the taps of each repeated happy path. Double-tap every button that
+changes meaning; the second action does not run. Complete a row by swipe, by
 its visible button and by screen reader; start a swipe diagonally, from the
 screen edge and release it early; none commits by accident. Exercise every form
 with the software keyboard open on both iOS and

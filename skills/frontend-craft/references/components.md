@@ -82,6 +82,25 @@ Check: for each choice, name the real object's cardinality, quotas and
 dependencies, and confirm the control, draft preservation, active-branch
 validation and server rules agree.
 
+## Rank the actions inside a card
+
+Only the main action of a card looks like a button. Pills and borders around the
+small actions compete with it, and people sort them again on every visit.
+
+- **Small actions stay quiet.** Help, reuse the last value, edit and options use
+  the project's quiet variant (`ghost`, text or icon button): no fill or border
+  at rest, with hover, pressed and focus states and the full touch target kept.
+- **A bordered or filled secondary button is for a real alternative** that people
+  weigh against the main action ("Save draft" beside "Publish"), or for a control
+  over a picture or video, where it needs its own surface to stay readable.
+- **Mark the open item with a lighter surface**, the theme's next surface step,
+  not with a colored border. Expose the state in semantics too
+  (`aria-expanded`, `aria-current`).
+
+Check: at rest, count the action buttons with a fill or border in each card,
+leaving out fields and controls over media. More than the main action and one
+real alternative is a defect, unless an adopted design contract says otherwise.
+
 ## Summaries and live previews
 
 A preview or overview beside a form shows the whole entity being built: grouped

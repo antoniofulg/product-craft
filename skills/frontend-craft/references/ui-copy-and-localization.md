@@ -35,6 +35,14 @@ same thing, means the page is explaining itself.
   `persona`, `scope`, `slug`, `heartbeat`) out of user-facing strings unless the
   audience uses those terms, and keep standard actions clear (`Save`, `Cancel`,
   `Delete`, `Continue`) instead of themed costume synonyms.
+- **Trade shorthand in an instruction:** an acronym or notation can be correct
+  in the domain and still stop the reader. Ask: would this reader say the word?
+  If not, the instruction is a plain sentence that says what to do, and the
+  term appears only in the explanation opened from it. `2/10 net 30` becomes
+  "Pay within 30 days. Pay within 10 and get 2% off." Years of experience with
+  the activity do not prove that someone knows its notation; look for the word
+  in what users write or say. When they do use it, keep it: replacing a
+  [term buyers actually use](copywriting.md#voice-and-naturalness) loses precision.
 - **Actions, retries and standalone outputs:** read each button or menu label
   alone so it names the action and object truthfully (`"Send"` must actually
   send, not open a draft); keep price, count and pitch outside the button label

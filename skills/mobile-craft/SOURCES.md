@@ -92,3 +92,12 @@ short interface cues specifically.
 Not incorporated: the Python synthesis toolkit (numpy, scipy, pedalboard,
 pyloudnorm), the spectrogram and audition scripts, anti-aliasing and limiter
 notes, and the music and harmony references.
+
+## Built-screen review lessons (0.5.0)
+
+Independently authored guidance under CC BY 4.0, from an owner's corrections and
+checks of a built app: quiet cards and plain instructions, the guard for a button
+that changes meaning, queued items the server refuses, the end of a timer for
+someone who is not looking, a fresh review of the built app, and touch right
+after a layer closes. The 3-second, 700 ms and 1-second values are one team's
+choices or observations, not standards.
