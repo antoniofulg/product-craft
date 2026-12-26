@@ -11,6 +11,43 @@ upstream product-strategy and AI-era-differentiation modules; the linked source
 record owns attribution. Product claims and projected gains remain hypotheses
 until supported by evidence from this product.
 
+## Surface a missed product decision
+
+Look for a consequential assumption the user has not already addressed.
+Start with the requested decision and its evidence. If the gap is already
+covered by the answer or validation plan, don't repeat it. Otherwise choose
+the least disruptive action that resolves it:
+
+- **Investigate** facts within the request first. Check available docs, usage,
+  support or win/loss evidence rather than asking the founder to look it up.
+  For an in-scope comparison, check permitted public sources and cite dates,
+  tiers and limits. Follow [research boundaries](strategic-discovery.md#research-in-parallel-when-it-changes-the-decision)
+  for privacy, isolated read-only parallel work and fallback. Never expose
+  private terms in searches. If blocked, say what remains unverified.
+- **Ask** when the answer depends on a private constraint, goal or tradeoff
+  only the user can supply. Explain what would change. Fold it into any
+  existing intake, never start another. When intake is closed or the user
+  doesn't know, give a conditional decision and an evidence-gathering step.
+- **Suggest** an adjacent investigation only if it could change a real choice.
+  Close with one short observation connecting the signal, the check and the
+  action its result would change. Offer parallel research only for genuinely
+  independent questions. Wait for scope approval before expanding the work.
+  Don't repeat a declined suggestion unless the user reopens it.
+
+| Conversation | Decision worth surfacing when unresolved |
+| --- | --- |
+| New SaaS idea | Which existing workaround costs buyers enough to switch? Check one recent occurrence before proposing a build. |
+| Feature or repeated requests | Split requests by paying, retained, lost and prospective users. Would this remove the actual blocker, justify a separate paid offer or merely add complexity? |
+| Price increase | Compare perceived value and equivalent packages, including billing unit. What evidence would favor repackaging over a higher price? |
+| Ready to launch | Which group needs the advantage repeatedly, and where can the founder reach them with permission? |
+| Adding AI | If a platform supplied the same feature tomorrow, which part of the buyer's task would still improve here? |
+| Landing page with an open offer | Can buyers identify the alternative, reason to switch and proof before choosing a headline? Leave approved layout-only work alone. |
+
+Example: “Free users requested batch export, but paying teams report slow
+review. Trace one paid team's last review before prioritizing export. If the
+delay happens before files leave the tool, fix review first.” This is a
+testable distinction, not a claim that free users never become buyers.
+
 ## Match the intervention to the product's stage
 
 Establish which uncertainty the requested work should resolve. Before traction,

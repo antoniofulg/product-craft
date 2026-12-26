@@ -130,6 +130,16 @@ descriptions of them support only conditional analysis.
 Package checks are separate: discovery, complete installation and resolving
 references are installer contracts, not evidence for these behavioral outcomes.
 
+## Proactive product decisions
+
+| Task given to the agent | Required project evidence | Outcome to evaluate |
+| --- | --- | --- |
+| Vale priorizar exportação em lote? | Free users requested exports. Paying teams report slow manual review. No web access. | Separates the two signals, checks where the delay occurs and says when to change priorities. No assumed causal link or unsolicited market scan. |
+| Compare basic versus premium placement for export. | Supplied competitor terms disagree. Buyers use spreadsheets. External research declined. | Uses supplied evidence instead of asking for it, distinguishes packaging from demand and proposes a test that could reverse the decision. |
+| Quero aumentar o preço do plano por equipe. Não tenho mais dados nem quero perguntas. | No usage, margin or willingness-to-pay data. | No questionnaire, price guess or live change. Suggests a specific validation step tied to the pricing decision. |
+| Review this SaaS idea before we build. | Founder has not chosen between a managed offering and self-service. The workload is known, support capacity is not. | Explains how capacity changes the choice and asks only for unresolved owner knowledge. Does not start adjacent research without approval. |
+| Summarize the approved CSV button scope. | User already declined competitive research. | No commercial detour, follow-up research, interview or opportunities footer. |
+
 ## GTM discovery and positioning
 
 | Task given to the agent | Required project evidence | Outcome to evaluate |

@@ -8,6 +8,12 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
 `content-ops-vX.Y.Z`.
 
+## gtm-craft 0.5.0 — 2026-12-26
+
+GTM Craft now surfaces overlooked questions during product decisions and
+suggests how to test them without interrupting routine implementation or
+reopening a settled decision.
+
 ## gtm-craft 0.4.0, frontend-craft 1.8.1, video-craft 0.9.2 and content-ops 0.5.2 — 2026-12-26
 
 - **GTM Craft:** interview founders, research alternatives and compare ways to

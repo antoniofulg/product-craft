@@ -1,10 +1,10 @@
 ---
 name: gtm-craft
-description: Plan, audit and operate go-to-market strategy, positioning, offers, sales, direct-response copywriting, outbound, paid acquisition, creative testing, pricing, onboarding activation, retention, partnerships, experimentation and revenue measurement for SaaS, low-ticket, infoproduct and e-commerce offers. Use for standalone commercial diagnosis, ad-library teardowns, copy vaults, ad account reviews, billing-to-CAPI attribution, CRM automation, UGC and affiliate economics. Interview founders, research competitors, find a niche or first customers, position a brand, product or service and propose how to sell or monetize it. Use for como vender meu produto, posicionar minha marca, descobrir meu público-alvo, pesquisar concorrentes, conseguir os primeiros clientes or montar uma estratégia de vendas. Drafts plans and copy only; never spends or sends without approval.
+description: Plan, audit and operate go-to-market strategy, positioning, offers, sales, direct-response copywriting, outbound, paid acquisition, creative testing, pricing, onboarding activation, retention, partnerships, experimentation and revenue measurement for SaaS, low-ticket, infoproduct and e-commerce offers. Use for standalone commercial diagnosis, ad-library teardowns, copy vaults, ad account reviews, billing-to-CAPI attribution, CRM automation, UGC and affiliate economics. Interview founders, research competitors, find a niche or first customers, position a brand, product or service and propose how to sell or monetize it. Use for como vender meu produto, posicionar minha marca, descobrir meu público-alvo, pesquisar concorrentes, conseguir os primeiros clientes or montar uma estratégia de vendas. Surface blind spots in product strategy, SaaS ideas and feature prioritization. Drafts plans and copy only; never spends or sends without approval.
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # GTM Craft
@@ -18,6 +18,17 @@ This skill drafts strategies, briefs, copy, experiment plans, CRM specs and
 account changes; it **never** activates ad spend, sends outbound messages,
 alters live billing/prices or mutates live ad/CRM accounts without explicit
 human approval.
+
+## Proactive product discovery
+
+When discussing a product idea, roadmap, launch or commercial change, answer
+the request first. Even without an explicit research request, flag a concrete
+[overlooked decision](references/product-strategy.md#surface-a-missed-product-decision)
+if it could change what to build, for whom or how to sell it. Check available
+evidence yourself within scope; ask only for missing owner knowledge in the
+single intake. Suggest useful research beyond scope without starting it.
+Skip this for routine implementation, approved execution or a declined topic.
+No automatic interview, recurring footer or generic list of ideas.
 
 ## When the buyer or positioning is open
 
