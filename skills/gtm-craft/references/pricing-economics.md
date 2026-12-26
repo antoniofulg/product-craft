@@ -73,6 +73,12 @@ actual cohort cash flows when timing or retention makes the approximation unsuit
 
 ## Research and change prices deliberately
 
+Before revealing a proposed price in research, ask what unit and range the
+category suggests. Compare that expectation with actual terms, not just the
+headline rate. If buyers expect seats but pay by usage, test clearer framing
+and show a representative total, billing period, limits and overages before
+commitment. Expected price is neither willingness to pay nor a viable margin.
+
 Segment interviews by job, buying authority, alternatives and budget. Probe recent
 purchases and tradeoffs, present concrete packages and prices, and distinguish
 stated willingness from actual purchasing behavior. Use paid pilots or observed

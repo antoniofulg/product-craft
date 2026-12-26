@@ -70,6 +70,13 @@ A higher form completion rate alone does not establish either outcome.
 
 ## Diagnose before selecting a tactic
 
+Before prescribing more reach, ask a buyer to restate the offer and what it
+replaces. Wrong expectations suggest a framing test; correct understanding
+without a reason to switch calls for a comparison with the current method.
+If qualified buyers cannot be reached, test access. If they pay but cannot
+reproduce the promised result, inspect delivery before rewriting the pitch.
+Use [discovery](strategic-discovery.md) when the buyer or position is unknown.
+
 Trace audience/channel → promise/offer → buying decision → commitment → first
 value → repeated value → renewal/expansion. For assisted sales, include qualification,
 evaluation, proposal and procurement; for a page, inspect what its CTA produces.

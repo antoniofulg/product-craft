@@ -13,6 +13,11 @@ source record owns attribution.
 
 ## Establish audience and evidence of demand
 
+When the target or category is undecided, use [strategic positioning](strategic-positioning.md)
+to derive it from real alternatives and the value of shipped differences.
+An open market search can surface candidates; it cannot establish that a
+buyer considered them. Use the evidence rules below for specific claims.
+
 Recover the target buyer/user, triggering problem, cost of leaving it unsolved,
 current alternative, ability to pay, access channel and founder/team access to
 the audience. Distinguish a deliberately underserved segment from everyone who

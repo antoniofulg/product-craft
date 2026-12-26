@@ -106,12 +106,14 @@ specifics. Every slot comes from the claim inventory.
 | Outcome | "{outcome} without {pain}"; "{outcome} by {mechanism}"; "turn {input} into {outcome}"; "{outcome} in {timeframe}" | The outcome and any timeframe are supported and scoped |
 | Problem | "Never {unpleasant event} again"; a question that names the pain; "stop {pain}, start {gain}" | An absolute promise ("never") survives the stated limits |
 | Audience | "{product type} for {audience}"; "you don't need {skill or resource} to {outcome}" | The audience is who actually buys and can use it |
-| Differentiation | "the {category} that {differentiator}"; "the {opposite of the usual process} way to {outcome}" | The differentiator is verifiable and a competitor could not claim it unchanged |
+| Differentiation | "the {category} that {differentiator}"; "the {opposite of the usual process} way to {outcome}" | The full difference is verifiable against the alternatives this buyer considers |
 | Proof | "{number} {people} use {product} to {outcome}"; the key benefit stated plainly | The figure is real, current and cleared for use |
 
-Try the name swap on each candidate: if it stays equally true with a competitor's
-name, look for a more specific fact in the supplied evidence, or flag that the
-differentiator is missing rather than inventing one. When pairing a hero line
+Try swapping in the buyer's actual alternatives for this segment and occasion.
+A proven combination can differentiate even if individual parts are common.
+If the full promise stays equally true, find a more specific supported fact
+or flag the missing difference. Never claim exclusivity without proof.
+When pairing a hero line
 with an image or product view, add one verifiable fact the picture cannot show
 instead of narrating what is already visible; when a single verb governs two
 objects, verify it fits both naturally. State each option's audience fit or
@@ -189,6 +191,12 @@ who wrote the text; punctuation bans and fixed sentence or paragraph counts are
 not quality measures.
 
 ### Storytelling, category reframing and the 3 fatal errors
+
+Test a category label plus a concrete difference before relying on an analogy.
+Can the intended reader explain what they get, what it replaces and how they
+would pay? If the comparison implies nonexistent features, affiliation or the
+wrong billing unit, describe the workflow and real terms directly. Keep the
+same expectation through headline, demo, CTA and destination.
 
 Storytelling buys the attention time needed to move cold or skeptical buyers up
 the awareness ladder before presenting the price. Use concise 3–5 line real

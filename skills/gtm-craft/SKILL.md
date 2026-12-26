@@ -1,6 +1,6 @@
 ---
 name: gtm-craft
-description: Plan, audit and operate go-to-market strategy, positioning, offers, sales, direct-response copywriting, outbound, paid acquisition, creative testing, pricing, onboarding activation, retention, partnerships, experimentation and revenue measurement for SaaS, low-ticket, infoproduct and e-commerce offers. Use for standalone commercial diagnosis, ad-library teardowns, copy vaults, ad account reviews, billing-to-CAPI attribution, CRM automation, UGC and affiliate economics. Drafts plans and copy only; never spends or sends without approval.
+description: Plan, audit and operate go-to-market strategy, positioning, offers, sales, direct-response copywriting, outbound, paid acquisition, creative testing, pricing, onboarding activation, retention, partnerships, experimentation and revenue measurement for SaaS, low-ticket, infoproduct and e-commerce offers. Use for standalone commercial diagnosis, ad-library teardowns, copy vaults, ad account reviews, billing-to-CAPI attribution, CRM automation, UGC and affiliate economics. Interview founders, research competitors, find a niche or first customers, position a brand, product or service and propose how to sell or monetize it. Use for como vender meu produto, posicionar minha marca, descobrir meu público-alvo, pesquisar concorrentes, conseguir os primeiros clientes or montar uma estratégia de vendas. Drafts plans and copy only; never spends or sends without approval.
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
@@ -19,6 +19,30 @@ account changes; it **never** activates ad spend, sends outbound messages,
 alters live billing/prices or mutates live ad/CRM accounts without explicit
 human approval.
 
+## When the buyer or positioning is open
+
+For “how do I sell this?”, founder interviews, niche selection and brand or
+product positioning, start with [strategic discovery](references/strategic-discovery.md).
+Recover the product and evidence first. Research accessible alternatives using
+dated public sources when permitted. For independent research questions use
+read-only subagents only with verified clean contexts and scoped, redacted
+briefs; otherwise research directly. Keep private inputs out of searches.
+Never invent competitors, demand or proof.
+
+Ask only decision-changing gaps in the single intake below. Skip it when
+context suffices. An unknown answer closes that question, not the interview.
+“No more information” / “não sei mais nada” closes intake. Do not ask any
+more questions. Turn gaps into validation steps, never another questionnaire.
+Use [strategic positioning](references/strategic-positioning.md) to compare
+ways to sell. Even in a short open-ended sales answer, show the preferred
+path **and a distinct alternative**, why it waits and what test would change
+the decision. Never add unverified technology, features or results to a pitch.
+For category or billing confusion, test expected unit and range first, then
+show real terms, cycle, limits, overages and total or explicitly mark gaps.
+Return the [sales blueprint](templates/POSITIONING-BLUEPRINT.template.md) for a full plan;
+save only on request. This does not replace offer review or approval gates.
+Do not reopen approved strategy for a narrow execution or UI request.
+
 ## Single-Intake and Anti-Hallucination Contract
 
 Before recommending spend, pricing, targets or channel changes, recover the
@@ -26,14 +50,16 @@ project's commercial context from existing project guidelines (such as a filled
 [GTM guideline](templates/GTM-GUIDELINE.template.md)), product docs, briefs or
 live read-only data.
 
-- **Single numbered intake:** when essential commercial facts are missing, ask
+- **Single numbered intake:** only while intake is open, when essential commercial facts are missing, ask
   for them together in **one concise numbered list** (product, business model
   such as SaaS / low-ticket / infoproduct / e-commerce & stage, persuasion
   register `light` vs. `aggressive`, ICP/segment and anti-fit, Web/PWA vs Native
   Mobile, billing/currency/timezone, published prices, COGS/gateway fees &
   refund rates, observed funnel rates, shipped vs unshipped capabilities, spend
   caps and decision horizon), stating the safe fallback for each item the user
-  cannot supply yet. Advance only as far as supplied evidence allows.
+  cannot supply yet. These are possible inputs, not a mandatory questionnaire.
+  For discovery, derive candidate segments and anti-fit rather than demanding
+  them upfront. Advance only as far as supplied evidence allows.
 - **Persuasion register (`light` default vs. `aggressive` direct-response), automated
   review squad & 3 hard floors:** default to **`light` (consultative)** for B2B
   SaaS, technical tools, considered services and YMYL. Activate **`aggressive`
@@ -52,7 +78,8 @@ live read-only data.
   pricing, taxes/gateway fees, CAC, conversion rates, LTV, budgets, sample
   sizes, customer quotes, competitor prices or unshipped product claims. Mark
   any missing input `UNDEFINED` or `MISSING`, state how it limits the decision,
-  and ask the user before proceeding on a dependent calculation.
+  and ask the user before proceeding on a dependent calculation. If intake
+  is closed, leave that calculation blocked rather than asking again.
 - **Label every number's provenance:** distinguish `buyer-supplied` /
   `verified` live data from `named benchmark` (with source and date) and
   `seller-assumed` scenarios. Commercial recommendations remain hypotheses

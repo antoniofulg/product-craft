@@ -475,6 +475,15 @@ tasks retain their original scope without a mandatory commercial workshop.
 
 ## GTM Craft and commercial coverage
 
+Ask “Como vender meu produto?” or “Interview me to find a niche for this
+service.” GTM Craft [recovers context and researches alternatives](skills/gtm-craft/references/strategic-discovery.md)
+before asking one set of missing questions. Independent research can run in
+parallel when supported. You don't need to know the audience in advance.
+The [positioning method](skills/gtm-craft/references/strategic-positioning.md)
+compares ways to sell and recommends a first test. Ask for a complete
+[Product Positioning & Sales Blueprint](skills/gtm-craft/templates/POSITIONING-BLUEPRINT.template.md)
+in chat or ask to save it for future briefs. Approved work need not restart discovery.
+
 Standalone strategy, sales, paid acquisition, creative testing and GTM RevOps
 now install independently via [`gtm-craft`](skills/gtm-craft/SKILL.md). The
 [growth and sales guide](skills/gtm-craft/references/growth-sales.md) connects

@@ -45,6 +45,10 @@
   },
   "gtm-craft": {
     "should_trigger": [
+      "Como vender meu produto? Entreviste-me. O README confirma que o app gera variações de anúncios por planilha. Publicação automática está no roadmap. Não sei quem compraria.",
+      "Quem é meu público-alvo e como conseguir os primeiros clientes para meu serviço?",
+      "Como posicionar minha marca e me diferenciar dos concorrentes sem disputar preço?",
+      "I don't know how to monetize this prototype. Research the alternatives and propose a first sales strategy.",
       "Our self-serve signups stalled last quarter while enterprise deals keep slipping to no decision — help diagnose the commercial bottleneck and prioritize what to fix first.",
       "Build a tiered prospect list and personalized cold email and LinkedIn outreach sequence for Series B fintech VP Engineering buyers using recent hiring signals.",
       "Audit our Google and Meta paid acquisition accounts where platform conversions disagree with CRM refunds, and tell us what is verifiable before pausing campaigns.",
@@ -62,6 +66,7 @@
       "Promote our winning SaaS creative structure into a reusable Copy & Pattern Vault entry and adapt its structural skeleton to a new e-commerce product launch only after verifying CAPI tracking and settled net margin."
     ],
     "should_not_trigger": [
+      "Interview candidates for our sales engineering vacancy and summarize their résumés.",
       "Build the responsive React HTML/CSS layout for our direct-response sales page hero, value stack cards and accessible order-bump checkbox on mobile Safari.",
       "Fix the clipped German renewal label in the pricing page footer CSS and check focus rings across breakpoints.",
       "Consolidate four duplicated React modal and button primitives across our billing routes without breaking dark mode.",
@@ -277,6 +282,26 @@
       "should_not_route": [
         "Fix focus trapping inside our nested dropdown menu on keyboard Escape.",
         "Write a technical SEO checklist for our new marketing blog routes."
+      ]
+    },
+    "gtm-craft/strategic-discovery.md": {
+      "should_route": [
+        "Entreviste-me para descobrir um nicho e como vender meu produto.",
+        "Use our product docs and research competing services before asking what else you need for a sales plan."
+      ],
+      "should_not_route": [
+        "Use the approved positioning to shorten our existing CTA without changing the offer.",
+        "Reconcile checkout events with the billing ledger by currency."
+      ]
+    },
+    "gtm-craft/strategic-positioning.md": {
+      "should_route": [
+        "Como posicionar e vender esse produto? Agência local replica campanhas em planilha. Nosso app já gera lotes com layout bloqueado, não publica. Equipes renovaram; freelancers saíram por baixo volume. Fundador quer poucas contas, atende agências em um evento autorizado. Sem web, preço ou orçamento. Não sei mais nada.",
+        "Which audience values our new workflow most, and how should we position the brand and sell against DIY?"
+      ],
+      "should_not_route": [
+        "Compare our published pricing with this named competitor for a factual correction only.",
+        "Fix the clipped German renewal label in the pricing page footer CSS and check focus rings across breakpoints."
       ]
     },
     "gtm-craft/creative-testing.md": {

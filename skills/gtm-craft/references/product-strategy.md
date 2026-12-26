@@ -34,6 +34,11 @@ for the current audience.
 
 ## Decide whether a feature deserves its ongoing cost
 
+For a positioning bet, name the alternative, the buying criterion the change
+could shift, the tradeoff you accept and the smallest test that could disprove
+it. For example, try automating reconciliation for subscription teams rather
+than promising the lowest processing fee. Preserve mandatory requirements.
+
 For the features relevant to the decision, collect the intended user/task,
 reach among eligible users, appropriate use frequency, outcome evidence,
 sales contribution, dependencies and maintenance/support burden. Classify:
@@ -107,6 +112,13 @@ from task cadence and baseline; low repeat use may reflect poor fit, timing or
 experience. Distinguish correlation with retention from a causal improvement.
 
 ## Differentiate through useful experience and credible identity
+
+Run a substitution test: assume the platform ships the headline feature.
+Compare the whole task with a general model, in-house work and the native
+option. What still changes for the buyer or implementer? Show where expert
+judgment, deployment across clients, maintenance, trusted community input or
+authorized history improves a decision. Check data rights and compare results
+without that layer. A niche, a wrapper or a personal brand guarantees no moat.
 
 When competitors share similar technology, identify the specific workflow the
 product handles better: domain language, relevant defaults, integrations,

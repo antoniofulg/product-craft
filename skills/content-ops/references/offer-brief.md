@@ -15,6 +15,13 @@ threads, reviews) and mark every field as sourced, inferred or unknown. Show the
 draft and ask what is wrong or missing. Ask for a missing fact only when,
 without it, the work would need an invented offer, number or customer.
 
+Reuse the selected position from an existing strategy or sales blueprint.
+Fold it into the fields below: familiar category and meaningful difference,
+what the buyer would otherwise do, the task that changes, who values it and
+what proves it. Note where the alternative wins. Do not repeat a completed
+intake, promote a proposed position to approved or turn an untested angle
+into a claim. If there is no blueprint, work directly from available evidence.
+
 ## What to recover
 
 | Field | Answer in this form | Common mistake |

@@ -1,5 +1,10 @@
 # Sources and adaptation notes
 
+The shared offer brief and category checks draw on ideas from
+[Deborah Folloni, Ship or Die Brasil, 2026-12-22](https://shipordie.com.br/dashboard/mentorias?gravacao=dfolloni#gravacao-dfolloni).
+Original synthesis only; no course assets or redistribution rights included.
+Anecdotal outcomes and implied superiority are not evidence.
+
 Video Craft is authored by Antonio Fulgêncio, 2026. Its original guidance is
 licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); adapted
 material below carries separate source terms. The installed license notice is

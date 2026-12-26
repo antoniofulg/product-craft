@@ -148,6 +148,14 @@ a useful result, address the decisive uncertainty and agree on the next evaluati
 or buying step. Feature tours are appropriate only where those details are needed
 to evaluate the product.
 
+Translate each decisive difference into a demo moment, including an exception.
+For each actual stakeholder record **criterion → evidence → next commitment**:
+the user tries the workflow, the champion gets a forwardable explanation,
+finance checks total cost and the approver verifies the blocking requirement.
+For “we can do it ourselves with AI”, concede what works, compare setup,
+review, exception handling and ongoing maintenance on the same task. If the
+alternative wins at their volume, say so rather than selling unnecessary work.
+
 ### Diagnose the 10 universal objections and separate smoke screens
 
 Never rebut a buyer's first objection at face value or offer a blanket discount

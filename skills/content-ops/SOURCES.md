@@ -1,5 +1,10 @@
 # Sources and adaptation notes
 
+The shared offer brief and category checks draw on ideas from
+[Deborah Folloni, Ship or Die Brasil, 2026-12-22](https://shipordie.com.br/dashboard/mentorias?gravacao=dfolloni#gravacao-dfolloni).
+Original synthesis only; no course assets or redistribution rights included.
+Anecdotal outcomes and implied superiority are not evidence.
+
 Content Ops is authored by Antonio Fulgêncio, 2026. Its original guidance and
 zero-dependency ledger helper are licensed
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); adapted material

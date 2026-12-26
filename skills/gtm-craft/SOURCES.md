@@ -9,6 +9,16 @@ and third-party additions carry their preserved upstream terms below. Its
 installed license notice is [LICENSE](LICENSE). These notes travel with the
 skill.
 
+## Strategic discovery and positioning
+
+[Deborah Folloni, Ship or Die Brasil, 2026-12-22](https://shipordie.com.br/dashboard/mentorias?gravacao=dfolloni#gravacao-dfolloni),
+including the accompanying positioning presentation, informed the interview,
+positioning sequence, sales blueprint and related commercial checks. The talk
+credits April Dunford's *Obviously Awesome* and Bain & Company's elements of
+value. Original operational synthesis of ideas only; no rights to redistribute
+course materials, slides or transcripts are implied. Anecdotal sales figures,
+demographic shortcuts and guaranteed competitive advantages are not rules.
+
 ## Commercial guidance adapted from Revenue-Centric Design
 
 The commercial strategy, growth, product strategy, positioning/distribution,
