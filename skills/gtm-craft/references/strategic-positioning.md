@@ -7,6 +7,28 @@ Before launch, find a task people already attempt and a failure worth fixing.
 Adoption of the workaround proves neither demand for the proposed change nor
 willingness to pay. Mark each untested link as a hypothesis.
 
+## Study another company
+
+For a worked example, apply the same six decisions below to a named company
+without interviewing its founder. Use [competitor evidence discipline](positioning-distribution.md#competitor-page-intent-and-evidence-discipline):
+link dated public sources or identify supplied material and access limits.
+For each step separate what the company shows, what a buyer might value and
+what would confirm or contradict that reading. A vendor page alone cannot
+establish actual alternatives, exclusivity, motives, retention or sales.
+End with one decision worth testing in the user's context, one difference
+that might break the analogy and a low-cost test. Do not copy the company's
+assets or treat it as a direct rival merely because it is a useful example.
+
+### Example requests
+
+- **My product:** “Use April Dunford's positioning approach from *Obviously
+  Awesome* to analyze my product. What would buyers do instead, which differences
+  can we prove, who values them most and which category makes the value clear?
+  Show how to sell it and where an alternative wins.”
+- **Another company:** “Apply the same analysis to a payments provider I know.
+  What suggests it competes on workflow automation rather than fees? Look for
+  evidence against that interpretation. What could I test in my own market?”
+
 ## Six decisions before the pitch
 
 1. **Problem.** Describe the outcome and the cost, effort, uncertainty or

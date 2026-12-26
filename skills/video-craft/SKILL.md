@@ -4,7 +4,7 @@ description: Plan, edit and verify video assets, from social clips, YouTube and 
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.9.1"
+  version: "0.9.2"
 ---
 
 # Video Craft

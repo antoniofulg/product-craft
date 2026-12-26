@@ -4,7 +4,7 @@ description: Plan, audit and operate go-to-market strategy, positioning, offers,
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.3.1"
+  version: "0.4.0"
 ---
 
 # GTM Craft
@@ -42,6 +42,9 @@ show real terms, cycle, limits, overages and total or explicitly mark gaps.
 Return the [sales blueprint](templates/POSITIONING-BLUEPRINT.template.md) for a full plan;
 save only on request. This does not replace offer review or approval gates.
 Do not reopen approved strategy for a narrow execution or UI request.
+For a [positioning case study](references/strategic-positioning.md#study-another-company)
+of a named business, skip founder intake. Separate public facts from hypotheses
+about buyer choices, internal decisions and outcomes.
 
 ## Single-Intake and Anti-Hallucination Contract
 

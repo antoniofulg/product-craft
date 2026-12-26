@@ -8,6 +8,16 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
 `content-ops-vX.Y.Z`.
 
+## gtm-craft 0.4.0, frontend-craft 1.8.1, video-craft 0.9.2 and content-ops 0.5.2 — 2026-12-26
+
+- **GTM Craft:** interview founders, research alternatives and compare ways to
+  position and sell a product or service. A reusable sales blueprint connects
+  the buyer, evidence, sales angles and first validation test. Study a known
+  company's positioning separately without assuming why its customers buy.
+- **All four skills:** shared offer briefs and copy checks carry an approved
+  position into pages, scripts and content without restarting the interview.
+  Check what a category implies about features, affiliation and billing.
+
 ## frontend-craft 1.8.0 and mobile-craft 0.5.0 — 2026-12-23
 
 Lessons from an owner's review of app screens, first as prototypes and then built.

@@ -4,7 +4,7 @@ description: Run supervised or bounded autonomous editorial operations for socia
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.5.1"
+  version: "0.5.2"
 ---
 
 # Content Ops
