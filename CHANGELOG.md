@@ -8,6 +8,14 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
 `content-ops-vX.Y.Z`.
 
+## gtm-craft 0.6.0 — 2026-12-26
+
+- Roadmap reviews recommend one next priority, identify the smallest useful
+  delivery and distinguish work to revisit from work to reject.
+- Combined commercial and UX audits check promises against live behavior,
+  distinguish historical material from current exposure and group findings
+  only when they share a cause and a fix.
+
 ## gtm-craft 0.5.0 — 2026-12-26
 
 GTM Craft now surfaces overlooked questions during product decisions and

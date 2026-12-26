@@ -106,6 +106,32 @@ demand. Check fit, severity and revenue exposure before reshaping the roadmap.
 Communicate the actual commitment or uncertainty; an angry cancellation neither
 proves demand across the audience nor makes the request irrelevant.
 
+## Choose what to finish and where to cut
+
+For a roadmap review or scope cut, name the outcome and the constraint on
+delivery. Compare finishing work in progress against starting the strongest
+new candidate. Use remaining effort, dependencies and the consequence of
+waiting for each option, not sunk cost or a fixed limit on concurrent work.
+Name any essential gap with no owner and the decision needed to cover it.
+When the cost of delay is uncertain, describe who waits and what stays blocked
+rather than inventing a revenue loss.
+
+Lead with one next priority and what slips if the team starts something else.
+Define the smallest independently useful result, what stays out and an
+observable exit criterion. Preserve existing commitments, accessibility, safe
+failure and recovery. If no safe slice fits, surface the conflict instead of
+quietly cutting a requirement.
+
+Separate **deferred** work (what evidence or dependency would bring it back)
+from **rejected** work (why it does not serve the goal or duplicates a better
+option). These are planning decisions, not permission to cancel commitments
+or remove shipped functionality.
+
+Example: finish one catalog import format that lets a keyboard user correct
+invalid rows and resume without duplicating products. Defer a second format
+until blocked customers provide representative files. Reject a separate
+filter builder if the existing filters already cover the same job.
+
 ## Diagnose feature fatigue without a universal cutoff
 
 The upstream **Swiss Knife Index (SKI)** divides features meeting a chosen usage

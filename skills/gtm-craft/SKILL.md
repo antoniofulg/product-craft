@@ -4,7 +4,7 @@ description: Plan, audit and operate go-to-market strategy, positioning, offers,
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # GTM Craft
@@ -107,12 +107,16 @@ current context; follow links only when the next decision requires them.
 ### Strategy, offers and sales
 
 - [Commercial strategy](references/commercial-strategy.md) for diagnosing the
-  primary growth constraint and framing a commercial review.
+  primary growth constraint and framing a commercial review. For combined
+  UX and commercial audits, verify live promises. Rank one decision per cause
+  and fix, with affected screens and measurement under it. Identical symptoms
+  requiring different fixes get separate decisions in the same report.
 - [Growth and sales](references/growth-sales.md) for full twelve-theme business
   audits, offer composition, demos, objections, buyer ROI business cases, deal
   risk, win/loss analysis, and affiliate/UGC partnership economics.
-- [Product strategy](references/product-strategy.md) for feature scope,
-  adoption, simplification and AI-era differentiation.
+- [Product strategy](references/product-strategy.md) for roadmap priorities,
+  scope cuts, adoption, simplification and AI-era differentiation. Compare
+  finishing open work with starting new work; distinguish deferral from rejection.
 - [Positioning and distribution](references/positioning-distribution.md) for
   ICP wedges, market sizing, buying motion (self-serve vs sales-assisted),
   channel selection, competitor evidence discipline, product-embedded virality,

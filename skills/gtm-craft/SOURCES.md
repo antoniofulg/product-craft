@@ -9,6 +9,15 @@ and third-party additions carry their preserved upstream terms below. Its
 installed license notice is [LICENSE](LICENSE). These notes travel with the
 skill.
 
+## Roadmap and audit decisions
+
+Conceptual reference: Gabriel Packer's [product skills](https://github.com/gkpacker/skills/tree/3085772a6a12e4dbc77be0cada93de330f64f6f7/skills/product)
+(`review-roadmap`, `cut-scope`, `plan-audit-fixes`) and
+[documentation drift audit](https://github.com/gkpacker/skills/tree/3085772a6a12e4dbc77be0cada93de330f64f6f7/skills/general/documentation-drift-audit),
+[MIT](https://github.com/gkpacker/skills/blob/3085772a6a12e4dbc77be0cada93de330f64f6f7/LICENSE),
+copyright 2026 Gabriel Packer. Original guidance here; no upstream files
+or project-specific workflow are bundled.
+
 ## Strategic discovery and positioning
 
 [Deborah Folloni, Ship or Die Brasil, 2026-12-22](https://shipordie.com.br/dashboard/mentorias?gravacao=dfolloni#gravacao-dfolloni),

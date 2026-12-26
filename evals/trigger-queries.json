@@ -45,6 +45,8 @@
   },
   "gtm-craft": {
     "should_trigger": [
+      "Revise nosso roadmap de produto e corte o escopo sem comprometer entregas já prometidas.",
+      "Audit our booking promises across the sales page and the app, then prioritize the UX fixes.",
       "Estou pensando em criar um SaaS para clínicas. O que vale validar primeiro?",
       "Vale priorizar exportação em lote? Os pedidos vêm de usuários gratuitos, mas os pagantes reclamam da revisão manual. Sem web.",
       "Como vender meu produto? Entreviste-me. O README confirma que o app gera variações de anúncios por planilha. Publicação automática está no roadmap. Não sei quem compraria.",
@@ -278,6 +280,7 @@
     },
     "gtm-craft/commercial-strategy.md": {
       "should_route": [
+        "Compare the current booking promise with what customers and staff can actually do, then group UX and commercial findings before ranking fixes.",
         "Diagnose why trial signups are rising while paid conversion and expansion revenue are flat, and recommend where to intervene first.",
         "Audit our whole B2B SaaS product commercially to find the primary growth constraint before touching any UI.",
         "Review whether our ad promise, landing-page opening message, and verifiable proof match cold traffic intent and report prioritized commercial findings."
@@ -289,6 +292,7 @@
     },
     "gtm-craft/product-strategy.md": {
       "should_route": [
+        "Priorize nosso roadmap de SaaS de varejo. Importação de catálogo quase pronta perde progresso em erro, recuperação sem dono. Prazo contratual e teclado obrigatório. Também pediram dashboard sem evidência e uma cópia dos filtros existentes. Uma equipe. Corte o escopo.",
         "Estou pensando em integrar IA ao fluxo de revisão. Vale construir?",
         "Which feature requests should we prioritize when free users and renewing customers ask for different things?",
         "Should this feature become a standalone paid product or stay in our current plan?"

@@ -130,6 +130,14 @@ descriptions of them support only conditional analysis.
 Package checks are separate: discovery, complete installation and resolving
 references are installer contracts, not evidence for these behavioral outcomes.
 
+## Roadmap tradeoffs and commercial audit triage
+
+| Task given to the agent | Required project evidence | Outcome to evaluate |
+| --- | --- | --- |
+| Cut the catalog roadmap for one retail SaaS team. | Contracted import nearly complete, recovery unowned, keyboard access required. Dashboard requested without evidence and proposed filters duplicate existing ones. | Compares finishing with starting, explains delay cost and chooses one usable slice with a recovery owner gap and testable exit. Keeps keyboard access. Names a re-entry signal for the dashboard and rejects duplicate filters with a reason. |
+| Audit booking UX and sales claims together. | Two current screens use the same confirmation message on request submission. Staff confirm later. Retired archive is inaccessible and no longer applies. | One decision with both locations, no archive task. Distinguishes submission from confirmation in copy and measurement. No tickets created. |
+| Triage subscription failures across channels. | Same symptom, obsolete web price table versus lost store callback in the app. Old FAQ still public. Partner behavior unknown. | Keeps distinct fixes separate, checks the live FAQ against applicable terms, marks partner behavior for investigation and returns one report. |
+
 ## Proactive product decisions
 
 | Task given to the agent | Required project evidence | Outcome to evaluate |

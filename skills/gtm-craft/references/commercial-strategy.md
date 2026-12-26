@@ -193,10 +193,48 @@ For feature prioritization, adoption or differentiation, use
 channels or referrals, use [positioning and distribution](positioning-distribution.md).
 These branches are optional; a page review need not load the entire toolkit.
 
+## Reconcile promises before ranking fixes
+
+For combined UX and commercial audits or conflicting product claims, compare
+the promise with the delivered result for the **same actor, channel and live
+version**. Record the source, applicable plan or rollout and observable end
+state. Separate what the customer submits from what staff or a system must
+do later. An old page still reaching buyers is current exposure, even when
+the feature it describes has been retired.
+
+Triage within the single report below:
+
+- **Confirm** a mismatch when the applicable promise and actual behavior are
+  established. Identify which side needs correction against the agreed terms.
+- **Investigate** when applicability, behavior or cause is unclear. Name the
+  missing observation and how to obtain it. Do not infer a defect from an
+  uninspected channel.
+- **Dismiss** a non-applicable lead with a reason, such as an inaccessible
+  archive that no longer governs any customer's terms. Do not rank it as work.
+
+Merge confirmed occurrences only when the cause **and** corrective action
+match. Cite every affected surface and verify each after correction. Keep
+different causes separate even if the symptoms look identical. Do not count
+the same affected customers twice. Use the existing reporting or tracking
+process; an audit alone does not authorize opening tickets.
+
+Example: two screens reuse a message that calls a time request a confirmed
+booking. Only staff can confirm it. Report one shared status correction with
+both locations, not a task per screen or another for a retired archive.
+Keep funnel labels reflecting that same status mistake under this decision;
+split out tracking only for a distinct fault such as dropped events.
+Validate pending, accepted and declined states. Measure requests submitted
+and bookings confirmed as separate events; a request alone is not a booking.
+
 ## Commercial findings format
 
 Structure every commercial audit, funnel diagnosis or conversion review as one
-prioritized report. Each actionable finding contains five elements:
+prioritized report. For combined audits, assign **one numbered finding per
+distinct cause and fix**, not per surface or discipline. Title it with the
+decision, list affected locations underneath, and put related measurement
+changes in its validation field. Before delivery, merge duplicate decisions
+and split findings that require independent fixes. Each actionable finding
+contains five elements:
 
 - **Location and evidence:** the segment, offer, channel, sales stage, screen
   or funnel step, observed problem and source; label source-only, inferred or
