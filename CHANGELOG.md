@@ -1,12 +1,27 @@
 # Changelog
 
 **Product Craft** (`antoniofulg/product-craft`, formerly `antoniofulg/frontend-craft`)
-ships five skills. Entries from 0.25.0 are headed by the skill
+ships six skills. Entries from 0.25.0 are headed by the skill
 name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `frontend-craft`. Tags are per skill: `frontend-craft` uses `vX.Y.Z`,
 `gtm-craft` uses `gtm-craft-vX.Y.Z`, `mobile-craft` uses `mobile-craft-vX.Y.Z`,
-`video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
-`content-ops-vX.Y.Z`.
+`video-craft` uses `video-craft-vX.Y.Z`, `content-ops` uses
+`content-ops-vX.Y.Z`, and `craft-setup` uses `craft-setup-vX.Y.Z`.
+
+## craft-setup 0.1.0 and gtm-craft 0.6.1 — 2026-12-27
+
+- **Craft Setup (new):** a short request such as “craft setup” or “me ajude a
+  posicionar meu app” checks the recorded direction, researches alternatives,
+  interviews the founder once, saves the position and tells other agents when
+  to read it. Asking what is missing or what to improve ranks up to three open
+  decisions and writes nothing.
+- **Plain words (both skills):** questions and answers adapt to what the founder
+  already knows. Terms such as ICP or CAC are replaced or explained once.
+- **Roadmap reminder:** asking what to build next also checks whether the
+  project records who the product is for. The README has a line that enables it
+  before the first setup.
+- **GTM Craft:** says when a decision depends on an audience or position nobody
+  recorded, and offers once to record it.
 
 ## gtm-craft 0.6.0 — 2026-12-26
 

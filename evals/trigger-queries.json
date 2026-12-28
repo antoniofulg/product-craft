@@ -1,4 +1,29 @@
 {
+  "craft-setup": {
+    "should_trigger": [
+      "craft setup",
+      "Me ajude a posicionar o meu app.",
+      "O que está faltando definir no nosso produto antes de a gente continuar construindo?",
+      "Quais decisões de produto a gente precisa tomar? Sinto que estamos sem direção.",
+      "Configure o contexto do produto para que os agentes de marketing e design saibam quem é o nosso público.",
+      "Every agent describes our app differently. Record who it is for and how we talk so they all follow it.",
+      "Check whether this project has positioning, brand voice and claim limits written down, and fill what is missing.",
+      "A competitor launched our main feature. Update the positioning our agents read.",
+      "What could we do to improve this product? We never wrote down who it is for.",
+      "Nosso roadmap tem algo para a gente implementar?"
+    ],
+    "should_not_trigger": [
+      "Set up ESLint, commit hooks and the test commands our coding agents must run in this repository.",
+      "Calculate breakeven CPA and next week's budget steps for our Meta campaigns.",
+      "Fix the clipped label in the settings page on mobile.",
+      "Write three cold email variants from our approved offer brief.",
+      "Cut the pauses out of this product demo recording and add captions.",
+      "Schedule next week's approved carousels and check their claims.",
+      "Prepare the iOS build for App Store submission.",
+      "Align the pricing cards using our approved positioning and copy.",
+      "Qual é a próxima tarefa aberta do plano aprovado que estamos executando?"
+    ]
+  },
   "frontend-craft": {
     "should_trigger": [
       "Fix only the clipped German renewal label in the pricing page footer without changing the offer.",

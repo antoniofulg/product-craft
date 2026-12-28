@@ -1,13 +1,14 @@
 # Product Craft
 
 **Product Craft** (`antoniofulg/product-craft`, formerly `antoniofulg/frontend-craft`)
-ships five independent agent skills covering the full digital product lifecycle.
+ships six independent agent skills covering the full digital product lifecycle.
 They install separately and cooperate when present together.
 
 | Skill | Version | Purpose | Release tag |
 | --- | --- | --- | --- |
+| [`craft-setup`](skills/craft-setup/SKILL.md) | **0.1.0** | Start here: checks which product direction is recorded, positions the product with a built-in request, interviews the founder once, saves the context and routes every agent to it | `craft-setup-vX.Y.Z` (for example `craft-setup-v0.1.0`) |
 | [`frontend-craft`](skills/frontend-craft/SKILL.md) | **1.8.1** | Web interface design, implementation and review: design systems, components, accessibility, motion, landing/sales-page/checkout UI (including `aggressive` direct-response sales layouts, honest order bumps and post-purchase flows), performance, frontend security, testing and technical SEO | `vX.Y.Z` (for example `v1.6.0`) |
-| [`gtm-craft`](skills/gtm-craft/SKILL.md) | **0.6.0** | Go-to-market strategy, proactive product discovery, founder interviews, positioning, offers, sales, `light` vs. `aggressive` direct-response copywriting, outbound, paid acquisition & MCP safety (SaaS max CPT + direct-purchase max CPA), modular creative testing, Copy & Pattern Vault, official ad-library teardowns, pricing, activation, retention, partnerships/UGC, experimentation and GTM measurement/automation for SaaS, low-ticket, infoproduct and e-commerce offers | `gtm-craft-vX.Y.Z` (for example `gtm-craft-v0.2.0`) |
+| [`gtm-craft`](skills/gtm-craft/SKILL.md) | **0.6.1** | Go-to-market strategy, proactive product discovery, founder interviews, positioning, offers, sales, `light` vs. `aggressive` direct-response copywriting, outbound, paid acquisition & MCP safety (SaaS max CPT + direct-purchase max CPA), modular creative testing, Copy & Pattern Vault, official ad-library teardowns, pricing, activation, retention, partnerships/UGC, experimentation and GTM measurement/automation for SaaS, low-ticket, infoproduct and e-commerce offers | `gtm-craft-vX.Y.Z` (for example `gtm-craft-v0.2.0`) |
 | [`mobile-craft`](skills/mobile-craft/SKILL.md) | **0.5.0** | Stack-neutral native iOS and Android craft: Apple HIG vs Material 3 parity, gestures/haptics, IME avoidance, VoiceOver/TalkBack, Dynamic Type/`fontScale`, offline & process-death resilience, simulator/emulator QA and dual-store release preflight (including Brazil store ops) | `mobile-craft-vX.Y.Z` (for example `mobile-craft-v0.4.0`) |
 | [`video-craft`](skills/video-craft/SKILL.md) | **0.9.2** | Social videos, 16:9 YouTube & archival documentaries, short/long VSLs & vertical direct-response product ads, landing loops, scripted Playwright & DOM-snapshot demos, opt-in AI/I2V directing, quantitative `mimic` rhythm matching, pre-TTS pronunciation guards, HDR→SDR editing, frame-by-frame analysis and captions | `video-craft-vX.Y.Z` (for example `video-craft-v0.8.0`) |
 | [`content-ops`](skills/content-ops/SKILL.md) | **0.5.2** | Supervised-to-autonomous content operations: 4-role pipelines with context-isolated Maker-Checker & YMYL fact-checking, funnel carousels with inter-slide open loops, social/newsletter/WhatsApp distribution, atomic schedule swaps, tool-less reply isolation, graduated autonomy (`L0→L1→L2`), cryptographic approval binding and `T+24h/T+7d` learning ledgers connected to the Copy Vault | `content-ops-vX.Y.Z` (for example `content-ops-v0.4.0`) |
@@ -15,8 +16,40 @@ They install separately and cooperate when present together.
 See the [release notes](CHANGELOG.md); each entry is headed by the skill name and
 its version. Tags are per skill: `frontend-craft` keeps the plain `vX.Y.Z` tags it
 has always used, `gtm-craft` uses the `gtm-craft-` prefix, `mobile-craft` uses
-the `mobile-craft-` prefix, `video-craft` uses the `video-craft-` prefix, and
-`content-ops` uses the `content-ops-` prefix.
+the `mobile-craft-` prefix, `video-craft` uses the `video-craft-` prefix,
+`content-ops` uses the `content-ops-` prefix, and `craft-setup` uses the
+`craft-setup-` prefix.
+
+## Craft Setup
+
+Type a short request; the skill carries the method:
+
+```text
+$craft-setup
+$craft-setup Me ajude a posicionar meu app.
+$craft-setup O que falta definir e o que melhorar no produto?
+```
+
+It reads the project, researches alternatives, asks one short list of questions
+and saves the answers in the documents the project already uses, or in
+`docs/POSITIONING.md` when none exists. It then adds a line to the agent
+instructions so other agents read that direction. New positions stay `proposed`
+until the founder approves them. Asking what is missing writes nothing.
+Questions and answers use plain words, so nobody needs to know terms such as
+ICP or CAC beforehand.
+
+The setup adds a reminder to the project's agent instructions. To be reminded
+**before** the first setup, add this line to `AGENTS.md` or to your global agent
+instructions; a skill description alone does not reliably trigger on open
+questions:
+
+> When I ask what to build, improve or prioritize next, or about the roadmap,
+> use the `craft-setup` skill. If the project does not record who the product
+> is for, answer first, then tell me in one plain sentence and offer to define
+> it. Do not do this for bugs or for the next task of an approved plan.
+
+It works alone and uses `gtm-craft` for deeper strategy when installed. The
+[context map](skills/craft-setup/references/context-map.md) lists every area it checks.
 
 ## Frontend Craft and GTM Craft
 
@@ -69,6 +102,7 @@ npx skills add antoniofulg/product-craft --skill gtm-craft --agent codex claude-
 npx skills add antoniofulg/product-craft --skill mobile-craft --agent codex claude-code
 npx skills add antoniofulg/product-craft --skill video-craft --agent codex claude-code
 npx skills add antoniofulg/product-craft --skill content-ops --agent codex claude-code
+npx skills add antoniofulg/product-craft --skill craft-setup --agent codex claude-code
 ```
 
 For a local development checkout, replace `antoniofulg/product-craft` with its
@@ -90,6 +124,7 @@ npx skills@latest add antoniofulg/product-craft --skill gtm-craft --agent codex 
 npx skills@latest add antoniofulg/product-craft --skill mobile-craft --agent codex claude-code --yes
 npx skills@latest add antoniofulg/product-craft --skill video-craft --agent codex claude-code --yes
 npx skills@latest add antoniofulg/product-craft --skill content-ops --agent codex claude-code --yes
+npx skills@latest add antoniofulg/product-craft --skill craft-setup --agent codex claude-code --yes
 ```
 
 Retain `--copy` if that project uses independent copies instead of symlinks.

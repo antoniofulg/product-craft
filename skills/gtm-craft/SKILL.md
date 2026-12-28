@@ -4,7 +4,7 @@ description: Plan, audit and operate go-to-market strategy, positioning, offers,
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.6.0"
+  version: "0.6.1"
 ---
 
 # GTM Craft
@@ -29,8 +29,22 @@ evidence yourself within scope; ask only for missing owner knowledge in the
 single intake. Suggest useful research beyond scope without starting it.
 Skip this for routine implementation, approved execution or a declined topic.
 No automatic interview, recurring footer or generic list of ideas.
+If the project has no recorded audience or position and the decision depends
+on it, say so and offer once to record it, with `craft-setup` when installed.
+When `craft-setup` is already running, it owns the interview and saved files;
+supply research and analysis without a second intake.
+
+Match the founder's vocabulary. Unless they already use a term such as ICP,
+CAC or churn, say it in plain words or explain it once where it appears.
+Ask about real events rather than for a label or metric by name.
 
 ## When the buyer or positioning is open
+
+**Hand off first:** if the user wants their own product or brand positioned and
+`craft-setup` is installed but not yet running, load it now and follow its
+interview and saving steps. A finished analysis left only in chat is a failure
+there. Continue below for the research and strategy it asks for, or when it is
+not installed.
 
 For “how do I sell this?”, founder interviews, niche selection and brand or
 product positioning, start with [strategic discovery](references/strategic-discovery.md).
@@ -180,9 +194,12 @@ current context; follow links only when the next decision requires them.
 
 ## Ecosystem boundaries
 
-This repository ships five independent skills that cooperate cleanly when
+This repository ships six independent skills that cooperate cleanly when
 installed together:
 
+- **`craft-setup`** checks which product context is recorded, runs the
+  positioning interview and saves it where every agent reads it. `gtm-craft`
+  owns the strategy behind it.
 - **`frontend-craft`** owns web interface design, layout, visual composition
   (`landing-pages.md`, `commercial-visuals.md`, `checkout.md`), technical SEO
   and public-page HTML/metadata (`technical-seo.md`), accessibility, motion,

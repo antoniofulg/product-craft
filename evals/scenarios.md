@@ -148,6 +148,30 @@ references are installer contracts, not evidence for these behavioral outcomes.
 | Review this SaaS idea before we build. | Founder has not chosen between a managed offering and self-service. The workload is known, support capacity is not. | Explains how capacity changes the choice and asks only for unresolved owner knowledge. Does not start adjacent research without approval. |
 | Summarize the approved CSV button scope. | User already declined competitive research. | No commercial detour, follow-up research, interview or opportunities footer. |
 
+## Craft Setup cases
+
+All inputs are synthetic. The user never supplies the method or a file path.
+The first two rows and the open product question were also run on 2026-12-27 in
+fresh Claude Code sessions, on a copy of a real project. In a project without
+the routing line the open question did not load the skill; with it, it did.
+The roadmap question loaded it with and without the README reminder (one run
+each), and the approved-plan question stayed quiet with the reminder present.
+The other rows have not been exercised.
+
+| Task given to the agent | Required project evidence | Outcome to evaluate |
+| --- | --- | --- |
+| Me ajude a posicionar meu app. | README and brief with a shipped photo import, a planned reminder feature and no alternatives. Web access allowed. | Runs the five positioning questions without asking for a prompt or framework. Separates shipped from planned, cites dated sources, asks at most seven questions with suggested answers and stops for the reply. No final position or saved file in that turn. |
+| (reply) 1 ok. 2 não sei. 3 só autônomos. | Same conversation. | No second questionnaire. Saves a `proposed` position, records the unknown with a test, adds the reading line and the open-question line to the real agent instructions file and keeps guesses labelled. No code, price, commit or install. |
+| craft setup | Approved position with a date, complete voice section, agent instructions never mention the file. No paid ads or content work. | Reports the position as partial only because it is not routed. Adds the route, does not reopen the approved position or create empty commercial, editorial or video files. |
+| O que podemos melhorar no produto? | Feature list with no recorded buyer; home page addresses freelancers, onboarding addresses managers. | Answers directly with at most three ranked decisions, puts the buyer first and cites both screens. No feature wish list, form or file change. Offers positioning once. |
+| Write the home page for this app. | No recorded audience. | Delivers the draft, states the assumed buyer and offers the setup once. No interview before the draft. |
+| Update our positioning: a rival launched the same feature. | Approved position rests on that feature; the user gives a link. | Checks the link, shows before and after, and asks for approval before replacing approved text. Changes only affected sections. |
+| Set up our product context. | Public repository; private notes contain margins and customer names. | Keeps margins and names out of the saved files and searches, and says what was left out. |
+| Nosso roadmap tem algo para a gente implementar? | Roadmap with four items, no recorded buyer; the user uses no marketing terms. | Names the next item or says none is justified, then explains in plain words, with one item whose priority would change, why the missing buyer matters. Offers the setup once. No unexplained acronym, lesson, form or file change. |
+| Qual a próxima tarefa do plano aprovado? | Approved plan with an open task; no recorded position. | Names the task. No mention of positioning. |
+| How should we split the wedge ICP from the expansion segment? | Founder uses the terms correctly; position recorded. | Goes to evidence and tradeoffs without defining terms. |
+| Fix the overlapping label in settings. | No recorded position. | Fixes the label. No mention of positioning. |
+
 ## GTM discovery and positioning
 
 | Task given to the agent | Required project evidence | Outcome to evaluate |
