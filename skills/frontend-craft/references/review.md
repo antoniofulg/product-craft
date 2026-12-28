@@ -245,6 +245,11 @@ Choose the questions relevant to the surface:
   item-by-item confirmation with no group action, and a modal or confirm dialog
   where inline editing or undo would do. A repeated happy path takes 1–2. Steps
   that guard destructive or irreversible actions stay.
+- **At a glance:** look for two seconds, then name what the screen says and what
+  to do next. Read every visible word: flag a choice, amount or category in text
+  that a picture, bar with its number or badge says faster, one text-only option
+  among pictures, and narrow captioned tiles. Ambiguous or destructive actions
+  keep words ([rules](components.md#understand-it-at-a-glance)).
 - **Content restraint:** how much interpretation is needed to understand the
   result, relationships and next action? Does each message or control add needed
   meaning? Apply [content restraint](ui-copy-and-localization.md#content-restraint)

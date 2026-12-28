@@ -4,7 +4,7 @@ description: Design, build and audit native iOS and Android apps, including Reac
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # Mobile Craft
@@ -28,7 +28,7 @@ as permissions, deep links or build settings.
 | Request | Read | Deliver |
 | --- | --- | --- |
 | Design or audit iOS vs Android visual idioms, navigation stacks, sheets, floating translucent bars, safe areas, edge-to-edge insets, haptics, system pickers or WebView boundaries | [platform idioms](references/platform-idioms.md) | Platform-faithful iOS and Android decisions separating what diverges by OS from what stays brand-consistent |
-| Build or fix touch targets, thumb reach, tap counts of repeated flows, action weight and instruction wording in cards, buttons that change meaning in place, swipe or long-press row actions, gestures, swipe-back vs carousel conflicts, IME/keyboard avoidance, touch feedback, interface sounds or 60/120Hz springs | [interaction and gestures](references/interaction-and-gestures.md), [UI sound](references/ui-sound.md) | Responsive, interruptible touch interactions with unobstructed inputs and safe gesture arbitration |
+| Build or fix touch targets, thumb reach, tap counts of repeated flows, action weight and instruction wording in cards, screens with too much to read (pictures, bars and badges instead of text), buttons that change meaning in place, swipe or long-press row actions, gestures, swipe-back vs carousel conflicts, IME/keyboard avoidance, touch feedback, interface sounds or 60/120Hz springs | [interaction and gestures](references/interaction-and-gestures.md), [UI sound](references/ui-sound.md) | Responsive, interruptible touch interactions with unobstructed inputs and safe gesture arbitration |
 | Audit or implement VoiceOver, TalkBack, Dynamic Type (up to AX5), Android `fontScale` (up to 200%), Reduce Motion, high contrast or RTL | [accessibility and typography](references/accessibility-and-typography.md) | Accessible semantics, scaling-safe layouts that reflow without clipping, and verified contrast/motion alternatives |
 | Design offline resilience, timers and open-session reconciliation, mutation queues and refused items, OS process-death restoration, interruption recovery, runtime permissions, deep links, Keychain/Keystore or web-to-mobile token parity | [architecture and resilience](references/architecture-and-resilience.md) | Resilient state and lifecycle contracts that survive backgrounding, process kills, poor networks and cold-start deep links |
 | Diagnose dropped frames, janky lists, slow cold start, ANRs, memory/thermal issues, OEM battery limits or low-end Android performance | [performance and device tiers](references/performance-and-device-tiers.md) | Release-mode measured causes, virtualized list and memory fixes, and explicit low-end device-tier boundaries |
@@ -52,7 +52,14 @@ not need store preflight. Reviews stay read-only unless fixes are requested.
 3. **Make changed states reachable.** Reuse the project's identifiers and
    fixtures for device QA. Add dev-only entry points only where needed to
    reproduce otherwise inaccessible states; keep them out of release builds.
-4. **Plan for hostile conditions early.** Design every screen to survive
+4. **Choose what is understood at a glance.** On every new or changed screen,
+   pick the form before the layout: a picture or icon for a choice, a bar with
+   its number for an amount, a badge for a category, the same treatment for
+   every option in a list. Remove or join information before shrinking it. Then
+   read every visible word on the device render and cut or convert those a
+   picture says faster; see
+   [the rules](references/interaction-and-gestures.md#understood-at-a-glance).
+5. **Plan for hostile conditions early.** Design every screen to survive
    Dynamic Type AX5 / Android `fontScale` 200%, open IME keyboards, offline
    flakiness and OS process death rather than patching them right before launch.
 

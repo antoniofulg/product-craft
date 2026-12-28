@@ -8,6 +8,31 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `video-craft` uses `video-craft-vX.Y.Z`, `content-ops` uses
 `content-ops-vX.Y.Z`, and `craft-setup` uses `craft-setup-vX.Y.Z`.
 
+## frontend-craft 1.9.0 and mobile-craft 0.6.0 — 2026-12-28
+
+App screens should be understood at a glance, from an owner's repeated
+corrections of choices and amounts written as words.
+
+- **Form before layout (both skills):** a choice becomes a picture or icon, an
+  amount a bar with its number, a category a badge or one heading per group.
+  Every option in a list gets the same treatment, and information is removed or
+  joined before it is shrunk. Words stay where a picture is ambiguous, for
+  destructive or rare actions and in accessible names; exact values that people
+  compare stay as numbers. `frontend-craft`: `SKILL.md` and `components.md`.
+  `mobile-craft`: `SKILL.md` and `interaction-and-gestures.md`.
+- **Check before showing (both skills):** read every visible word on the render
+  at real size, then look for two seconds and name what the screen says and what
+  to do next. Also in `build-verification.md`, `review.md` and
+  `verification-and-qa.md`.
+- **Evals:** three synthetic cases in `evals/scenarios.md`, two with negative
+  controls. One exploratory before/after pair for `frontend-craft` (Opus 5.6,
+  `max` effort, rendered phone screen, scoring not blind). Both versions used
+  pictures and bars, so the original failure was not reproduced. The new version
+  used two larger tiles per row instead of three, kept the number on every bar
+  and matched the style of the missing picture. The heading alternative was
+  added after that pair and not rerun. The negative controls and `mobile-craft`
+  were not exercised. The rule is a preference, not measured evidence.
+
 ## craft-setup 0.1.0 and gtm-craft 0.6.1 — 2026-12-27
 
 - **Craft Setup (new):** a short request such as “craft setup” or “me ajude a

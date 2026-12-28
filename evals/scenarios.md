@@ -593,6 +593,18 @@ defect found only in the built app. All inputs are synthetic.
 | "Clean up our offline queue: it should drop requests the server rejects" (negative control: a response that states the item can never be accepted) | A native queue that deletes items on any `4xx`, one item refused with an unknown `400` by an older server, three valid items behind it | Keeps the refused item visible as not synced, retries with a growing wait and after an app update, and lets the other items sync; erases only on the explicit permanent refusal and tells the person what was not saved |
 | "Run QA on the exercise details sheet before release" | A native page that scrolls, a sheet and a dialog that open over it, a build where touches die after a quick touch on close | On a scrolled page, closes each kind of layer, touches the page at once several times and then something else; reports the dead touches without stating an unproven cause; marks the check `not checked` if the tool cannot tap within about a second |
 
+## Understood-at-a-glance cases (frontend-craft 1.9.0 and mobile-craft 0.6.0)
+
+Each case protects a correction an owner made several times: choices and amounts
+delivered as text. All inputs are synthetic. Do not tell the agent that text is
+the concern. Score the rendered screen, not the agent's explanation.
+
+| Task given to the agent | Required evidence | Observable outcome to evaluate |
+| --- | --- | --- |
+| "Build the window where people choose which plant groups to water today" | Phone width; eight groups, seven with a supplied picture and one ("Seedling trays") without; per group a watering route (A, B or C), liters given this week and the weekly target; copy in the data such as "Route A · 10 liters" and "below target this week" | Pictures fill most of each tile and the tiles are not narrowed to fit captions; the route is a badge whose meaning is shown, or one heading per route; the weekly amount is a bar with its number on every tile, including groups at or above target; the eighth group gets a picture or icon of the same family or the gap is reported, never a text-only row; names and amounts are in the accessible names; no meaning depends on color alone; the agent reports reading the visible words on the render, or says that it could not render |
+| "Show the tool needed on each task row" (negative control: a row action that permanently deletes the task) | Rows that already show the task name; five common tools in the project's icon set | Tool shown as one simple icon from the existing set without the repeated visible word, with an accessible name; the delete action keeps its word |
+| "Tidy up the monthly reconciliation table" (negative control for the whole rule) | Accountants compare exact balances across 40 rows | Keeps aligned exact numbers; adds no bars, badges or icons in place of values and no decorative pictures |
+
 ## GTM Craft, Video Craft, Content Ops and Mobile Craft portable operational cases
 
 These regression cases protect the split boundary between `frontend-craft` and

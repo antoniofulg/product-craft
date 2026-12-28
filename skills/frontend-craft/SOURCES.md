@@ -1823,3 +1823,11 @@ checks of a built app: quiet actions inside a card, trade shorthand in
 instructions, a control over media that shrinks to its icon, and a fresh review
 of the built screen after its prototype. The 3-second value is one product's
 choice, not a standard.
+
+## Understood at a glance (1.9.0)
+
+Independently authored guidance under CC BY 4.0, from one product owner's
+repeated corrections of app screens where choices and amounts were written as
+words, plus general design practice. It is a preference with a procedure, not
+measured evidence: no user test or benchmark supports the two-second look or
+the tile sizes, and fewer words do not by themselves prove lower demand.

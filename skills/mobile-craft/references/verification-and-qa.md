@@ -29,6 +29,12 @@ gaps between totals. Check time-based events (a timer that ends, a reminder)
 with the phone locked and out of sight: a prototype cannot show that nothing
 signals them.
 
+**Read every visible word on the capture at real size.** Flag a choice, amount or
+category in text that a picture, bar with its number or badge says faster, a
+text-only option among pictures, and narrow captioned tiles. Then look for two
+seconds and name what the screen says and what to do next
+([rules](interaction-and-gestures.md#understood-at-a-glance)).
+
 ## Instrument testability from Screen #1
 
 Before building a second screen, standardize two low-cost habits that cut QA

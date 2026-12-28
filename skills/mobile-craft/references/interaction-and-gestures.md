@@ -66,6 +66,34 @@ that compete with app gestures.
   it while it is pressed, open or has screen-reader or keyboard focus, swap
   instantly under Reduce Motion, and let people learn the name elsewhere too.
 
+## Understood at a glance
+
+A phone screen is looked at before it is read. Text-heavy tiles are the easy
+default; choose the form of each piece of information before the layout.
+
+- **Use the form recognized fastest.** A choice becomes a picture or simple
+  filled icon that fills most of the tile, with its name. An amount becomes a
+  bar or shape with its number. An origin or category becomes a short badge
+  whose meaning is shown on the screen, or one heading per group when the list is
+  already grouped by it. An attribute repeated on rows that already have a name
+  becomes an icon alone, if people already know it.
+- **Same list, same treatment.** If one option has a picture, all have one; size
+  may change with importance. One text-only option beside a grid of pictures is
+  a defect.
+- **Fewer and larger beats many and narrow.** Remove or join information before
+  shrinking it: two tall tiles per row beat three with captions under each, and
+  they survive large text better.
+- **Keep the word** when the icon alone is ambiguous, for destructive or rare
+  actions, and always in the accessible label, including the amount behind a
+  bar. Never rely on color alone.
+- **Each picture helps to recognize, compare or choose.** Decoration does not
+  count. Report a missing picture instead of substituting an unrelated one.
+
+Check on the device render at real size before showing it. Read every visible
+word and ask whether a picture, icon, badge or bar says it faster, or whether it
+can go. Then look for two seconds and name what the screen says and what to do
+next. This is a design check, not proof that users find it easier.
+
 ## Accelerator gestures on frequent rows
 
 Swipes and long-press speed up high-frequency lists and cards. They are

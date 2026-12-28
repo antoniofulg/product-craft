@@ -596,7 +596,8 @@ semantic color meaning and pair color with text, shape or another cue for status
 such as an icon on a tinted tile or a state in a tinted pill, using the
 project's own status components. A small grey label alone is too weak, and color
 alone is not enough. Keep each color's meaning constant: the error color is not
-reused for gains, neutral data or brand accents.
+reused for gains, neutral data or brand accents. For choices, amounts and
+categories, [choose the form before the layout](components.md#understand-it-at-a-glance).
 For charts, retain labels/units and an accessible way to obtain essential values.
 Theme changes must preserve relationships, not merely invert raw colors.
 For resolved color pairs without a project check, the read-only

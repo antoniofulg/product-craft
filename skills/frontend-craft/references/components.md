@@ -101,6 +101,53 @@ Check: at rest, count the action buttons with a fill or border in each card,
 leaving out fields and controls over media. More than the main action and one
 real alternative is a defect, unless an adopted design contract says otherwise.
 
+## Understand it at a glance
+
+Use on every new or changed app screen that shows choices, amounts, categories
+or states. Text-heavy tiles are the easy default and make people read each one
+again on every visit. Choose the form of each piece of information before the
+layout, without waiting for someone to ask for less text.
+
+1. **Use the form recognized fastest.** Words stay for what a picture cannot say.
+
+   | Information | Form to try first |
+   | --- | --- |
+   | A choice between things that look different | Picture or simple filled icon that fills most of the tile, with its name |
+   | An amount, progress or share of a target | Bar or shape **with its number**; never a row of repeated icons as a counter |
+   | Origin, category or membership | Short badge, such as one letter, whose meaning is shown on the screen; or one heading per group when the list is already grouped by it |
+   | State | [Shape plus color](interaction-accessibility.md#layout-typography-and-color), in the project's status component |
+   | An attribute repeated on rows that already have a name | Icon without the visible word, if people already know it |
+
+2. **Same list, same treatment.** If one option has a picture, all have one. An
+   option left as words beside a grid of pictures reads as a different kind of
+   thing. Size may change with importance.
+3. **Fewer and larger beats many and narrow.** Remove or join information before
+   shrinking it. Two readable tiles per row beat three with captions squeezed
+   under each.
+4. **Keep the word when the icon alone is ambiguous**, when the action is
+   destructive or rare, and always as the accessible name, including the amount
+   behind a bar. Never rely on color alone.
+5. **Each picture earns its place.** It must help to recognize, compare or
+   choose. Decoration does not count, and an icon beside a word that already
+   works alone adds load. Do not invent a picture for an abstract option just to
+   fill the grid: use one consistent family of simple icons for the whole list.
+
+Exact values people compare or audit stay as aligned numbers in a table. On
+public pages, [icons only where they speed recognition](landing-pages.md)
+still applies. Use the project's icon set and approved assets; report a missing
+picture instead of substituting an unrelated one.
+
+**Check before showing the screen,** on the render at real size:
+
+- Read every visible word. For each, ask whether a picture, icon, badge or bar
+  says it faster, or whether it can go. Convert or remove it, or keep it for a
+  reason in rule 4.
+- Look for two seconds, then name what the screen says and what to do next. If
+  you had to read captions to answer, change the form, not the font size.
+
+Fewer words alone do not prove a [lower demand](behavioral-design.md#user-behavior-and-decision-making),
+and your own look is not a user test: do not report either as one.
+
 ## Summaries and live previews
 
 A preview or overview beside a form shows the whole entity being built: grouped

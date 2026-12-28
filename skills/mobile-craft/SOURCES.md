@@ -101,3 +101,11 @@ that changes meaning, queued items the server refuses, the end of a timer for
 someone who is not looking, a fresh review of the built app, and touch right
 after a layer closes. The 3-second, 700 ms and 1-second values are one team's
 choices or observations, not standards.
+
+## Understood at a glance (0.6.0)
+
+Independently authored guidance under CC BY 4.0, from one product owner's
+repeated corrections of app screens where choices and amounts were written as
+words, plus general design practice. It is a preference with a procedure, not
+measured evidence: no user test or benchmark supports the two-second look or
+the tile sizes, and fewer words do not by themselves prove lower demand.
