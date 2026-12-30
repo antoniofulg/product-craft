@@ -85,6 +85,13 @@ before drafting new sales copy:
 | 4. Product-Aware | Similarity-matched proof, objection removal and risk reversal | Proof & objection sweep -> demo -> offer & guarantee | Show results for buyers like them and kill the #1 blocker |
 | 5. Most Aware | Direct offer, clear deliverables, real terms and CTA | Offer, real deadline/bonus (if any), guarantee -> CTA | Put offer and next action in the first screen without filler |
 
+- **Separate creative awareness from landing-page awareness:** Cold feed
+  creatives can isolate one Awareness 1–2 scene or pain hook. A main landing
+  page receives mixed traffic (ads, category search, referrals — usually
+  Awareness 2–3), so its hero leads with **buyer-desired outcome + clear
+  category** and presents the mechanism as *how* that outcome gets easier,
+  never assuming the average buyer understands or searches for the mechanism's
+  jargon.
 - **Build every sales argument in two layers (Emotional Decision -> Rational
   Justification):** lead with the buyer's real pain and cost of inaction before
   painting abstract gains (felt pain breaks inertia faster than abstract

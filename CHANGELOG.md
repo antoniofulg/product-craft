@@ -8,6 +8,26 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `video-craft` uses `video-craft-vX.Y.Z`, `content-ops` uses
 `content-ops-vX.Y.Z`, and `craft-setup` uses `craft-setup-vX.Y.Z`.
 
+## frontend-craft 1.9.1, gtm-craft 0.6.2, video-craft 0.9.3 and content-ops 0.5.3 — 2026-12-30
+
+Separate feed-creative awareness from mixed-traffic landing-page awareness, and
+keep unfamiliar internal mechanisms out of the main hero headline.
+
+- **Split buyer awareness by surface (all four skills):** `shared/offer-brief.md`
+  and `shared/copywriting.md` now require setting awareness separately for cold
+  feed creatives (often 1–2) versus main landing pages receiving mixed traffic
+  (typically 2–3, requiring clear category and desired outcome before unfamiliar
+  mechanics).
+- **Buyer Desire vs. Mechanism gate (all four skills):** `shared/offer-brief.md`
+  separates what the average buyer wakes up wanting from the Unique Solution
+  Mechanism so fear of cheaper competitors does not push unfamiliar internal
+  jargon (such as "AI assistant") into the hero H1.
+- **Hero headline and review failure criteria (`frontend-craft`):**
+  `landing-pages.md` now specifies a buyer-desired outcome + clear category
+  headline in `light` mode (with the mechanism introduced as *how* the outcome
+  gets easier) and flags an unfamiliar mechanism pitched as the primary desire.
+- **Evals:** added one synthetic regression case in `evals/scenarios.md`.
+
 ## frontend-craft 1.9.0 and mobile-craft 0.6.0 — 2026-12-28
 
 App screens should be understood at a glance, from an owner's repeated

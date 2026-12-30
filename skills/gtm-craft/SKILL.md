@@ -4,7 +4,7 @@ description: Plan, audit and operate go-to-market strategy, positioning, offers,
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.6.1"
+  version: "0.6.2"
 ---
 
 # GTM Craft

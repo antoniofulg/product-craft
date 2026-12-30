@@ -67,7 +67,7 @@ through different drivers for different segments.
 
 ## Calibrate awareness, persuasion mode and mechanism
 
-Record three upstream commercial fields before writing ads, pages or scripts:
+Record these upstream commercial fields and gates before writing ads, pages or scripts:
 
 - **Persuasion mode:** default to **`light`** (consultative, peer-level—suited
   to B2B SaaS, technical products, considered services and YMYL). Switch to
@@ -77,11 +77,23 @@ Record three upstream commercial fields before writing ads, pages or scripts:
   aggressive / direct-response copy. Three hard floors hold in **both** modes:
   no fabricated proof or fake timers/scarcity, no ToS-violating scrapers, and
   no skipping broken tracking checks.
-- **Buyer awareness (1–5):** (1) **Unaware** (hidden leak/latent pain on cold
-  feeds), (2) **Problem-Aware** (feels symptoms, unsure how to solve),
-  (3) **Solution-Aware** (knows categories, not your mechanism),
-  (4) **Product-Aware** (knows your offer, holds objections/fit doubts),
-  (5) **Most Aware** (ready to buy on clear terms and next step).
+- **Buyer awareness (1–5) — split by surface:** (1) **Unaware** (hidden
+  leak/latent pain on cold feeds), (2) **Problem-Aware** (feels symptoms,
+  unsure how to solve), (3) **Solution-Aware** (knows categories, not your
+  mechanism), (4) **Product-Aware** (knows your offer, holds objections/fit
+  doubts), (5) **Most Aware** (ready to buy on clear terms and next step). Set
+  awareness **separately** for feed creatives (often 1–2, one sharp scene or
+  symptom) versus a main landing page receiving mixed traffic (ads, category
+  search, referrals — typically 2–3, requiring clear category + desired outcome
+  before unfamiliar mechanics).
+- **Buyer Desire vs. Mechanism gate:** Before drafting any hero, separate what
+  the average buyer wakes up wanting (revenue, capacity, time saved, fewer
+  headaches) from your **Unique Solution Mechanism** (how the product makes
+  that outcome easier). Lead the landing hero with the **desired outcome +
+  familiar category**; introduce the mechanism right below as the simpler way
+  to reach it in plain buyer language. Never let fear of cheaper competitors
+  push an unfamiliar internal mechanism (such as "AI assistant") into the hero
+  as if the average buyer searched for it by name.
 - **Problem Mechanism vs. Unique Solution Mechanism:** explain why the current
   workaround or prior failed purchases broke structurally (removing self-blame)
   and the verifiable difference in how your product/method works. On low-ticket
